@@ -20,3 +20,14 @@ Note: Maybe not all of them are necessary for your game type. For classical side
 In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera must be blocked on VolumeExtent +X coordinate, so Front side always must be closed.
 The same for top-down game. Camera must be blocked on VolumeExtent +Z coordinate, so Top side always must be closed.
 
+Side-scroller and top-down implementation switch:
+There is no simple switch, like boolean variable or so, between side-scroller and top-down implementations, because I don't think its necessary. Just search through code and comment/uncomment appropriate lines. It is not so hard because there are only 3 source files containing implementation. For example:
+
+Code:
+
+CameraVolumeActor.cpp:
+
+    FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller
+    //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
+
+Do not forget to update camera volumes in level after recompiling project with those changes!
