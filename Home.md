@@ -26,8 +26,7 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
 # Movable camera
-
-
+Movable camera will update it's position according to player pawn position and camera volumes.
 
 In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when Front side is closed.
 The same for top-down game - camera must be blocked on VolumeExtent +Z coordinate, when Top side is closed.
