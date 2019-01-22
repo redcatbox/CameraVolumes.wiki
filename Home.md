@@ -32,7 +32,9 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
 # Camera volume parameters
+
 **Camera**
+
 Transition:
 - CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
 
@@ -51,10 +53,12 @@ Fixed camera:
 - bFocalPointIsPlayer. Should fixed camera look at player pawn?
 
 **Volume**
+
 - Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 - VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget.
 
 **Sides Info**
+
 SideInfo structs for every side of volume:
 - FrontSide
 - BackSide
@@ -68,6 +72,7 @@ Every struct contains:
 - SideTransitionType. Smooth or Cut.
 
 # Movable camera
+
 Movable camera will update it's position according to player pawn position and camera volumes.
 
 In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when Front side is closed.
@@ -76,11 +81,13 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
 # Fixed camera
+
 Fixed camera always have the same position, and can look at specified point or at player pawn.
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
 # Side-scroller/top-down switch
+
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
 You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
