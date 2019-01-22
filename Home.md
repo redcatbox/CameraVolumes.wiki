@@ -109,3 +109,10 @@ For example:
     //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
+
+# Example project
+
+Provided project contains:
+- CameraVolumes plugin.
+- Example of C++ inherited classes.
+- Examples of Blueprints inherited classes.
