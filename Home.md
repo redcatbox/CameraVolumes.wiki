@@ -25,8 +25,9 @@ There are 2 options for camera movement - Open and Closed.
 
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
-There are 2 options for camera transition between camera volumes - Smooth and Cut.
-- smooth transition means - camera parameters will be interpolated.
+There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
+- normal transition means - camera parameters will be the same.
+- smooth transition means - camera parameters will be smoothly interpolated in specified time (1s by default).
 - cut transition means - camera parameters will be instantly replaced.
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
