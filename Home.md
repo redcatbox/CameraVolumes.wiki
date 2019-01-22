@@ -26,7 +26,7 @@ There are 2 options for camera movement - Open and Closed.
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
-- normal transition means - camera parameters will be the same.
+- normal transition means - camera parameters will be updated according to camera lag settings.
 - smooth transition means - camera parameters will be smoothly interpolated in specified time (1s by default).
 - cut transition means - camera parameters will be instantly replaced.
 
