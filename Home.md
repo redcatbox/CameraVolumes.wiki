@@ -31,6 +31,18 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
+# Camera volume parameters
+### Camera
+Transition
+
+### Volume
+- int32 Priority. Priority of camera volume in case of few overlapped volumes. Clamped to -100, 100.
+- FVector VolumeExtent. Uses "MakeEditWidget" for 
+- 
+- 
+- 
+
+
 # Movable camera
 Movable camera will update it's position according to player pawn position and camera volumes.
 
