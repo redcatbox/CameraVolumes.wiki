@@ -1,3 +1,4 @@
+# Description
 Camera volume is an actor, which defines camera parameters and movement behavior for planar camera types (side-scroller/top-down) in specified location.
 Of course, it can be used to override any other camera type if you implement it...
 
@@ -29,7 +30,11 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
-**Fixed camera:**
+# Movable camera
+
+
+
+# Fixed camera
 
 Fixed camera always have the same position, and can look at specified point or at player pawn.
 
@@ -41,8 +46,7 @@ Fixed camera always have the same position, and can look at specified point or a
 
 
 
-
-**Side-scroller and top-down implementation switch:**
+# Side-scroller/top-down implementation switch
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
 You can search through the code and comment/uncomment appropriate lines.
