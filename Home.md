@@ -32,14 +32,29 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
 # Camera volume parameters
-## Camera
-### Transition
+**Camera**
+Transition:
+- CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
 
-## Volume
-- Priority. Priority of camera volume in case of few overlapped volumes. Clamped to -100, 100.
-- VolumeExtent. Extent of camera volume box collision.
+FieldOfView:
+- bOverrideCameraFieldOfView. Should override camera FOV?
+- CameraFieldOfView. New camera FOV. Clamped (0.001, 360.0).
 
-## Sides Info
+Movable camera:
+- bOverrideCameraOffset. Should override camera offset?
+- CameraOffset. New camera offset. Clamped (10.0, 10000.0).
+
+Fixed camera:
+- bFixedCamera. Should camera use fixed location?
+- FixedCameraLocation. New camera fixed location. Uses MakeEditWidget.
+- FixedCameraFocalPoint. Location that fixed camera look at. Uses MakeEditWidget.
+- bFocalPointIsPlayer. Should fixed camera look at player pawn?
+
+**Volume**
+- Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
+- VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget.
+
+**Sides Info**
 SideInfo structs for every side of volume:
 - FrontSide
 - BackSide
