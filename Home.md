@@ -29,6 +29,7 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
+**Fixed camera:**
 
 
 
@@ -41,9 +42,11 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 
 
 
-
-Side-scroller and top-down implementation switch:
-There is no simple switch, like boolean variable or so, between side-scroller and top-down implementations, because I don't think its necessary. Just search through code and comment/uncomment appropriate lines. It is not so hard because there are only 3 source files containing implementation. For example:
+**Side-scroller and top-down implementation switch:**
+This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
+But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
+You can search through the code and comment/uncomment appropriate lines.
+For example:
 
 Code:
 
