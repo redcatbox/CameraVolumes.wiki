@@ -31,9 +31,9 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 
 **Fixed camera:**
 
+Fixed camera always have the same position, and can look at specified point or at player pawn.
 
-
-
+![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
 
 
