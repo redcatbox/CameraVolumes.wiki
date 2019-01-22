@@ -69,8 +69,8 @@ SideInfo structs for every side of volume:
 - BottomSide
 
 Every struct contains:
-- SideType. Open or Closed.
-- SideTransitionType. Smooth or Cut.
+- SideType - Open or Closed.
+- SideTransitionType - Normal, Smooth or Cut.
 
 # Movable camera
 
