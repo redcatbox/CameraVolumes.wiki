@@ -1,9 +1,10 @@
 Camera volume is an actor, which defines camera parameters and movement behavior for planar camera types (side-scroller/top-down) in specified location.
 Of course, it can be used to override any other camera type if you implement it...
 
-![Camera volume](https://forums.unrealengine.com/filedata/fetch?id=1567678&d=1546432351)
 
-As you can see, it contains:
+![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
+
+It contains:
 - box collision primitive component, that used to detect collision with player pawn and set camera limits;
 - camera component used for preview purpose;
 - few text render components used as indicators of volume sides settings.
