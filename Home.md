@@ -40,7 +40,7 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 - VolumeExtent. Extent of camera volume box collision.
 
 ## Sides Info
-6 Structs for every side of volume:
+SideInfo structs for every side of volume:
 - FrontSide
 - BackSide
 - RightSide
@@ -48,8 +48,9 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 - TopSide
 - BottomSide
 
-- SideType
-- SideTransitionType
+Every struct contains:
+- SideType. Open or Closed.
+- SideTransitionType. Smooth or Cut.
 
 # Movable camera
 Movable camera will update it's position according to player pawn position and camera volumes.
