@@ -48,8 +48,8 @@ You can search through the code and comment/uncomment appropriate lines. It is n
 - CameraVolumesCharacter
 
 For example:
-CameraVolumeActor.cpp:
 
+    CameraVolumeActor.cpp:
     FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller
     //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
 
