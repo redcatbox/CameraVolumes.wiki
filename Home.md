@@ -25,17 +25,16 @@ There are 2 options for camera transition between camera volumes - Smooth and Cu
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
+# Movable camera
+
+
+
 In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when Front side is closed.
 The same for top-down game - camera must be blocked on VolumeExtent +Z coordinate, when Top side is closed.
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
-# Movable camera
-
-
-
 # Fixed camera
-
 Fixed camera always have the same position, and can look at specified point or at player pawn.
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
@@ -49,14 +48,14 @@ Fixed camera always have the same position, and can look at specified point or a
 # Side-scroller/top-down implementation switch
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
-You can search through the code and comment/uncomment appropriate lines.
+You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
+- CameraVolumeActor
+- CameraVolumesCameraManager
+- CameraVolumesCharacter
+
 For example:
-
-Code:
-
-CameraVolumeActor.cpp:
-
-    FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller
-    //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
+`CameraVolumeActor.cpp`
+`FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller`
+`//FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down`
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
