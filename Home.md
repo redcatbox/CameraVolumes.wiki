@@ -13,7 +13,9 @@ Note: Actual positions of side indicators are designed mostly for side-scroller 
 Volume have 6 sides - Front, Back, Right, Left, Top, Bottom.
 
 There are 2 options for camera movement - Open and Closed.
+
 Open side means - camera can pass through that side.
+
 Closed side means - camera should be blocked and not pass through it.
 
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
