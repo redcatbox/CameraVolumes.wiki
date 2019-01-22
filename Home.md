@@ -32,6 +32,12 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
+# Camera volume types
+
+There are 2 types of camera volumes provided:
+- CameraVolumeActor - is static type of camera volume.
+- CameraVolumeDynamicActor - is dynamic type of camera volume which can be moved in space.
+
 # Camera volume parameters
 
 **Camera**
