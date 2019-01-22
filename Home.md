@@ -39,12 +39,6 @@ Fixed camera always have the same position, and can look at specified point or a
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
-
-
-
-
-
-
 # Side-scroller/top-down implementation switch
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
@@ -54,10 +48,8 @@ You can search through the code and comment/uncomment appropriate lines. It is n
 - CameraVolumesCharacter
 
 For example:
-`CameraVolumeActor.cpp`
-
-`FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller`
-
-`//FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down`
+	CameraVolumeActor.cpp
+	FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller
+	//FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
