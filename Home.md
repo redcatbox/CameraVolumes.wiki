@@ -13,16 +13,14 @@ Note: Actual positions of side indicators are designed mostly for side-scroller 
 Volume have 6 sides - Front, Back, Right, Left, Top, Bottom.
 
 There are 2 options for camera movement - Open and Closed.
-
-Open side means - camera can pass through that side.
-
-Closed side means - camera should be blocked and not pass through it.
+- open side means - camera can pass through that side.
+- closed side means - camera should be blocked and not pass through it.
 
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 There are 2 options for camera transition between camera volumes - Smooth and Cut.
-Smooth transition means - camera parameters will be interpolated.
-Cut transition means - camera parameters will be instantly replaced.
+- smooth transition means - camera parameters will be interpolated.
+- cut transition means - camera parameters will be instantly replaced.
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
 
