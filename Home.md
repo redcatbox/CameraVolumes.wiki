@@ -11,7 +11,13 @@ Camera volume contains:
 - bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
 Note: Actual positions of side indicators are designed mostly for side-scroller level design process.
 
-Volume have 6 sides - Front, Back, Right, Left, Top, Bottom.
+Volume have 6 sides:
+- Front
+- Back
+- Right
+- Left
+- Top
+- Bottom
 
 There are 2 options for camera movement - Open and Closed.
 - open side means - camera can pass through that side.
@@ -38,7 +44,7 @@ Fixed camera always have the same position, and can look at specified point or a
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
-# Side-scroller/top-down implementation switch
+# Side-scroller/top-down switch
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
 You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
