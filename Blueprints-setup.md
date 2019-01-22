@@ -1,0 +1,1 @@
+To use this plugin in your blueprint project, follow the next steps.
