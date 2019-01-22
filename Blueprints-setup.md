@@ -10,4 +10,4 @@ To use this plugin in your blueprint project, follow the next steps:
 
 4. Create your game mode blueprint. Set it's PlayerControllerClass and DefaultPawnClass to your player controller and character blueprints.
 
-5. Place few camera volumes in level.
+5. Place few camera volumes in level and run game.
