@@ -2,12 +2,10 @@ There are few things that should be implemented/fixed:
 
 Done
 > 1. in this implementation, camera volume actor is kinda static. This is because all calculations based on this parameters which are calculated once in editor:
-
-> Code:
-> CamVolWorldMin
-> CamVolWorldMax
-> CamVolWorldMinCorrected
-> CamVolWorldMaxCorrected
+> - CamVolWorldMin
+> - CamVolWorldMax
+> - CamVolWorldMinCorrected
+> - CamVolWorldMaxCorrected
 > So, to make dynamic camera volume, which can be moved, this parameters must be calculated every tick.
 
 
