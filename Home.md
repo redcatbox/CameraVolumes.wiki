@@ -110,6 +110,8 @@ Fixed camera always have the same position, and can look at specified point or a
 
 3. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents.
 
+4. Do not make volumes very thin (especially on X axis), because it may cause issues with nearest side detection for transition. Try to keep extension at least 50 units.
+
 # Side-scroller/top-down switch
 
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
