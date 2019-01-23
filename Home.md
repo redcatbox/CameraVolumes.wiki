@@ -115,6 +115,7 @@ Fixed camera always have the same position, and can look at specified point or a
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game type.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
 You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
+
 - CameraVolumeActor
 - CameraVolumesCameraManager
 - CameraVolumesCharacter
