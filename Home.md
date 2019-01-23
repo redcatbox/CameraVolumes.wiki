@@ -42,11 +42,12 @@ There are 2 types of camera volumes provided:
 # Camera volume parameters
 
 **Transform**
-- Location
-- Rotation
-- Scale
+- Location.
+- Rotation. Shouldn't be changed!
+- Scale. Shouldn't be changed!
 
-**Note:** You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
+**Note:** See **Limitations** section for more info.
+
 
 **Camera**
 
@@ -103,6 +104,14 @@ The same for top-down game - camera must be blocked on VolumeExtent +Z coordinat
 Fixed camera always have the same position, and can look at specified point or at player pawn.
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
+
+# Limitations
+
+You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
+
+If you use volumes for side-scroller camera type, you must place volumes on exactly YZ plane (volume X coordinate must be == 0).
+
+
 
 # Side-scroller/top-down switch
 
