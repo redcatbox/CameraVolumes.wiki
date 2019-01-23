@@ -61,7 +61,7 @@ Fixed camera:
 - bFocalPointIsPlayer. Should fixed camera look at player pawn?
 
 **Volume**
-
+- Update Volume button. It should be used for manual update of volume parameters in case it not updated automatically in editor.
 - Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 - VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget.
 
