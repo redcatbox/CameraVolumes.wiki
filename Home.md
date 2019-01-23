@@ -48,7 +48,6 @@ There are 2 types of camera volumes provided:
 
 **Note:** See **Limitations** section for more info.
 
-
 **Camera**
 
 Transition:
@@ -73,8 +72,6 @@ Fixed camera:
 - Update Volume button. It should be used for manual volume update in case it not updated automatically in editor.
 - Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 - VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget. This always must be used to change volume size.
-
-**Note:** Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. There is one case for dynamic volume, if it's attached to other actor, and you move 
 
 **Sides Info**
 
@@ -107,11 +104,11 @@ Fixed camera always have the same position, and can look at specified point or a
 
 # Limitations
 
-You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
+1. You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
 
-If you use volumes for side-scroller camera type, you must place volumes on exactly YZ plane (volume X coordinate must be == 0).
+2. If you use volumes for side-scroller camera type, you must place volumes on exactly YZ plane (volume X coordinate must be == 0).
 
-
+3. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents.
 
 # Side-scroller/top-down switch
 
