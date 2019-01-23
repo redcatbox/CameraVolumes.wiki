@@ -9,7 +9,8 @@ Camera volume contains:
 - camera component used for preview;
 - few text render components used as indicators of volume sides settings.
 - bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
-Note: Actual positions of side indicators are designed mostly for side-scroller level design process.
+
+**Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
 Volume have 6 sides:
 - Front
@@ -26,8 +27,8 @@ There are 2 options for camera movement - Open and Closed.
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
-- normal transition means - camera parameters will be updated according to camera lag settings.
-- smooth transition means - camera parameters will be smoothly interpolated in specified time (1s by default).
+- normal transition means - camera parameters will be updated according to it's settings in player pawn, especially camera lag settings.
+- smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
 - cut transition means - camera parameters will be instantly replaced.
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
