@@ -41,6 +41,13 @@ There are 2 types of camera volumes provided:
 
 # Camera volume parameters
 
+**Transform**
+- Location
+- Rotation
+- Scale
+
+**Note:** You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
+
 **Camera**
 
 Transition:
@@ -61,9 +68,12 @@ Fixed camera:
 - bFocalPointIsPlayer. Should fixed camera look at player pawn?
 
 **Volume**
-- Update Volume button. It should be used for manual update of volume parameters in case it not updated automatically in editor.
+
+- Update Volume button. It should be used for manual volume update in case it not updated automatically in editor.
 - Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
-- VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget.
+- VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget. This always must be used to change volume size.
+
+**Note:** Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. There is one case for dynamic volume, if it's attached to other actor, and you move 
 
 **Sides Info**
 
