@@ -6,20 +6,20 @@ In your project *.Build.cs file, in PublicDependencyModuleNames add: "CameraVolu
 
 `public class MyGame : ModuleRules`
 `{`
-	`public MyGame(ReadOnlyTargetRules Target) : base(Target)`
-	`{`
-		`PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;`
+`public MyGame(ReadOnlyTargetRules Target) : base(Target)`
+`{`
+`PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;`
 
-		`PublicDependencyModuleNames.AddRange(`
-			`new string[] { `
-			`"Core", `
-			`"CoreUObject", `
-			`"Engine", `
-			`"InputCore", `
-			`"CameraVolumes"`
-			`}`
-		`);`
-	`}`
+`PublicDependencyModuleNames.AddRange(`
+`new string[] { `
+`"Core", `
+`"CoreUObject", `
+`"Engine", `
+`"InputCore", `
+`"CameraVolumes"`
+`}`
+`);`
+`}`
 `}`
 
 Now you can include / inherit plugin classes.
