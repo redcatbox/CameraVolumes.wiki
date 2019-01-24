@@ -25,3 +25,5 @@ public class CamVol : ModuleRules
 
 Now you can include / inherit plugin classes.
 
+Basically, you must use ACameraVolumesCameraManager as your player camera manager class, or inherit from it.
+And use ACameraVolumesCharacter as your player character class, or inherit from it.
