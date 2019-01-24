@@ -2,25 +2,25 @@ To use this plugin in your C++ project, follow the next steps:
 
 In your project *.Build.cs file, in PublicDependencyModuleNames add: "CameraVolumes". For example:
 
-using UnrealBuildTool;
+`using UnrealBuildTool;`
 
-public class MyGame : ModuleRules
-{
-	public MyGame(ReadOnlyTargetRules Target) : base(Target)
-	{
-		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+`public class MyGame : ModuleRules`
+`{`
+	`public MyGame(ReadOnlyTargetRules Target) : base(Target)`
+	`{`
+		`PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;`
 
-		PublicDependencyModuleNames.AddRange(
-			new string[] { 
-			"Core", 
-			"CoreUObject", 
-			"Engine", 
-			"InputCore", 
-			"CameraVolumes"
-			}
-		);
-	}
-}
+		`PublicDependencyModuleNames.AddRange(`
+			`new string[] { `
+			`"Core", `
+			`"CoreUObject", `
+			`"Engine", `
+			`"InputCore", `
+			`"CameraVolumes"`
+			`}`
+		`);`
+	`}`
+`}`
 
 Now you can include / inherit plugin classes.
 
