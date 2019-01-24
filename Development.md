@@ -93,3 +93,5 @@ For example:
     //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
+
+In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate. Similar to it, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate.
