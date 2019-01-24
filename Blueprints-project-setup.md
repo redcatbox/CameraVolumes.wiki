@@ -15,6 +15,3 @@ To use this plugin in your blueprint project, follow the next steps:
 **Example video:**
 
 [![EV](http://img.youtube.com/vi/koMLZiDoQ0M/0.jpg)](http://www.youtube.com/watch?v=koMLZiDoQ0M)
-
-
-[https://www.youtube.com/watch?v=koMLZiDoQ0M](https://www.youtube.com/watch?v=koMLZiDoQ0M)
