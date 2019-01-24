@@ -2,35 +2,31 @@
 
 Player pawn enables camera volumes check when it's BeginOverlap triggered with camera volume actor.
 
-
-if (camera volumes check is disabled)
-{
-	use camera parameters from pawn;
-	calculate new camera transform according to transition and lag;
-}
-else
-{
-	get array of volumes stored in pawn;
-	if (array of volumes is empty)
+	if (camera volumes check is disabled)
 	{
-		get array of volumes by GetOverlappingActors function;
-		if (array of volumes is empty)
-		{
-			current volume is not valid;
-			disable camera volumes check; // until character overlaps new volume
-		}
+		use camera parameters from pawn;
+		calculate new camera transform according to transition and lag;
 	}
 	else
 	{
-		process volumes array
+		get array of volumes stored in pawn;
+		if (array of volumes is empty)
 		{
-			if (player pivot is inside volume)
-			{
-				get volume with highest priority and store as current volume;
-			}
-			else
+			get array of volumes by GetOverlappingActors function;
+			if (array of volumes is empty)
 			{
 				current volume is not valid;
+				disable camera volumes check; // until character overlaps new volume
+			}
+		}
+		else
+		{
+			process volumes array
+			{
+				if (player pivot is inside volume)
+					get volume with highest priority and store as current volume;
+				else
+					current volume is not valid;
 			}
 		}
 	}
@@ -78,7 +74,6 @@ else
 			calculate new camera transform according to transition and lag;
 		}
 	}
-}
 
 # Side-scroller/top-down switch
 
