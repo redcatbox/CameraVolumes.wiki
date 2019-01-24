@@ -45,7 +45,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 Coordinate system is the same as in Side Scroller Template project.
 Movable camera always oriented to -X direction, and moves in YZ plane.
 
-![https://forums.unrealengine.com/filedata/fetch?photoid=1576618](COORDS)
+![C](https://forums.unrealengine.com/filedata/fetch?photoid=1576618)
 
 # Camera volume parameters
 
