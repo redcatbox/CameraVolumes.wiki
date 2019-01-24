@@ -40,8 +40,6 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 - smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
 - cut transition means - camera parameters will be instantly replaced.
 
-**Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
-
 # Camera volume parameters
 
 **Transform**
