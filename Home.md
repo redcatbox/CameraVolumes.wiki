@@ -10,7 +10,13 @@ Of course, it can be used to override any other camera type if you implement it.
 
 ![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
 
-Camera volume contains:
+# Camera volume types
+
+There are 2 types of camera volumes provided:
+- CameraVolumeActor - is static type of camera volume.
+- CameraVolumeDynamicActor - is dynamic type of camera volume which can be moved in space.
+
+# Camera volume components
 - box collision primitive component, that used to detect collision with player pawn and set camera limits;
 - camera component used for preview;
 - few text render components used as indicators of volume sides settings.
@@ -38,12 +44,6 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 - cut transition means - camera parameters will be instantly replaced.
 
 **Note:** Not all 6 sides are necessary for any game type. For example, for classic side-scroller game it will be enough only 4 sides - Right, Left, Top, Bottom. So, tune it on your own.
-
-# Camera volume types
-
-There are 2 types of camera volumes provided:
-- CameraVolumeActor - is static type of camera volume.
-- CameraVolumeDynamicActor - is dynamic type of camera volume which can be moved in space.
 
 # Camera volume parameters
 
