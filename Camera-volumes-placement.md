@@ -3,3 +3,4 @@ Complete basic setup for your project type:
 - [CPP project setup](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
 
 Open map and place camera volume in it.
+First of all you must 
