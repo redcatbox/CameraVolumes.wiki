@@ -18,7 +18,7 @@ Camera volume contains:
 
 **Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
-Volume have 4 sides:
+Volume have 6 sides:
 - Front
 - Back
 - Right
