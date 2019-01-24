@@ -1,6 +1,8 @@
 # Description
 Camera volume is an actor, which defines camera parameters and movement behavior for planar camera types (side-scroller/top-down) in specified location.
 
+This system created to achieve camera behavior similar to games like Child of Light, Shadow Complex, Rayman Origins and more.
+
 **Video of example project:**
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
