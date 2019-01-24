@@ -128,9 +128,8 @@ For example:
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
 
-# Example project
+# Related links
 
-Provided project contains:
-- CameraVolumes plugin.
-- Example of C++ inherited classes.
-- Examples of Blueprints inherited classes.
+1. [How to integrate this system into your Blueprints project](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
+
+2. [How to integrate this system into your C++ project](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
