@@ -34,7 +34,7 @@ Basically, you must use **ACameraVolumesCameraManager** as your player camera ma
 		PlayerCameraManagerClass = ACameraVolumesCameraManager::StaticClass();
 	}
 
-And use ACameraVolumesCharacter as your player character class, or inherit from it. For example:
+And use **ACameraVolumesCharacter** as your player character class, or inherit from it. For example:
 
 	#pragma once
 
