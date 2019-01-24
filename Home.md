@@ -19,6 +19,8 @@ Camera volume contains:
 **Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
 Volume have 4 sides:
+- Front
+- Back
 - Right
 - Left
 - Top
@@ -80,6 +82,8 @@ Fixed camera:
 **Sides Info**
 
 SideInfo structs for every side of volume:
+- FrontSide
+- BackSide
 - RightSide
 - LeftSide
 - TopSide
@@ -93,7 +97,7 @@ Every struct contains:
 
 Movable camera will update it's position according to player pawn position and camera volumes.
 
-In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate.
+In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy, and I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed.
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
