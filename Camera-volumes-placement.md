@@ -1,6 +1,4 @@
-Complete basic setup for your project type:
-- [Blueprints project setup](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
-- [CPP project setup](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
+You can place camera volume in map like any other actor - simply search Camera Volume Actor in "Search Classes" field.
 
-Open map and place camera volume in it.
-First of all you must 
+![ACTOR](https://forums.unrealengine.com/filedata/fetch?photoid=1576623)
+
