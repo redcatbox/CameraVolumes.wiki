@@ -40,6 +40,13 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 - smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
 - cut transition means - camera parameters will be instantly replaced.
 
+# Coordinate system
+
+Coordinate system is the same as in Side Scroller Template project.
+Movable camera always oriented to -X direction, and moves in YZ plane.
+
+![https://forums.unrealengine.com/filedata/fetch?photoid=1576618](COORDS)
+
 # Camera volume parameters
 
 **Transform**
