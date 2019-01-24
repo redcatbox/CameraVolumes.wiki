@@ -2,6 +2,12 @@
 Camera volume is an actor, which defines camera parameters and movement behavior for planar camera types (side-scroller/top-down) in specified location.
 Of course, it can be used to override any other camera type if you implement it...
 
+**Video of example project:**
+
+[![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
+
+# Overview
+
 ![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
 
 Camera volume contains:
