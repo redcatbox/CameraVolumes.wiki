@@ -1,5 +1,5 @@
 # Description
-Camera volume is an actor, which defines camera parameters and movement behavior for planar camera types (side-scroller/top-down) in specified location.
+Camera volume is an actor, which defines camera parameters and movement behavior for side-scroller camera in specified location.
 
 This system created to achieve camera behavior similar to games like Child of Light, Shadow Complex, Rayman Origins and more.
 
@@ -14,6 +14,7 @@ There are 2 types of camera volumes provided:
 - CameraVolumeDynamicActor - is dynamic type of camera volume which can be moved in space.
 
 # Camera volume components
+
 - box collision primitive component, that used to detect collision with player pawn and set camera limits;
 - camera component used for preview;
 - few text render components used as indicators of volume sides settings.
