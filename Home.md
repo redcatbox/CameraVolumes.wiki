@@ -5,10 +5,6 @@ Camera volume is an actor, which defines camera parameters and movement behavior
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
 
-# Overview
-
-![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
-
 # Camera volume types
 
 There are 2 types of camera volumes provided:
@@ -20,6 +16,8 @@ There are 2 types of camera volumes provided:
 - camera component used for preview;
 - few text render components used as indicators of volume sides settings.
 - bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
+
+![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
 
 **Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
