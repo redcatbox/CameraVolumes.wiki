@@ -78,8 +78,6 @@ Player pawn enables camera volumes check when it's BeginOverlap triggered with c
 # Side-scroller/top-down switch
 
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game.
-
-You can find top-down related things in code - Front and Back sides and so on.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
 You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
 
