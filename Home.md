@@ -93,7 +93,7 @@ Every struct contains:
 
 Movable camera will update it's position according to player pawn position and camera volumes.
 
-In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X.
+In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy. I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate.
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
