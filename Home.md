@@ -70,7 +70,7 @@ FieldOfView:
 
 Movable camera:
 - bOverrideCameraOffset. Should override camera offset?
-- CameraOffset. New camera offset. Clamped (10.0, 10000.0).
+- CameraOffset. New camera offset.
 
 Fixed camera:
 - bFixedCamera. Should camera use fixed location?
