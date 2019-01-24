@@ -93,4 +93,4 @@ For example:
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
 
-In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate. Similar to it, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate.
+In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate. Similar to it, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate when **Top** side is closed.
