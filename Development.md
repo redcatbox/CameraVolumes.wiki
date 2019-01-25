@@ -1,6 +1,6 @@
 # Basic algorithm
 
-Player pawn enables camera volumes check when it's BeginOverlap triggered with camera volume actor.
+Player character enables camera volumes check when it's BeginOverlap triggered with camera volume actor.
 
 	if (camera volumes check is disabled)
 	{
