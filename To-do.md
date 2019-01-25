@@ -12,4 +12,8 @@ Done
 2. I have one monitor 1920*1200 (16*10), and when I run game with camera aspect ratio 16*9 in full screen, I've noticed that camera blocking on closed sides calculated with some offset.
 I think this is because calculations based on camera aspect ratio, but should be corrected to screen aspect ratio.
 
-Maybe I will find some time in future to implement/fix this things.
+3. Add ability to override rotation in volume for movable camera.
+
+4. Add config for side-scroller/top-down implementation switch.
+
+5. Paper2D integration?
