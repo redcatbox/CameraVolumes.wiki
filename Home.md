@@ -45,7 +45,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 # Coordinate system
 
-Coordinate system is the same as in Side Scroller Template project.
+Coordinate system is the same as in UE4 side-scroller template project.
 Movable camera always oriented to -X direction, and moves in YZ plane.
 
 ![C](https://forums.unrealengine.com/filedata/fetch?photoid=1576618)
@@ -53,6 +53,7 @@ Movable camera always oriented to -X direction, and moves in YZ plane.
 # Camera volume parameters
 
 **Transform**
+
 - Location.
 - Rotation. Shouldn't be changed!
 - Scale. Shouldn't be changed!
@@ -118,7 +119,7 @@ Fixed camera always have the same position, and can look at specified point or a
 
 2. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents.
 
-3. Do not make volumes very thin (especially on X axis), because it may cause issues with nearest side detection for transition. Try to keep extension at least 50 units.
+3. Do not make volumes very thin (especially on X axis), because it may cause issues with nearest side detection for transition.
 
 
 
