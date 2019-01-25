@@ -1,4 +1,4 @@
-Placement###
+### Placement
 
 You can place camera volume in map like any other actor - simply search Camera Volume Actor in "Search Classes" field.
 
@@ -6,7 +6,7 @@ You can place camera volume in map like any other actor - simply search Camera V
 
 After you place it in map, you can start to adjust it settings.
 
-Setting sides info###
+### Setting sides info
 
 For example, you want to block camera inside of some room. So, you set it's Right, Left, Top and Bottom sides as Closed. But if you start the game, you will notice that camera is not blocked as expected. This is because camera calculations performed according to all 6 sides.
 If you'd make calculations only for 4 sides, your camera will be blocked right on player character X coordinate (left image). This is not handy, so this system also uses Front side to block camera on it's X coordinate (right image):
