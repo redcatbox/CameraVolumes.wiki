@@ -20,7 +20,7 @@ There are 2 types of camera volumes provided:
 - few text render components used as indicators of volume sides settings.
 - bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
 
-![Camera volume](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
+![Camera volume](https://drive.google.com/open?id=1-QhhYLqfVemMWp426zV0sqk9FZ11CKpI)
 
 **Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
