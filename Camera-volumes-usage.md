@@ -13,6 +13,8 @@ For better player experience, it is desired to use the same side types and trans
 
 ![AD](https://forums.unrealengine.com/filedata/fetch?photoid=1576890)
 
+If you need to disable whole camera updating process, you can call SetUpdateCamera function in CameraVolumeCameraManager:
+![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
 
 **Limitations:**
 1. Camera volume actors shouldn't be rotated or scaled, because in current implementation it is not processed.
