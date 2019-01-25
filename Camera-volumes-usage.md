@@ -49,6 +49,6 @@ Volumes with equal priorities must stand side to side. Volumes with different pr
 ### Optimization
 
 Camera calculations take some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
-To do this - use **SetUpdateCamera** function in CameraVolumeCameraManager:
+To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
