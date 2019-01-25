@@ -23,27 +23,27 @@ Also, this system uses all 6 sides to support characters that moving in any dire
 ![PR](https://forums.unrealengine.com/filedata/fetch?photoid=1576921)
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
-- Normal transition uses camera parameters from player character and basically depends on camera lag settings. Usually should be used with Open sides, but sometimes can be used with Closed sides.
-- Smooth transition works like simple linear interpolation in time specified in volume settings. Usually should be used with Closed sides.
+- Normal transition uses camera parameters from player character and basically depends on camera lag settings. Usually should be used with Open sides.
+- Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
-### Priority
+In case character passes from void into volume, or between nearby volumes - will be used transition set in side he passed in.
 
-Priority should be used to let system know which one of few overlapped volumes is more important.
-
-For example, you can have one big volume that covers some big room and have big camera offset, and few smaller volumes inside of it that covers specific parts of that room with small offsets to zoom in.
-Because we are talking about volumes in volumes, it is true that inner volume always have bigger priority.
-
-Camera will pass through open sides.
-In case when character passed from void into volume, or between nearby volumes - transition set in side he passed in will be used.
-In case when character passed from volume that is inside another volume, or from volume to void - transition set in side he passed from will be used.
+In case character passes from volume that is inside another volume, or from volume to void - will be used transition set in side he passed from.
 
 For better player experience, it is desired to use the same side types and transitions types for adjoining sides of nearby volumes.
 
 ![AD](https://forums.unrealengine.com/filedata/fetch?photoid=1576890)
 
-If you need to disable whole camera updating process, you can call SetUpdateCamera function in CameraVolumeCameraManager:
-![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
+### Priority
 
-**Limitations:**
-1. Camera volume actors shouldn't be rotated or scaled, because in current implementation it is not processed.
+Priority used to let camera manager know which one of few overlapped volumes is more important.
+
+For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small offsets to zoom in.
+Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
+
+
+
+If you need to disable whole camera updating process, you can call SetUpdateCamera function in CameraVolumeCameraManager:
+
+![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
