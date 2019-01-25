@@ -15,7 +15,7 @@ There are 2 types of camera volumes provided:
 
 # Camera volume components
 
-- box collision primitive component, that used to detect collision with player pawn and set camera limits;
+- box collision primitive component, that used to detect collision with player character and set camera limits;
 - camera component used for preview;
 - few text render components used as indicators of volume sides settings.
 - bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
@@ -39,7 +39,7 @@ There are 2 options for camera movement - Open and Closed.
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
-- normal transition means - camera parameters will be updated according to it's settings in player pawn, especially camera lag settings.
+- normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
 - smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
 - cut transition means - camera parameters will be instantly replaced.
 
@@ -77,7 +77,7 @@ Fixed camera:
 - bFixedCamera. Should camera use fixed location?
 - FixedCameraLocation. New camera fixed location. Uses MakeEditWidget.
 - FixedCameraFocalPoint. Location that fixed camera look at. Uses MakeEditWidget.
-- bFocalPointIsPlayer. Should fixed camera look at player pawn?
+- bFocalPointIsPlayer. Should fixed camera look at player character?
 
 **Volume**
 
@@ -101,15 +101,15 @@ Every struct contains:
 
 # Movable camera
 
-Movable camera will update it's position according to player pawn position and camera volumes.
+Movable camera will update it's position according to player character position and camera volumes.
 
-In simple side-scroller implementation, camera will be blocked on player's pawn X coordinate. This is not handy, and I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed.
+In simple side-scroller implementation, camera will be blocked on player's character X coordinate. This is not handy, and I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed.
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
 # Fixed camera
 
-Fixed camera always have the same position, and can look at specified point or at player pawn.
+Fixed camera always have the same position, and can look at specified point or at player character.
 
 ![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
