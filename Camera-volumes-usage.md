@@ -40,10 +40,13 @@ For better player experience, it is desired to use the same side types and trans
 Priority used to let camera manager know which one of few overlapped volumes is more important.
 
 For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small offsets to zoom in.
+
 Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
+Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
+### Optimizations
 
-
-If you need to disable whole camera updating process, you can call SetUpdateCamera function in CameraVolumeCameraManager:
+Camera calculations take some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
+To do this - use **SetUpdateCamera** function in CameraVolumeCameraManager:
 
 ![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
