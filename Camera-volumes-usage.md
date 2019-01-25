@@ -23,8 +23,8 @@ Also, this system uses all 6 sides to support characters that moving in any dire
 ![PR](https://forums.unrealengine.com/filedata/fetch?photoid=1576921)
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
-- Normal transition uses camera parameters from player character and basically depends on camera lag settings. Usually should be used with Open sides.
-- Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides.
+- Normal transition uses camera parameters from player character and basically depends on camera lag settings. Usually should be used with Open sides, but sometimes can be applied to Closed.
+- Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides, but sometimes can be applied to Open.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
 In case character passes from void into volume, or between nearby volumes - will be used transition set in side he passed in.
@@ -37,14 +37,16 @@ For better player experience, it is desired to use the same side types and trans
 
 ### Priority
 
-Priority used to let camera manager know which one of few overlapped volumes is more important.
+Priority using to let camera manager know which one of few overlapped volumes is more important.
 
 For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small offsets to zoom in.
+
+![PRI](https://forums.unrealengine.com/filedata/fetch?photoid=1577024)
 
 Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
-### Optimizations
+### Optimization
 
 Camera calculations take some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
 To do this - use **SetUpdateCamera** function in CameraVolumeCameraManager:
