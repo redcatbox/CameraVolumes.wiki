@@ -7,6 +7,27 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
 
+# Player character
+
+Player character contains camera component and camera parameters, that can be found in **DefaultCameraParameters** category.
+
+- DefaultCameraLocation. Camera location that relative to player character location.
+- DefaultCameraFocalPoint. Camera focal point that relative to player character location.
+- DefaultCameraFieldOfView. Default camera FOV.
+
+- bEnableCameraLocationLag. Should camera use location lag?
+- CameraLocationLagSpeed. Camera location lag speed.
+- bEnableCameraRotationLag. Should camera use rotation lag?
+- CameraRotationLagSpeed. Camera rotation lag speed.
+- bEnableCameraFOVInterpolation. Should camera use FOV interpolation?
+- CameraFOVInterpolationSpeed. Camera FOV Interpolation speed.
+
+Because default camera location is relative to player character location, camera will move with him in any direction, esprecially into screen depth (+X in side-scroller). Of course if character can move into depth.
+But usually camera should stay on the same depth, so camera location must be relative to camera volume location.
+There is special parameter in camera volume, that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki#camera-volume-parameters).
+
+Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
+
 # Camera volume types
 
 There are 2 types of camera volumes provided:
@@ -56,6 +77,26 @@ By default, movable camera oriented to -X direction, and moves in YZ plane.
 - Rotation and Scale. Shouldn't be changed. See **Limitations** section for more info.
 
 **Camera**
+
+CameraMobility:
+
+MovableCamera
+CameraMobility = Movable.
+Camera will be attached to player character and move with it.
+- CameraLocation used as relative to player character location.
+- CameraFocalPoint used as relative to player character location.
+- bFocalPointIsPlayer always will be true.
+
+StaticCamera
+CameraMobility = Static.
+Camera will stay in camera location.
+- CameraLocation used as world location.
+
+If bFocalPointIsPlayer = false:
+- CameraFocalPoint used as world focal point.
+
+If bFocalPointIsPlayer = true:
+- CameraFocalPoint used as relative to player character location.
 
 Transition:
 - CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
