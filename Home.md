@@ -10,19 +10,17 @@ This system created to achieve camera behavior similar to games like Child of Li
 # Camera volume types
 
 There are 2 types of camera volumes provided:
-- CameraVolumeActor - is static type of camera volume.
-- CameraVolumeDynamicActor - is dynamic type of camera volume which can be moved in space.
+- CameraVolumeActor - static type of camera volume.
+- CameraVolumeDynamicActor - dynamic type of camera volume, that can be moved in runtime.
 
 # Camera volume components
 
-- box collision primitive component, that used to detect collision with player character and set camera limits;
-- camera component used for preview;
-- few text render components used as indicators of volume sides settings.
-- bunch of parameters to set volume sides types, camera offset/FOV, to use fixed camera and more.
+- Root billboard component.
+- Box collision primitive component, used to detect collision with player character and set camera limits;
+- Camera component, used for preview;
+- few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
 
 ![CV](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
-
-**Note:** Actual positions of side indicators designed mostly for side-scroller level design process.
 
 Volume have 6 sides:
 - Front
@@ -46,7 +44,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 # Coordinate system
 
 Coordinate system is the same as in UE4 side-scroller template project.
-Movable camera always oriented to -X direction, and moves in YZ plane.
+By default, movable camera oriented to -X direction, and moves in YZ plane.
 
 ![C](https://forums.unrealengine.com/filedata/fetch?photoid=1576618)
 
@@ -55,10 +53,7 @@ Movable camera always oriented to -X direction, and moves in YZ plane.
 **Transform**
 
 - Location.
-- Rotation. Shouldn't be changed!
-- Scale. Shouldn't be changed!
-
-**Note:** See **Limitations** section for more info.
+- Rotation and Scale. Shouldn't be changed. See **Limitations** section for more info.
 
 **Camera**
 
@@ -87,7 +82,7 @@ Fixed camera:
 
 **Sides Info**
 
-SideInfo structs for every side of volume:
+6 SideInfo structs for every side of volume:
 - FrontSide
 - BackSide
 - RightSide
@@ -120,8 +115,6 @@ Fixed camera always have the same position, and can look at specified point or a
 2. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents.
 
 3. Do not make volumes very thin (especially on X axis), because it may cause issues with nearest side detection for transition.
-
-
 
 # Related links
 
