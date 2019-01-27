@@ -138,11 +138,11 @@ In simple side-scroller implementation, camera will be blocked on player's chara
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
-# Fixed camera
+# Static camera
 
-Fixed camera always have the same position, and can look at specified point or at player character.
+Static camera stays on the same position, and will look at focal point or at player character.
 
-![Fixed camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
+![Static camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
 
 # Limitations
 
