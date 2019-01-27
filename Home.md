@@ -31,8 +31,8 @@ Also, player character uses BeginOverlap and EndOverlap events of it's capsule c
 # Camera volume types
 
 There are 2 types of camera volumes provided:
-- CameraVolumeActor - static type of camera volume.
-- CameraVolumeDynamicActor - dynamic type of camera volume, that can be moved in runtime.
+- CameraVolumeActor - static camera volume.
+- CameraVolumeDynamicActor - dynamic camera volume, that can be moved in space during runtime.
 
 # Camera volume components
 
@@ -52,20 +52,19 @@ Volume have 6 sides:
 - Bottom
 
 There are 2 options for camera movement - Open and Closed.
-- open side means - camera can pass through that side.
-- closed side means - camera should be blocked and not pass through it.
+- Open side means - camera can pass through that side.
+- Closed side means - camera should be blocked and not pass through it.
 
 ![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
-- normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
-- smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
-- cut transition means - camera parameters will be instantly replaced.
+- Normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
+- Smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
+- Cut transition means - camera parameters will be instantly replaced.
 
 # Coordinate system
 
-Coordinate system is the same as in UE4 side-scroller template project.
-By default, movable camera oriented to -X direction, and moves in YZ plane.
+Coordinate system is the same as in UE4 side-scroller template project - by default, movable camera oriented to -X direction, and moves in YZ plane.
 
 ![C](https://forums.unrealengine.com/filedata/fetch?photoid=1576618)
 
@@ -80,13 +79,13 @@ By default, movable camera oriented to -X direction, and moves in YZ plane.
 
 CameraMobility:
 
-Movable
+Movable.
 Camera will be attached to player character and move with it.
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
 - bFocalPointIsPlayer always will be true.
 
-Static
+Static.
 Camera will stay in camera location.
 - CameraLocation used as world location.
 
