@@ -80,15 +80,13 @@ By default, movable camera oriented to -X direction, and moves in YZ plane.
 
 CameraMobility:
 
-MovableCamera
-CameraMobility = Movable.
+Movable
 Camera will be attached to player character and move with it.
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
 - bFocalPointIsPlayer always will be true.
 
-StaticCamera
-CameraMobility = Static.
+Static
 Camera will stay in camera location.
 - CameraLocation used as world location.
 
@@ -98,22 +96,19 @@ If bFocalPointIsPlayer = false:
 If bFocalPointIsPlayer = true:
 - CameraFocalPoint used as relative to player character location.
 
-Transition:
-- CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
+- bOverrideCameraLocation. Should override camera location?
+- CameraLocation. New camera location.
 
-FieldOfView:
+- bCameraLocationRelativeToVolume. Should camera location be relative to volume?
+
+- bOverrideCameraFocalPoint. Should override camera focal point?
+- CameraFocalPoint. New camera focal point.
+- bFocalPointIsPlayer. Should camera look at player character?
+
 - bOverrideCameraFieldOfView. Should override camera FOV?
-- CameraFieldOfView. New camera FOV. Clamped (0.001, 360.0).
+- CameraFieldOfView. New camera FOV.
 
-Movable camera:
-- bOverrideCameraOffset. Should override camera offset?
-- CameraOffset. New camera offset.
-
-Fixed camera:
-- bFixedCamera. Should camera use fixed location?
-- FixedCameraLocation. New camera fixed location. Uses MakeEditWidget.
-- FixedCameraFocalPoint. Location that fixed camera look at. Uses MakeEditWidget.
-- bFocalPointIsPlayer. Should fixed camera look at player character?
+- CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
 
 **Volume**
 
