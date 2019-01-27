@@ -22,9 +22,8 @@ Player character contains camera component and camera parameters, that can be fo
 - bEnableCameraFOVInterpolation. Should camera use FOV interpolation?
 - CameraFOVInterpolationSpeed. Camera FOV Interpolation speed.
 
-Because default camera location is relative to player character location, camera will move with him in any direction, esprecially into screen depth (+X in side-scroller). Of course if character can move into depth.
-But usually camera should stay on the same depth, so camera location must be relative to camera volume location.
-There is special parameter in camera volume, that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki#camera-volume-parameters).
+Because default camera location is relative to player character location, camera will move with him in any direction, esprecially into screen depth (+X direction for side-scroller), of course if character can move into depth. But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth.
+In camera volume you will find parameter that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki#camera-volume-parameters).
 
 Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
 
@@ -73,7 +72,7 @@ Coordinate system is the same as in UE4 side-scroller template project - by defa
 **Transform**
 
 - Location.
-- Rotation and Scale. Shouldn't be changed. See **Limitations** section for more info.
+- Rotation and Scale. Shouldn't be changed. See [Limitations](https://github.com/redcatbox/CameraVolumes/wiki#limitations) section for more info.
 
 **Camera**
 
@@ -86,8 +85,9 @@ Camera will be attached to player character and move with it.
 - bFocalPointIsPlayer always will be true.
 
 Static.
-Camera will stay in camera location.
+Camera will stay in specified location.
 - CameraLocation used as world location.
+- bOverrideCameraFocalPoint alwaus will be true.
 
 If bFocalPointIsPlayer = false:
 - CameraFocalPoint used as world focal point.
@@ -98,7 +98,7 @@ If bFocalPointIsPlayer = true:
 - bOverrideCameraLocation. Should override camera location?
 - CameraLocation. New camera location.
 
-- bCameraLocationRelativeToVolume. Should camera location be relative to volume?
+- bCameraLocationRelativeToVolume. Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
 - bOverrideCameraFocalPoint. Should override camera focal point?
 - CameraFocalPoint. New camera focal point.
