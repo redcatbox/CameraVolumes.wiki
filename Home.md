@@ -95,6 +95,8 @@ If bFocalPointIsPlayer = false:
 If bFocalPointIsPlayer = true:
 - CameraFocalPoint used as relative to player character location.
 
+Other parameters:
+
 - bOverrideCameraLocation. Should override camera location?
 - CameraLocation. New camera location.
 
