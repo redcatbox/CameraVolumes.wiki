@@ -121,7 +121,7 @@ If bFocalPointIsPlayer = true:
 
 **VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
 
-**Sides Info**
+## Sides Info
 
 6 SideInfo structs for every side of volume:
 - FrontSide
