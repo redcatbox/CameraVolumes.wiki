@@ -11,6 +11,8 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 By definition, this system applies only to third-person camera games, and, by default, only to side-scroller games.
 
+It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami or Battle City. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scroller-top-down-switch) for more info.
+
 # Player character
 
 Player character contains camera component and camera parameters, that can be found in **DefaultCameraParameters** category.
