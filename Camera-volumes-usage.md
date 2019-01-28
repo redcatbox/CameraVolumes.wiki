@@ -39,7 +39,7 @@ For better player experience, it is desired to use the same side types and trans
 
 ### Priority
 
-Priority using to let camera manager know which one of few overlapped volumes is more important.
+Priority used to let camera manager know which one of few overlapped volumes is more important.
 
 For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small camera offsets to zoom in.
 
