@@ -58,8 +58,6 @@ There are 2 options for camera movement - Open and Closed.
 - Open side means - camera can pass through that side.
 - Closed side means - camera should be blocked and not pass through it.
 
-![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
-
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
 - Normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
 - Smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
@@ -141,11 +139,9 @@ Every struct contains:
 
 # Movable camera
 
-Movable camera updates it's position according to player character position and camera volumes.
+Movable camera updates it's position according to player character position and camera volumes sides info.
 
-In side-scroller camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed. Read more about it in [Camera volumes usage](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage)
-
-![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
+![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
 
 # Static camera
 
