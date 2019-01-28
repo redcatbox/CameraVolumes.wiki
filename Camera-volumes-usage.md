@@ -1,6 +1,6 @@
 ### Placement
 
-You can place camera volume in map like any other actor - simply search Camera Volume Actor in "Search Classes" field.
+You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
 
 ![ACTOR](https://forums.unrealengine.com/filedata/fetch?photoid=1576623)
 
@@ -13,7 +13,7 @@ Do not make volumes very thin, esprecially on X axis, because it may cause error
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides.
 
 For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. But if you start the game, you will notice that camera is not blocked as expected. This is because camera calculations performed according to all 6 sides.
-If you'd make calculations only for 4 sides, your camera will be blocked on player character X coordinate (left image). This is not handy, so this system also uses Front side to block camera on it's X coordinate (right image):
+If you'd make calculations only for 4 sides, your camera will be blocked on player character X coordinate depth (left image). This is not handy, so this system also uses Front side to block camera on it's X coordinate depth (right image):
 
 ![BL2](https://forums.unrealengine.com/filedata/fetch?photoid=1576910)
 
@@ -25,13 +25,13 @@ Also, this system uses all 6 sides to support characters that moving in any dire
 ![PR](https://forums.unrealengine.com/filedata/fetch?photoid=1576921)
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
-- Normal transition uses camera parameters from player character and basically depends on camera lag settings. Usually should be used with Open sides, but sometimes can be applied to Closed.
+- Normal transition uses camera lag settings from player character. Usually should be used with Open sides, but sometimes can be applied to Closed.
 - Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides, but sometimes can be applied to Open.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
-In case character passes from void into volume, or between nearby volumes - will be used transition set in side he passed in.
+In case character passes from void into volume, or between nearby volumes - will be used transition from side he passed in.
 
-In case character passes from volume that is inside another volume, or from volume to void - will be used transition set in side he passed from.
+In case character passes from volume that is inside another volume, or from volume into void - will be used transition from side he passed from.
 
 For better player experience, it is desired to use the same side types and transitions types for adjoining sides of nearby volumes.
 
@@ -41,16 +41,17 @@ For better player experience, it is desired to use the same side types and trans
 
 Priority using to let camera manager know which one of few overlapped volumes is more important.
 
-For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small offsets to zoom in.
+For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small camera offsets to zoom in.
 
 ![PRI](https://forums.unrealengine.com/filedata/fetch?photoid=1577024)
 
 Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
+
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
 ### Optimization
 
-Camera calculations take some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
+Camera calculations takes some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
 To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
