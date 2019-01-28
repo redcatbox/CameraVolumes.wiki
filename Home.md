@@ -7,6 +7,10 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
 
+# Game types and camera
+
+By definition, this system applies only to third-person camera games, and, by default, only to side-scroller games.
+
 # Player character
 
 Player character contains camera component and camera parameters, that can be found in **DefaultCameraParameters** category.
