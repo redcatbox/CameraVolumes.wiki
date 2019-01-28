@@ -1,4 +1,4 @@
-### Placement
+# Placement
 
 You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
 
@@ -8,7 +8,9 @@ You can move volume in any direction, but you shouldn't change it's rotation and
 
 Do not make volumes very thin, esprecially on X axis, because it may cause errors with side transitions detection. Try to keep volume extent on every axis at least 50 units.
 
-### Sides info
+# Game types and camera
+
+# Sides info
 
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides.
 
@@ -37,7 +39,7 @@ For better player experience, it is desired to use the same side types and trans
 
 ![AD](https://forums.unrealengine.com/filedata/fetch?photoid=1576890)
 
-### Priority
+# Priority
 
 Priority used to let camera manager know which one of few overlapped volumes is more important.
 
@@ -49,7 +51,7 @@ Because we are talking about volumes in volumes, it is true that inner volumes a
 
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
-### Optimization
+# Optimization
 
 Camera calculations takes some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
 To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
