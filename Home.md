@@ -38,7 +38,7 @@ There are 2 types of camera volumes provided:
 - Root billboard component.
 - Box collision primitive component, used to detect collision with player character and set camera limits;
 - Camera component, used for preview;
-- few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
+- Few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
 
 ![CV](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
 
@@ -69,25 +69,25 @@ Coordinate system is the same as in UE4 side-scroller template project - by defa
 
 # Camera volume parameters
 
-**Transform**
+## Transform
 
 - Location.
 - Rotation and Scale. Shouldn't be changed. See [Limitations](https://github.com/redcatbox/CameraVolumes/wiki#limitations) section for more info.
 
-**Camera**
+## Camera
 
-CameraMobility:
+**CameraMobility**
 
 Movable.
 Camera will be attached to player character and move with it.
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
-- bFocalPointIsPlayer always will be true.
+- bFocalPointIsPlayer will be true.
 
 Static.
 Camera will stay in specified location.
 - CameraLocation used as world location.
-- bOverrideCameraFocalPoint alwaus will be true.
+- bOverrideCameraFocalPoint will be true.
 
 If bFocalPointIsPlayer = false:
 - CameraFocalPoint used as world focal point.
@@ -95,27 +95,31 @@ If bFocalPointIsPlayer = false:
 If bFocalPointIsPlayer = true:
 - CameraFocalPoint used as relative to player character location.
 
-Other parameters:
+**bOverrideCameraLocation.** Should override camera location?
 
-- bOverrideCameraLocation. Should override camera location?
-- CameraLocation. New camera location.
+**CameraLocation.** New camera location.
 
-- bCameraLocationRelativeToVolume. Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
+**bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
-- bOverrideCameraFocalPoint. Should override camera focal point?
-- CameraFocalPoint. New camera focal point.
-- bFocalPointIsPlayer. Should camera look at player character?
+**bOverrideCameraFocalPoint.** Should override camera focal point?
 
-- bOverrideCameraFieldOfView. Should override camera FOV?
-- CameraFieldOfView. New camera FOV.
+**CameraFocalPoint.** New camera focal point.
 
-- CameraSmoothTransitionTime. Time of smooth camera transition. Clamped (0.1, 10.0).
+**bFocalPointIsPlayer.** Should camera look at player character?
 
-**Volume**
+**bOverrideCameraFieldOfView.** Should override camera FOV?
 
-- Update Volume button. It should be used for manual volume update in case it not updated automatically in editor.
-- Priority. Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
-- VolumeExtent. Extent of camera volume box collision. Uses MakeEditWidget. This always must be used to change volume size.
+**CameraFieldOfView.** New camera FOV.
+
+**CameraSmoothTransitionTime.** Time of smooth camera transition. Clamped (0.1, 10.0).
+
+## Volume
+
+**Update Volume button.** Should be used for manual volume update in case it not updated automatically in editor.
+
+**Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
+
+**VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
 
 **Sides Info**
 
@@ -135,7 +139,7 @@ Every struct contains:
 
 Movable camera updates it's position according to player character position and camera volumes.
 
-In simple side-scroller implementation, camera will be blocked on player's character X coordinate. This is not handy, and I wanted it be controlled by camera volume, so in this implementation, camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed.
+In side-scroller camera will be blocked on VolumeExtent +X coordinate when **Front** side is closed. Read more about it in [Camera volumes usage](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage)
 
 ![Blocking](https://forums.unrealengine.com/filedata/fetch?photoid=1567521)
 
@@ -147,11 +151,13 @@ Static camera stays on the same position, and looks at focal point or at player 
 
 # Limitations
 
-1. You can move volume in any direction, but you shouldn't change it's rotation or scale, because in current implementation it is not processed. It is also true in case when volume attached to another actor.
+1. For now, only volumes placed on YZ plane (X = 0) are works well in any case. But, I hope, this will be extended in future releases.
 
-2. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents.
+2. You shouldn't change (and you can't) volume rotation or scale, because in current implementation it is not processed. It is also true in case when dynamic volume attached to another actor.
 
-3. Do not make volumes very thin (especially on X axis), because it may cause issues with nearest side detection for transition.
+3. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents before save your map.
+
+4. It is bad when you make volumes very thin (especially on X axis), because it may cause issues with detection of nearest side to player character for transition.
 
 # Related links
 
