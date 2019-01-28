@@ -8,8 +8,6 @@ You can move volume in any direction, but you shouldn't change it's rotation and
 
 Do not make volumes very thin, esprecially on X axis, because it may cause errors with side transitions detection. Try to keep volume extent on every axis at least 50 units.
 
-# Game types and camera
-
 # Sides info
 
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides.
