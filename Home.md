@@ -83,13 +83,13 @@ Coordinate system is the same as in UE4 side-scroller template project - by defa
 **CameraMobility**
 
 Movable.
-Camera will be attached to player character and move with it.
+Camera will be attached to player character and move with it. In this case:
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
 - bFocalPointIsPlayer will be true.
 
 Static.
-Camera will stay in specified location.
+Camera will stay in specified location. In this case:
 - CameraLocation used as world location.
 - bOverrideCameraFocalPoint will be true.
 
