@@ -1,6 +1,10 @@
 # Basic algorithm
 
+Player character stores overlapped camera volumes in special array that processed in calculations.
+
 Player character enables camera volumes check when it's BeginOverlap triggered with camera volume actor.
+
+Camera manager disables camera volumes check if there is no overlapped, current and previous camera volume actors.
 
 	if (camera volumes check is disabled)
 	{
@@ -93,4 +97,6 @@ For example:
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
 
-In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate. Similar to it, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate when **Top** side is closed.
+In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate. Similar to this, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate when **Top** side is closed.
+
+Anyway, top-down game setup requires few additional things to be implemented, that is not fit into idea of this plugin.
