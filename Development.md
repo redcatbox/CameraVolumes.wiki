@@ -100,5 +100,3 @@ Do not forget to update camera volumes in level after recompiling project with t
 In side-scroller implementation camera will be blocked on VolumeExtent +X coordinate if **Front** side is closed. Similar to this, in top-down implementation camera will be blocked on VolumeExtent +Z coordinate if **Top** side is closed.
 
 Anyway, top-down game setup requires few additional things to be implemented, that is not fit into idea of this plugin.
-
-![aaaa](https://drive.google.com/file/d/1zLHmMMgRLwUpRQi7gufrbMz50lHGW0QA)
