@@ -101,4 +101,4 @@ In side-scroller implementation camera will be blocked on VolumeExtent +X coordi
 
 Anyway, top-down game setup requires few additional things to be implemented, that is not fit into idea of this plugin.
 
-![рррррр](https://drive.google.com/file/d/1zLHmMMgRLwUpRQi7gufrbMz50lHGW0QA)
+![yyy](https://photos.app.goo.gl/du9eYFEyqEJnSPd59)
