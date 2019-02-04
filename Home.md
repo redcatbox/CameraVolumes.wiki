@@ -46,7 +46,7 @@ There are 2 types of camera volumes provided:
 - Camera component, used for preview;
 - Few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
 
-![CV](https://forums.unrealengine.com/filedata/fetch?photoid=1567522)
+![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
 
 Volume have 6 sides:
 - Front
