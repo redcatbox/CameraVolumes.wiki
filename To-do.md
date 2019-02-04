@@ -17,4 +17,7 @@ Done
 
 4. Add config for side-scroller/top-down implementation switch.
 
-5. Paper2D integration?
+Done
+> 5. Paper2D integration?
+
+6. Investigate orthographic camera
