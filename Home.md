@@ -15,10 +15,11 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 
 # Player character
 
-Player character contains camera component and camera parameters, that can be found in **DefaultCameraParameters** category.
+Player character contains camera component, that contains default camera parameters in **DefaultCameraParameters** category.
 
 - DefaultCameraLocation. Camera location that relative to player character location.
 - DefaultCameraFocalPoint. Camera focal point that relative to player character location.
+- DefaultCameraRoll. Default camera roll.
 - DefaultCameraFieldOfView. Default camera FOV.
 
 - bEnableCameraLocationLag. Should camera use location lag?
@@ -28,7 +29,9 @@ Player character contains camera component and camera parameters, that can be fo
 - bEnableCameraFOVInterpolation. Should camera use FOV interpolation?
 - CameraFOVInterpolationSpeed. Camera FOV Interpolation speed.
 
-Because default camera location is relative to player character location, camera will move with him in any direction, esprecially into screen depth (+X direction for side-scroller), of course if character can move into depth. But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth.
+Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
+
+But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. 
 In camera volume you will find parameter that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki#camera-volume-parameters).
 
 Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
@@ -49,12 +52,14 @@ There are 2 types of camera volumes provided:
 ![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
 
 Volume have 6 sides:
-- Front
-- Back
 - Right
 - Left
 - Top
 - Bottom
+- Front
+- Back
+
+By default, only Right, Left, Top and Bottom sides are processed in side-scroller game.
 
 There are 2 options for camera movement - Open and Closed.
 - Open side means - camera can pass through that side.
@@ -67,9 +72,9 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 # Coordinate system
 
-Coordinate system is the same as in UE4 side-scroller template project - by default, movable camera oriented to -X direction, and moves in YZ plane.
+![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
 
-![C](https://forums.unrealengine.com/filedata/fetch?photoid=1576618)
+As you can see on image above - in side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
 
 # Camera volume parameters
 
@@ -80,16 +85,24 @@ Coordinate system is the same as in UE4 side-scroller template project - by defa
 
 ## Camera
 
-**CameraMobility**
+**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume.
 
-Movable.
-Camera will be attached to player character and move with it. In this case:
+**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
+
+**CameraMobility.** 
+
+"Movable" camera updates it's position according to player character position and camera volumes sides info.
+![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
+
+In this case:
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
 - bFocalPointIsPlayer will be true.
 
-Static.
-Camera will stay in specified location. In this case:
+"Static" camera stays on the same position, and looks at specified focal point or at player character.
+![Static camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
+
+In this case:
 - CameraLocation used as world location.
 - bOverrideCameraFocalPoint will be true.
 
@@ -105,9 +118,11 @@ If bFocalPointIsPlayer = true:
 
 **bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
-**bOverrideCameraFocalPoint.** Should override camera focal point?
+**bOverrideCameraRotation.** Should override camera rotation by focal point and camera roll?
 
 **CameraFocalPoint.** New camera focal point.
+
+**CameraRoll.** New camera roll.
 
 **bFocalPointIsPlayer.** Should camera look at player character?
 
@@ -128,38 +143,24 @@ If bFocalPointIsPlayer = true:
 ## Sides Info
 
 6 SideInfo structs for every side of volume:
-- FrontSide
-- BackSide
 - RightSide
 - LeftSide
 - TopSide
 - BottomSide
+- FrontSide
+- BackSide
 
 Every struct contains:
 - SideType - Open or Closed.
 - SideTransitionType - Normal, Smooth or Cut.
 
-# Movable camera
-
-Movable camera updates it's position according to player character position and camera volumes sides info.
-
-![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
-
-# Static camera
-
-Static camera stays on the same position, and looks at focal point or at player character.
-
-![Static camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
-
 # Limitations
 
-1. For now, only volumes placed on YZ plane (X = 0) are works well in any case. But, I hope, this will be extended in future releases.
+1. You shouldn't change (and you can't) volume rotation or scale, because in current implementation it is not processed. It is also true in case when dynamic volume attached to another actor.
 
-2. You shouldn't change (and you can't) volume rotation or scale, because in current implementation it is not processed. It is also true in case when dynamic volume attached to another actor.
+2. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents before save your map.
 
-3. Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for dynamic volume attached to other actor - volume parameters will not be updated if you move parent actor, so use UpdateVolume button to update volume extents before save your map.
-
-4. It is bad when you make volumes very thin (especially on X axis), because it may cause issues with detection of nearest side to player character for transition.
+3. It is bad when you make volumes very thin (especially on X axis), because it may cause issues with detection of nearest side to player character for transition.
 
 # Related links
 
