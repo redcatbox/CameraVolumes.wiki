@@ -13,6 +13,8 @@ By definition, this system applies only to third-person camera games, and, by de
 
 It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami or Battle City. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scroller-top-down-switch) for more info.
 
+Also, for now, only perspective camera supported.
+
 # Player character
 
 Player character contains camera component, that contains default camera parameters in **DefaultCameraParameters** category.
