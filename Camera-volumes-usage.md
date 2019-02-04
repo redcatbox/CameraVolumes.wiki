@@ -1,3 +1,21 @@
+# Configuration
+
+DefaultCameraVolumes.ini
+
+Example settings for specific games types
+
+For 2D game with camera blocked on XZ plane:
+bUseZeroDepthExtent = true;
+bUse6DOFVolume = false;
+
+For 3D game with camera blocked on volume "+depth" coordinate:
+bUseZeroDepthExtent = false;
+bUse6DOFVolume = false;
+
+For 3D game with camera blocked on volume "+depth" coordinate and character that can move into depth:
+bUseZeroDepthExtent = false;
+bUse6DOFVolume = true;
+
 # Placement
 
 You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
