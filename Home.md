@@ -85,7 +85,7 @@ As you can see on image above - in side-scroller game, movable camera oriented t
 
 ## Camera
 
-**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume.
+**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
 
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
