@@ -130,7 +130,7 @@ If bFocalPointIsPlayer = true:
 
 **CameraFieldOfView.** New camera FOV.
 
-**CameraSmoothTransitionTime.** Time of smooth camera transition. Clamped (0.1, 10.0).
+**CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.1, 10.0).
 
 ## Volume
 
