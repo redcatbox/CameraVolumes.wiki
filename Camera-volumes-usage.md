@@ -32,46 +32,31 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 - bUseZeroDepthExtent = false;
 - bUse6DOFVolume = true;
 
-# Placement
-
-You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
-
-![ACTOR](https://forums.unrealengine.com/filedata/fetch?photoid=1576623)
-
-You can move volume in any direction, but you shouldn't change it's rotation and scale, because in current implementation it is not processed. Use only VolumeExtent parameter to change volume size.
-
-Do not make volumes very thin, because it may cause errors collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units.
-
-Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use **UpdateVolume** button to update volume extents before save your map.
-
 # Sides info
 
-Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides.
+## SideType
 
-For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. But if you start the game, you will notice that camera is not blocked as expected. This is because camera calculations performed according to all 6 sides.
-If you'd make calculations only for 4 sides, your camera will be blocked on player character X coordinate depth (left image). This is not handy, so this system also uses Front side to block camera on it's X coordinate depth (right image):
+Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open.
 
-![BL2](https://forums.unrealengine.com/filedata/fetch?photoid=1576910)
+For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. And if you start the game, you will notice that camera is blocked on volume +Y extent. As mentioned above - this can be changed by **bUseZeroDepthExtent** option.
 
-So, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
-Basically, in side-scroller game, all volumes should have closed front sides. It is easy to apply if you use "Ctrl + Shift + A" hotkey to select all camera volumes actors and change Front side settings for all of them.
+![cvw5](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw5.jpg)
 
-Also, this system uses all 6 sides to support characters that moving in any direction, not only plane-constrained. So if you have a volume inside of other volume, you can use all it's 6 sides for passing through and have desired transitions during it. On image below you can see volume with higher priority that placed inside other volume with lower priority, and character can pass any of it's side with Normal transition.
+In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides for processing. And there is one thing you need to know - Front and Back sides are also opened by default, and now, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
 
-![PR](https://forums.unrealengine.com/filedata/fetch?photoid=1576921)
+## SideTransitionType
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
-- Normal transition uses camera lag settings from player character. Usually should be used with Open sides, but sometimes can be applied to Closed.
+- Normal transition uses camera lag settings from character's camera component. Usually should be used with Open sides, but sometimes can be applied to Closed.
 - Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides, but sometimes can be applied to Open.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
-In case character passes from void into volume, or between nearby volumes - will be used transition from side he passed in.
-
-In case character passes from volume that is inside another volume, or from volume into void - will be used transition from side he passed from.
+- In case character passes from void into volume, or between nearby volumes - transition from side he passed in will be used.
+- In case character passes from volume that is inside another volume, or from volume into void - transition from side he passed from will be used.
 
 For better player experience, it is desired to use the same side types and transitions types for adjoining sides of nearby volumes.
 
-![AD](https://forums.unrealengine.com/filedata/fetch?photoid=1576890)
+![cvw6](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw6.jpg)
 
 # Priority
 
@@ -79,15 +64,27 @@ Priority used to let camera manager know which one of few overlapped volumes is 
 
 For example, you can place one big volume with big camera offset, to cover some big room, and few smaller volumes inside of it that covers specific parts of that room with small camera offsets to zoom in.
 
-![PRI](https://forums.unrealengine.com/filedata/fetch?photoid=1577024)
+![cvw7](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw7.jpg)
 
 Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
 
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
+
+# Placement
+
+You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
+
+![cvw8](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw8.jpg)
+
+You can move volume in any direction, but you shouldn't change it's rotation and scale, because in current implementation it is not processed. Use only VolumeExtent parameter to change volume size.
+
+Do not make volumes very thin, because it may cause errors collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units.
+
+Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use **UpdateVolume** button to update volume extents before save your map.
 
 # Optimization
 
 Camera calculations takes some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
 To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
-![DIS](https://forums.unrealengine.com/filedata/fetch?photoid=1576889)
+![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw9.jpg)
