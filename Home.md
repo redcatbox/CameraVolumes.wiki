@@ -8,15 +8,19 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
 
-## Supported platforms
+## Type
+- Runtime
 
+## Supported platforms
 - Win32
 - Win64
-- but you can try it on your Linux or Mac...
+- but someone should try it on Linux or Mac...
 
 ## Dependencies
-
-- Paper2D plugin.
+- Core
+- CoreUObject
+- Engine
+- Paper2D
 
 # Features
 
