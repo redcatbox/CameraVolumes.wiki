@@ -26,6 +26,8 @@ You can move volume in any direction, but you shouldn't change it's rotation and
 
 Do not make volumes very thin, esprecially on X axis, because it may cause errors with side transitions detection. Try to keep volume extent on every axis at least 50 units.
 
+Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use UpdateVolume button to update volume extents before save your map.
+
 # Sides info
 
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides.
