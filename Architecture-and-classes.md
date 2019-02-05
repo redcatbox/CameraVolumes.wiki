@@ -14,17 +14,17 @@ Camera volumes system consists of:
 
 Player character contains **CameraVolumesCameraComponent**, that contains default camera parameters in **DefaultCameraParameters** category.
 
-- DefaultCameraLocation. Camera location that relative to player character location.
-- DefaultCameraFocalPoint. Camera focal point that relative to player character location.
-- DefaultCameraRoll. Default camera roll.
-- DefaultCameraFieldOfView. Default camera FOV.
+- **DefaultCameraLocation.** Camera location that relative to player character location.
+- **DefaultCameraFocalPoint.** Camera focal point that relative to player character location.
+- **DefaultCameraRoll.** Default camera roll.
+- **DefaultCameraFieldOfView.** Default camera FOV.
 
-- bEnableCameraLocationLag. Should camera use location lag?
-- CameraLocationLagSpeed. Camera location lag speed.
-- bEnableCameraRotationLag. Should camera use rotation lag?
-- CameraRotationLagSpeed. Camera rotation lag speed.
-- bEnableCameraFOVInterpolation. Should camera use FOV interpolation?
-- CameraFOVInterpolationSpeed. Camera FOV interpolation speed.
+- **bEnableCameraLocationLag.** Should camera use location lag?
+- **CameraLocationLagSpeed.** Camera location lag speed.
+- **bEnableCameraRotationLag.** Should camera use rotation lag?
+- **CameraRotationLagSpeed.** Camera rotation lag speed.
+- **bEnableCameraFOVInterpolation.** Should camera use FOV interpolation?
+- **CameraFOVInterpolationSpeed.** Camera FOV interpolation speed.
 
 Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
 
@@ -73,34 +73,34 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
-**CameraMobility.** 
+**CameraMobility.**
 
-**Movable** camera updates it's position according to player character position and camera volumes sides info.
-![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw3.jpg)
+> Movable camera updates it's position according to player character position and camera volumes sides info.
+> ![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw3.jpg)
 
-In this case:
-- CameraLocation used as relative to player character location.
-- CameraFocalPoint used as relative to player character location.
-- bFocalPointIsPlayer will be true.
+> In this case:
+> - CameraLocation used as relative to player character location.
+> - CameraFocalPoint used as relative to player character location.
+> - bFocalPointIsPlayer will** be true.
 
-**Static** camera stays on the same position, and looks at specified focal point or at player character.
-![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw4.jpg)
+> Static camera stays on the same position, and looks at specified focal point or at player character.
+> ![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw4.jpg)
 
-In this case:
-- CameraLocation used as world location.
-- bOverrideCameraFocalPoint will be true.
+> In this case:
+> - CameraLocation used as world location.
+> - bOverrideCameraFocalPoint will be true.
 
-If bFocalPointIsPlayer = false:
-- CameraFocalPoint used as world focal point.
+> If bFocalPointIsPlayer = false:
+> - CameraFocalPoint used as world focal point.
 
-If bFocalPointIsPlayer = true:
-- CameraFocalPoint used as relative to player character location.
+> If bFocalPointIsPlayer = true:
+> - CameraFocalPoint used as relative to player character location.
 
-**bOverrideCameraLocation.** Should override camera location?
+> **bOverrideCameraLocation.** Should override camera location?
 
-**CameraLocation.** New camera location.
+> **CameraLocation.** New camera location.
 
-**bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
+> **bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
 **bOverrideCameraRotation.** Should override camera rotation by focal point and camera roll?
 
