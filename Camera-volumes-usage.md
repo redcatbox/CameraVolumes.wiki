@@ -1,3 +1,9 @@
+# Coordinate system
+
+![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
+
+As you can see on image above - in side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
+
 # Configuration
 
 This system supports from 2 to 3 dimensions, and calculations can be performed for 4 or 6 sides of volume accordingly.
