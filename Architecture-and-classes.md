@@ -10,6 +10,29 @@ Camera volumes system consists of:
 - CameraVolumesPaperCharacter. Inherits Character class. Implements CameraVolumesCharacterInterface and contains CameraVolumesCameraComponent.
 - CameraVolumesFunctionLibrary. Simple function library with few shared static functions used by camera manager.
 
+# Player character
+
+Player character contains camera component, that contains default camera parameters in **DefaultCameraParameters** category.
+
+- DefaultCameraLocation. Camera location that relative to player character location.
+- DefaultCameraFocalPoint. Camera focal point that relative to player character location.
+- DefaultCameraRoll. Default camera roll.
+- DefaultCameraFieldOfView. Default camera FOV.
+
+- bEnableCameraLocationLag. Should camera use location lag?
+- CameraLocationLagSpeed. Camera location lag speed.
+- bEnableCameraRotationLag. Should camera use rotation lag?
+- CameraRotationLagSpeed. Camera rotation lag speed.
+- bEnableCameraFOVInterpolation. Should camera use FOV interpolation?
+- CameraFOVInterpolationSpeed. Camera FOV Interpolation speed.
+
+Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
+
+But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. 
+In camera volume you will find parameter that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki#camera-volume-parameters).
+
+Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
+
 # Camera volume parameters
 
 ## Transform
