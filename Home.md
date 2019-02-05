@@ -13,8 +13,8 @@ This system created to achieve camera behavior similar to games like Child of Li
 - 2D / 2.5D / 3D support.
 - Paper2D support.
 - Static & Dynamic camera volumes.
-- Movable and Static cameras with adjustable focus point and roll.
-- Ability to block camera movement on volumes sides.
+- Movable and Static cameras with adjustable location, focus point and roll.
+- Ability to block camera movement on volumes sides on specified depth.
 - Normal, Smooth and Cut camera transitions between volumes.
 - Camera location / rotation lag.
 - Camera field of view interpolation during transitions between volumes.
@@ -24,12 +24,6 @@ This system created to achieve camera behavior similar to games like Child of Li
 By definition, this system applies to third-person camera games, and, by default, to side-scroller games.
 
 It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami or Battle City. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scroller-top-down-switch) for more info.
-
-# Camera volume types
-
-There are 2 types of camera volumes provided:
-- CameraVolumeActor - static camera volume.
-- CameraVolumeDynamicActor - dynamic camera volume, that can be moved in space during runtime.
 
 # Coordinate system
 
