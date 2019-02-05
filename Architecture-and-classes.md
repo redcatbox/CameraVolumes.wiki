@@ -96,11 +96,11 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 > If bFocalPointIsPlayer = true:
 > - CameraFocalPoint used as relative to player character location.
 
-> **bOverrideCameraLocation.** Should override camera location?
+**bOverrideCameraLocation.** Should override camera location?
 
-> **CameraLocation.** New camera location.
+**CameraLocation.** New camera location.
 
-> **bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
+**bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
 **bOverrideCameraRotation.** Should override camera rotation by focal point and camera roll?
 
