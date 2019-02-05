@@ -39,12 +39,6 @@ By definition, this system applies to third-person camera games, and, by default
 
 It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami, Battle City or so. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scrollertop-down-switch) for more info.
 
-# Coordinate system
-
-![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
-
-As you can see on image above - in side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
-
 # Limitations
 
 1. For now, only perspective camera supported. Orthographic camera support is under investigation.
