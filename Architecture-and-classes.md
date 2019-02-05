@@ -28,16 +28,16 @@ Player character contains **CameraVolumesCameraComponent**, that contains defaul
 
 Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
 
-But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. There is an parameter that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-volume-components).
+But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. There is an parameter **bCameraLocationRelativeToVolume** that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-volume-components).
 
-Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
+As mentioned above, player character uses BeginOverlap and EndOverlap events of it's capsule collision component, to update array of overlapped camera volumes in camera component, to process camera calculations. So, to make this system work properly, character capsule collision component must, at least, return overlap events for WorldStatic and WorldDynamic objects.
 
 # Camera volume components
 
 - Root billboard component.
-- Box collision primitive component, used to detect collision with player character and set camera limits;
-- Camera component, used for preview;
-- Few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
+- Box collision primitive component. Detects collision with player character, reflects volume size, uses Overlap Pawn collision.
+- Camera component for preview.
+- Few text render components, used as indicators of volume priority and sides settings. Actual positions of side indicators designed for side-scroller level design process.
 
 ![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
 
@@ -49,15 +49,15 @@ Volume have 6 sides:
 - Front
 - Back
 
-By default, only Right, Left, Top and Bottom sides are processed in side-scroller game.
+By default, only Right, Left, Top and Bottom sides are processed in side-scroller game. If your character can pass any volume side, enable **bUse6DOFVolume** to process all of them.
 
 There are 2 options for camera movement - Open and Closed.
-- Open side means - camera can pass through that side.
+- Open side means - camera can pass through this side.
 - Closed side means - camera should be blocked and not pass through it.
 
 There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
 - Normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
-- Smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
+- Smooth transition means - camera parameters will be smoothly interpolated with specified speed.
 - Cut transition means - camera parameters will be instantly replaced.
 
 # Camera volume parameters
@@ -65,7 +65,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 ## Transform
 
 - Location.
-- Rotation and Scale. Shouldn't be changed. See [Limitations](https://github.com/redcatbox/CameraVolumes/wiki#limitations) section for more info.
+- Rotation and Scale. Shouldn't be changed - [Limitations](https://github.com/redcatbox/CameraVolumes/wiki#limitations) section for more info.
 
 ## Camera
 
@@ -75,16 +75,16 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **CameraMobility.** 
 
-"Movable" camera updates it's position according to player character position and camera volumes sides info.
-![Closed sides](https://forums.unrealengine.com/filedata/fetch?photoid=1567523)
+**Movable** camera updates it's position according to player character position and camera volumes sides info.
+![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw3.jpg)
 
 In this case:
 - CameraLocation used as relative to player character location.
 - CameraFocalPoint used as relative to player character location.
 - bFocalPointIsPlayer will be true.
 
-"Static" camera stays on the same position, and looks at specified focal point or at player character.
-![Static camera](https://forums.unrealengine.com/filedata/fetch?photoid=1567517)
+**Static** camera stays on the same position, and looks at specified focal point or at player character.
+![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw4.jpg)
 
 In this case:
 - CameraLocation used as world location.
