@@ -10,7 +10,7 @@ There are 2 parameters that used to switch 2D, 2.5D and 3D behavior - **bUseZero
 
 **Note:** Of course you can't have both this parameters enabled at the same time.
 
-You can set **bUseZeroDepthExtent** and **bUse6DOFVolume** per camera volume instance, or you can set it in config for all camera volumes if it's necessary. In CameraVolumes/Config directory you can find DefaultCameraVolumes.ini config:
+You can set **bUseZeroDepthExtent** and **bUse6DOFVolume** per camera volume instance, or you can set it in config for all camera volumes if it's necessary. In **CameraVolumes/Config** directory you can find **DefaultCameraVolumes.ini** config:
 
 	[/Script/CameraVolumes.CameraVolumeActor]
 	;bUseZeroDepthExtent=true
