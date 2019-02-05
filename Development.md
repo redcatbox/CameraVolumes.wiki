@@ -79,7 +79,7 @@ Camera manager disables camera volumes check if there is no overlapped, current 
 		}
 	}
 
-# Side-scroller/top-down switch
+# Side-scroller / Top-down switch
 
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
