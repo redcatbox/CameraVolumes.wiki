@@ -33,6 +33,34 @@ In camera volume you will find parameter that controls this. Read more in sectio
 
 Also, player character uses BeginOverlap and EndOverlap events of it's capsule collision primitive, to update array of overlapped camera volumes that used to process camera calculations. So, to make this system work properly, capsule component must at least return overlap events for WorldStatic and WorldDynamic objects.
 
+# Camera volume components
+
+- Root billboard component.
+- Box collision primitive component, used to detect collision with player character and set camera limits;
+- Camera component, used for preview;
+- Few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
+
+![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
+
+Volume have 6 sides:
+- Right
+- Left
+- Top
+- Bottom
+- Front
+- Back
+
+By default, only Right, Left, Top and Bottom sides are processed in side-scroller game.
+
+There are 2 options for camera movement - Open and Closed.
+- Open side means - camera can pass through that side.
+- Closed side means - camera should be blocked and not pass through it.
+
+There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
+- Normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
+- Smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
+- Cut transition means - camera parameters will be instantly replaced.
+
 # Camera volume parameters
 
 ## Transform
