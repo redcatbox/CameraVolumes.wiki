@@ -1,19 +1,26 @@
 # Configuration
 
-This system supports 2D and 3D games, and calculations can be performed for 4 or 6 sides of volume accordingly.
+This system supports from 2 to 3 dimensions, and calculations can be performed for 4 or 6 sides of volume accordingly.
 
-There are 2 parameters that used to switch 2D and 3D behavior:
-- bUseZeroDepthExtent.
-- bUse6DOFVolume.
+By default system uses 2.5D settings, so camera volumes are volumetric, but only 4 sides processed - Right, Left, Top and Bottom, and on closed sides, camera will blocked on +Y volume extent depth. See extended explanation in [https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#sides-info](Sides Info) section.
 
-By default it is set to false for optimization purpose, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored.
-Set it to true if you want Front and Back sides be processed also.
+There are 2 parameters that used to switch 2D, 2.5D and 3D behavior - **bUseZeroDepthExtent** and **bUse6DOFVolume**.
+- **bUseZeroDepthExtent** makes camera volume min and max coordinates on Y axis equal to 0, so volume still have Y extent but behaves like 2D plane. This should be used for "flat" 2D games.
+- **bUse6DOFVolume** enables precessing of all 6 volume sides. By default it is set to false for optimization purposes, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored. Set it to true if you want Front and Back sides be processed also.
 
-DefaultCameraVolumes.ini
+**Note:** Of course you can't have both this parameters enabled at the same time.
 
-Example settings for specific games types
+You can set **bUseZeroDepthExtent** and **bUse6DOFVolume** per camera volume instance, or you can set it in config for all camera volumes if it's necessary. In CameraVolumes/Config directory you can find DefaultCameraVolumes.ini config:
 
-For 2D game with camera blocked on XZ plane:
+	[/Script/CameraVolumes.CameraVolumeActor]
+	;bUseZeroDepthExtent=true
+	;bUse6DOFVolume=true
+
+Remove comments (;) to set this options globally.
+
+## Example settings for specific games types
+
+For "flat" 2D game with camera blocked on XZ plane:
 bUseZeroDepthExtent = true;
 bUse6DOFVolume = false;
 
