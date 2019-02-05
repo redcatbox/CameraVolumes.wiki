@@ -1,5 +1,14 @@
 # Configuration
 
+This system supports 2D and 3D games, and calculations can be performed for 4 or 6 sides of volume accordingly.
+
+There are 2 parameters that used to switch 2D and 3D behavior:
+- bUseZeroDepthExtent.
+- bUse6DOFVolume.
+
+By default it is set to false for optimization purpose, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored.
+Set it to true if you want Front and Back sides be processed also.
+
 DefaultCameraVolumes.ini
 
 Example settings for specific games types
