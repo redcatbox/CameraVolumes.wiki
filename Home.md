@@ -29,7 +29,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 - Static & Dynamic camera volumes.
 - Movable and Static cameras with adjustable location, focus point and roll.
 - Ability to block camera movement on volumes sides on specified depth.
-- Few types of camera transitions between volumes.
+- 3 types of camera transitions between volumes.
 - Camera location / rotation lag.
 - Camera field of view interpolation during camera transitions.
 
