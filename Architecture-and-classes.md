@@ -118,7 +118,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 ## Volume
 
-**Update Volume button.** Should be used for manual volume update in case it not updated automatically in editor.
+**Update Volume** button. Should be used for manual volume update in case it not updated automatically in editor.
 
 **Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 
