@@ -8,6 +8,16 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 [![EV](http://img.youtube.com/vi/c_o-6IRxnRc/0.jpg)](http://www.youtube.com/watch?v=c_o-6IRxnRc)
 
+## Supported platforms
+
+- Win32
+- Win64
+- but you can try it on your Linux or Mac...
+
+## Dependencies
+
+- Paper2D plugin.
+
 # Features
 
 - 2D / 2.5D / 3D support.
@@ -23,7 +33,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 By definition, this system applies to third-person camera games, and, by default, to side-scroller games.
 
-It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami or Battle City. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scroller-top-down-switch) for more info.
+It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami or Battle City. Please read [Side-scroller/top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scrollertop-down-switch) for more info.
 
 # Coordinate system
 
