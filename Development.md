@@ -83,17 +83,28 @@ Camera manager disables camera volumes check if there is no overlapped, current 
 
 This system supports planar camera types, so it is possible to use it for side-scroller or top-down game.
 But, there is no simple switch, like boolean variable or so, between this implementations, because I don't think its necessary.
-You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are only 3 classes containing implementation:
+You can search through the code and comment/uncomment appropriate lines. It is not so hard because there are few classes containing implementation:
 
+- UCameraVolumesCameraComponent
 - ACameraVolumeActor
 - ACameraVolumesCameraManager
-- ACameraVolumesCharacter
+- UCameraVolumesFunctionLibrary
 
 For example:
 
-    CameraVolumeActor.cpp:
-    FixedCameraLocation = FVector(CameraOffset, 0.f, 0.f); // Side-scroller
-    //FixedCameraLocation = FVector(0.f, 0.f, CameraOffset); // Top-down
+	ACameraVolumesCameraManager:
+
+	// New camera location
+	//Side-scroller
+	NewCameraLocation = FVector(
+		FMath::Clamp(NewCameraLocation.X, ScreenWorldMin.X, ScreenWorldMax.X),
+		CameraOffset + CameraVolume->GetActorLocation().Y,
+		FMath::Clamp(NewCameraLocation.Z, ScreenWorldMin.Z, ScreenWorldMax.Z));
+	//Top-down
+	//NewCameraLocation = FVector(
+	//	FMath::Clamp(NewCameraLocation.X, ScreenWorldMin.X, ScreenWorldMax.X),
+	//	FMath::Clamp(NewCameraLocation.Y, ScreenWorldMin.Y, ScreenWorldMax.Y),
+	//	CameraOffset + CameraVolume->GetActorLocation().Z);
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
 
