@@ -21,16 +21,16 @@ Remove comments (;) to set this options globally.
 ## Example settings for specific games types
 
 For "flat" 2D game with camera blocked on XZ plane:
-bUseZeroDepthExtent = true;
-bUse6DOFVolume = false;
+- bUseZeroDepthExtent = true;
+- bUse6DOFVolume = false;
 
 For 3D game with camera blocked on volume "+depth" coordinate:
-bUseZeroDepthExtent = false;
-bUse6DOFVolume = false;
+- bUseZeroDepthExtent = false;
+- bUse6DOFVolume = false;
 
 For 3D game with camera blocked on volume "+depth" coordinate and character that can move into depth:
-bUseZeroDepthExtent = false;
-bUse6DOFVolume = true;
+- bUseZeroDepthExtent = false;
+- bUse6DOFVolume = true;
 
 # Placement
 
