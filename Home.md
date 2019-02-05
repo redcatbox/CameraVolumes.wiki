@@ -21,34 +21,6 @@ There are 2 types of camera volumes provided:
 - CameraVolumeActor - static camera volume.
 - CameraVolumeDynamicActor - dynamic camera volume, that can be moved in space during runtime.
 
-# Camera volume components
-
-- Root billboard component.
-- Box collision primitive component, used to detect collision with player character and set camera limits;
-- Camera component, used for preview;
-- Few text render components, used as indicators of priority and volume sides settings. Actual positions of side indicators designed mostly for side-scroller level design process.
-
-![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
-
-Volume have 6 sides:
-- Right
-- Left
-- Top
-- Bottom
-- Front
-- Back
-
-By default, only Right, Left, Top and Bottom sides are processed in side-scroller game.
-
-There are 2 options for camera movement - Open and Closed.
-- Open side means - camera can pass through that side.
-- Closed side means - camera should be blocked and not pass through it.
-
-There are 3 options for camera transition between camera volumes - Normal, Smooth and Cut.
-- Normal transition means - camera parameters will be updated according to it's settings in player character, especially camera lag settings.
-- Smooth transition means - camera parameters will be smoothly interpolated in specified time (1 sec by default).
-- Cut transition means - camera parameters will be instantly replaced.
-
 # Coordinate system
 
 ![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
@@ -65,8 +37,10 @@ As you can see on image above - in side-scroller game, movable camera oriented t
 
 # Related links
 
-1. [How to integrate this system into your Blueprints project](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
+1. [Plugin architecture and classes](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes)
 
-2. [How to integrate this system into your C++ project](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
+2. [How to integrate this system into your Blueprints project](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
 
-3. [How to use camera volumes](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage)
+3. [How to integrate this system into your C++ project](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
+
+4. [How to use camera volumes](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage)
