@@ -94,17 +94,12 @@ For example:
 
 	ACameraVolumesCameraManager:
 
-	// New camera location
 	//Side-scroller
-	NewCameraLocation = FVector(
-		FMath::Clamp(NewCameraLocation.X, ScreenWorldMin.X, ScreenWorldMax.X),
-		CameraOffset + CameraVolume->GetActorLocation().Y,
-		FMath::Clamp(NewCameraLocation.Z, ScreenWorldMin.Z, ScreenWorldMax.Z));
+	DeltaExtent.X = FMath::Abs((NewCamVolWorldMaxCorrected.Y - CameraVolume->GetActorLocation().Y) * PlayerCamFOVTangens);
+	DeltaExtent = FVector(DeltaExtent.X, 0.f, DeltaExtent.X / ScreenAspectRatio);
 	//Top-down
-	//NewCameraLocation = FVector(
-	//	FMath::Clamp(NewCameraLocation.X, ScreenWorldMin.X, ScreenWorldMax.X),
-	//	FMath::Clamp(NewCameraLocation.Y, ScreenWorldMin.Y, ScreenWorldMax.Y),
-	//	CameraOffset + CameraVolume->GetActorLocation().Z);
+	//DeltaExtent.X = FMath::Abs((NewCamVolWorldMaxCorrected.Z - CameraVolume->GetActorLocation().Z) * PlayerCamFOVTangens);
+	//DeltaExtent = FVector(DeltaExtent.X, DeltaExtent.X / ScreenAspectRatio, 0.f);
 
 Do not forget to update camera volumes in level after recompiling project with those changes!
 
@@ -112,4 +107,14 @@ If you use 6DOF camera volumes, then:
 - In side-scroller implementation camera will be blocked on VolumeExtent +Y coordinate if **Front** side is closed.
 - In top-down implementation camera will be blocked on VolumeExtent +Z coordinate if **Top** side is closed.
 
-Anyway, top-down game setup requires few additional things to be implemented, that is not fit into idea of this plugin.
+Few screenshots of top down map:
+
+![td1](https://github.com/redcatbox/CameraVolumes/blob/pictures/td1.jpg)
+
+![td2](https://github.com/redcatbox/CameraVolumes/blob/pictures/td2.jpg)
+
+![td3](https://github.com/redcatbox/CameraVolumes/blob/pictures/td3.jpg)
+
+![td4](https://github.com/redcatbox/CameraVolumes/blob/pictures/td4.jpg)
+
+**Note:** Anyway, top-down game setup requires few additional things to be implemented, that is not fit into idea of this plugin.
