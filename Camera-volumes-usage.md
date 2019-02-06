@@ -88,6 +88,11 @@ Do not make volumes very thin, because it may cause errors collision detection a
 
 Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use **UpdateVolume** button to update volume extents before save your map.
 
+# Camera behavior modification
+
+You can modify camera parameters using additional parameters stored in CameraVolumesCameraComponent.
+For example, you can add additional camera offset and rotation
+
 # Optimization
 
 Camera calculations takes some processor time, so it is necessary to disable it during menu/loading/cut-scenes/etc.
