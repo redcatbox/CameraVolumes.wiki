@@ -1,8 +1,8 @@
 # Coordinate system
 
-![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
+In side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
 
-As you can see on image above - in side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
+![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
 
 # Configuration
 
@@ -99,7 +99,6 @@ It is possible to modify camera behavior using additional parameters stored in C
 For example, you can move camera with arrows keys to look up/down/left/right with additional rotation and FOV, when character is in volume with movable camera, or outside of any volume.
 
 ![mod1](https://github.com/redcatbox/CameraVolumes/blob/pictures/mod1.jpg)
-
 
 # Optimization
 
