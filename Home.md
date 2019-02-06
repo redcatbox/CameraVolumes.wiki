@@ -6,7 +6,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 **Video of example project:**
 
-[![EV](http://img.youtube.com/vi/v=I2K1lCNS_Mo.jpg)](https://www.youtube.com/watch?v=I2K1lCNS_Mo)
+[![EV](http://img.youtube.com/vi/I2K1lCNS_Mo.jpg)](https://www.youtube.com/watch?v=I2K1lCNS_Mo)
 
 ## Type
 - Runtime
