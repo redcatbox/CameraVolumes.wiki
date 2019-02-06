@@ -32,6 +32,15 @@ But usually camera should stay on the same depth, so camera offset must be relat
 
 As mentioned above, player character uses BeginOverlap and EndOverlap events of it's capsule collision component, to update array of overlapped camera volumes in camera component, to process camera calculations. So, to make this system work properly, character capsule collision component must, at least, return overlap events for WorldStatic and WorldDynamic objects.
 
+Also, you can modify camera behavior with additional parameters.
+
+**bUseAdditionalCameraParams.** Should use additional camera parameters?
+**AdditionalCameraLocation.** Additional location.
+**AdditionalCameraRotation.** Additional rotation.
+**AdditionalCameraFOV.** Additional FOV.
+
+Read more in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
+
 # Camera volume components
 
 - Root billboard component.
