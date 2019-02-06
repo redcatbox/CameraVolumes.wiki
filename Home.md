@@ -32,6 +32,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 - 3 types of camera transitions between volumes.
 - Camera location / rotation lag.
 - Camera field of view interpolation during camera transitions.
+- Ability to modify camera behavior with blueprints.
 
 # Games types and camera
 
