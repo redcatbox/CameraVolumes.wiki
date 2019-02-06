@@ -22,7 +22,7 @@ You can set **bUseZeroDepthExtent** and **bUse6DOFVolume** per camera volume ins
 	;bUseZeroDepthExtent=true
 	;bUse6DOFVolume=true
 
-Remove comments (;) to set this options globally.
+Remove comments (;) to set this options globally. It is required to update camera volumes in map after that.
 
 ## Example settings for specific games types
 
@@ -87,6 +87,8 @@ You can move volume in any direction, but you shouldn't change it's rotation and
 Do not make volumes very thin, because it may cause errors collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units.
 
 Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use **UpdateVolume** button to update volume extents before save your map.
+
+Try always have unambiguous situations with transitions between volumes. Character must pass one volume side at the moment, so sometimes it is necessary to block volume corners with level geometry, to prevent character pass, for example, top and right side at the same time.
 
 # Camera behavior modification
 
