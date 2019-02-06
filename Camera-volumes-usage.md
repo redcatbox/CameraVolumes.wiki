@@ -96,7 +96,7 @@ It is possible to modify camera behavior using additional parameters stored in C
 - AdditionalCameraRotation
 - AdditionalCameraFOV
 
-For example, you can move camera with arrows keys to look up/down/left/right with additional rotation and FOV, when character is in volume with movable camera, or outside any volume.
+For example, you can move camera with arrows keys to look up/down/left/right with additional rotation and FOV, when character is in volume with movable camera, or outside of any volume.
 
 ![mod1](https://github.com/redcatbox/CameraVolumes/blob/pictures/mod1.jpg)
 
