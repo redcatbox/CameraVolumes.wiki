@@ -54,7 +54,7 @@ In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides fo
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
 - Normal transition uses camera lag settings from character's camera component. Usually should be used with Open sides, but sometimes can be applied to Closed.
-- Smooth transition works like simple linear interpolation in time, specified in volume settings. Usually should be used with Closed sides, but sometimes can be applied to Open.
+- Smooth transition works like simple linear interpolation with speed specified in volume settings. Should be used with Closed and Open side if your character camera not uses lag settings.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
 - In case character passes from void into volume, or between nearby volumes - transition from side he passed in will be used.
