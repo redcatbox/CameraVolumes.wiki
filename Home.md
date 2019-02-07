@@ -24,7 +24,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 # Features
 
-- 2D / 2.5D / ~3D support.
+- 2D / 2.5D / 3D support.
 - Paper2D support.
 - Static & Dynamic camera volumes.
 - Movable and Static cameras with adjustable location, focus point and roll.
