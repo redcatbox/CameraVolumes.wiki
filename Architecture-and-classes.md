@@ -84,7 +84,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 **CameraMobility.**
 
 > Movable camera updates it's position according to player character position and camera volumes sides info.
-> ![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw3.jpg)
+> ![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/ss2.png)
 
 > In this case:
 > - CameraLocation used as relative to player character location.
@@ -92,7 +92,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 > - bFocalPointIsPlayer will** be true.
 
 > Static camera stays on the same position, and looks at specified focal point or at player character.
-> ![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw4.jpg)
+> ![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/ss6.png)
 
 > In this case:
 > - CameraLocation used as world location.
