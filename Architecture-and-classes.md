@@ -12,19 +12,24 @@ Camera volumes system consists of:
 
 # Player character
 
-Player character contains **CameraVolumesCameraComponent**, that contains default camera parameters in **DefaultCameraParameters** category.
+Player character contains **CameraVolumesCameraComponent**, that contains camera parameters in **CameraSettings** category.
+
+- **ProjectionMode.** Camera projection mode. Perspective or Orthographic. This used by camera manager to select which camera options should be used - perspective or orthographic.
 
 - **DefaultCameraLocation.** Camera location that relative to player character location.
 - **DefaultCameraFocalPoint.** Camera focal point that relative to player character location.
 - **DefaultCameraRoll.** Default camera roll.
-- **DefaultCameraFieldOfView.** Default camera FOV.
+- **DefaultCameraFieldOfView.** Default camera FOV. For perspective cameras.
+- **DefaultCameraOrthoWidth.** Default camera OrthoWidth. For orthographic cameras.
 
 - **bEnableCameraLocationLag.** Should camera use location lag?
 - **CameraLocationLagSpeed.** Camera location lag speed.
 - **bEnableCameraRotationLag.** Should camera use rotation lag?
 - **CameraRotationLagSpeed.** Camera rotation lag speed.
-- **bEnableCameraFOVInterpolation.** Should camera use FOV interpolation?
-- **CameraFOVInterpolationSpeed.** Camera FOV interpolation speed.
+- **bEnableCameraFOVInterp.** Should camera use FOV interpolation? For perspective cameras.
+- **CameraFOVInterpSpeed.** Camera FOV interpolation speed. For perspective cameras.
+- **bEnableCameraOrthoWidthInterp.** Should camera use OrthoWidth interpolation? For orthographic cameras.
+- **CameraOrthoWidthInterpSpeed.** Camera OrthoWidth interpolation speed. For orthographic cameras.
 
 Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
 
@@ -36,7 +41,8 @@ Also, you can modify camera behavior with additional camera parameters:
 - **bUseAdditionalCameraParams.** Should use additional camera parameters?
 - **AdditionalCameraLocation.** Additional location.
 - **AdditionalCameraRotation.** Additional rotation.
-- **AdditionalCameraFOV.** Additional FOV.
+- **AdditionalCameraFOV.** Additional FOV. For perspective cameras.
+- **AdditionalCameraOrthoWidth.** Additional OrthoWidth. For orthographic cameras.
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
