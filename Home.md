@@ -44,11 +44,9 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 
 # Limitations
 
-1. For now, only perspective camera supported. Orthographic camera support is under investigation.
+1. Camera volume always have zero rotation and default scale, because only this processed in current implementation. It is also true in case when volume attached to another actor.
 
-2. Camera volume always have zero rotation and default scale, because only this processed in current implementation. It is also true in case when volume attached to another actor.
-
-3. Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
+2. Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
 
 # Related links
 
