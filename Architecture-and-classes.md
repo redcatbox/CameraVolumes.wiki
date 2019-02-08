@@ -124,9 +124,13 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bFocalPointIsPlayer.** Should camera look at player character?
 
-**bOverrideCameraFieldOfView.** Should override camera FOV?
+**bOverrideCameraFieldOfView.** Should override camera FOV? For perspective cameras.
 
-**CameraFieldOfView.** New camera FOV.
+**CameraFieldOfView.** New camera FOV. For perspective cameras.
+
+**bOverrideCameraOrthoWidth.** Should override camera OrthoWidth? For orthographic cameras.
+
+**CameraFieldOfView.** New camera OrthoWidth. For orthographic cameras.
 
 **CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.1, 10.0).
 
