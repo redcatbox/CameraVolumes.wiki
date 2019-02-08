@@ -6,7 +6,6 @@ Camera volumes system consists of:
 - **CameraVolumesCameraManager.** Camera manager that makes all calculations and updates camera component. Contains simple boolean switch for camera updating logic, so you can toggle it by necessity.
 - **CameraVolumesCameraComponent.** Camera component that contains all default camera settings and array of camera volumes overlapping character. Updated by camera manager every tick.
 - **CameraVolumesCharacterInterface.** Basic interface, implemented by characters. Contains 2 delegates for character capsule component BeginOverlap and EndOverlap events, and simple getter to return camera component.
-- **CameraVolumesPawn.** Inherits **Pawn** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
 - **CameraVolumesCharacter.** Inherits **Character** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
 - **CameraVolumesPaperCharacter.** Inherits **PaperCharacter** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
 - **CameraVolumesFunctionLibrary.** Simple function library with few shared static functions.
