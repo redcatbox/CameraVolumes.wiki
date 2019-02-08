@@ -26,12 +26,14 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 - 2D / 2.5D / 3D support.
 - Paper2D support.
+- Perspective & Orthographic camera support.
 - Static & Dynamic camera volumes.
-- Movable and Static cameras with adjustable location, focus point and roll.
+- Movable and Static cameras.
+- Adjustable camera location, focus point, roll, field of view or ortho width.
 - Ability to block camera movement on volumes sides on specified depth.
-- 3 types of camera transitions between volumes.
+- Adjustable camera transitions between volumes.
 - Camera location / rotation lag.
-- Camera field of view interpolation during camera transitions.
+- Camera field of view and ortho width interpolation during transitions.
 - Ability to modify camera behavior with blueprints.
 
 # Games types and camera
