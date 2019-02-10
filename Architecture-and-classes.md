@@ -58,12 +58,12 @@ Read more about it in [Camera behavior modification](https://github.com/redcatbo
 ![cvw1](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw1.jpg)
 
 Volume have 6 sides:
-- Right
-- Left
-- Top
-- Bottom
-- Front
-- Back
+
+Right, Left, Top and Bottom
+![cvw12](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw12.jpg)
+
+Additional Front and Back sides
+![cvw13](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw13.jpg)
 
 By default, only Right, Left, Top and Bottom sides are processed in side-scroller game. If your character can pass any volume side, enable **bUse6DOFVolume** to process all of them.
 
@@ -90,6 +90,10 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 **bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
 
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
+
+**CameraProjectionMode.** Camera projection mode (for camera frustrum preview only).
+
+
 
 **CameraMobility.**
 
@@ -137,6 +141,8 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 **CameraFieldOfView.** New camera OrthoWidth. For orthographic cameras.
 
 **CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.1, 10.0).
+
+**TextSize.** Text size of sides indicators. Can be changed per volume or globally in config file.
 
 ## Volume
 
