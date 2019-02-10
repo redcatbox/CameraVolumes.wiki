@@ -14,6 +14,8 @@ Camera volumes system consists of:
 
 Player character contains **CameraVolumesCameraComponent**, that contains camera parameters in **CameraSettings** category.
 
+![cvw10](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw10.jpg)
+
 - **ProjectionMode.** Camera projection mode. Perspective or Orthographic. This used by camera manager to select which camera options should be used - perspective or orthographic.
 
 - **DefaultCameraLocation.** Camera location that relative to player character location.
@@ -75,6 +77,8 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 - Cut transition means - camera parameters will be instantly replaced.
 
 # Camera volume parameters
+
+![cvw11](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw11.jpg)
 
 ## Transform
 
