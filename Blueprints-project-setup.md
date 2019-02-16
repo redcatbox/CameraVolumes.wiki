@@ -1,3 +1,7 @@
+**Example video:**
+
+[![EV](http://img.youtube.com/vi/_KMuQRUc9AU/0.jpg)](https://www.youtube.com/watch?v=_KMuQRUc9AU)
+
 To use this plugin in your blueprint project, follow the next steps:
 
 1. Install plugin and enable it in your project.
@@ -11,7 +15,3 @@ To use this plugin in your blueprint project, follow the next steps:
 4. Create your game mode blueprint. Set it's PlayerControllerClass and DefaultPawnClass to your player controller and character blueprints.
 
 5. Place few camera volumes in level and run game.
-
-**Example video:**
-
-[![EV](http://img.youtube.com/vi/koMLZiDoQ0M/0.jpg)](http://www.youtube.com/watch?v=koMLZiDoQ0M)
