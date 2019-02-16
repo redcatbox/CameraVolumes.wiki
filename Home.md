@@ -44,9 +44,11 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 
 # Limitations
 
-1. Camera volume always have zero rotation and default scale, because only this processed in current implementation. It is also true in case when volume attached to another actor.
+1. [Coordinate system](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#coordinate-system)
 
-2. Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
+2. Camera volume always have zero rotation and default scale in current implementation. It is also true in case when volume attached to another actor.
+
+3. Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
 
 # Related links
 
