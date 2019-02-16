@@ -1,4 +1,4 @@
-**Example video:**
+**Video tutorial:**
 
 [![EV](http://img.youtube.com/vi/_KMuQRUc9AU/0.jpg)](https://www.youtube.com/watch?v=_KMuQRUc9AU)
 
