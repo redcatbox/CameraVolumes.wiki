@@ -18,7 +18,7 @@ By default system uses 2.5D settings, so camera volumes are volumetric, but only
 
 There are 2 parameters that used to switch 2D, 2.5D and 3D behavior - **bUseZeroDepthExtent** and **bUse6DOFVolume**.
 - **bUseZeroDepthExtent** makes camera volume min and max coordinates on Y axis equal to 0, so volume still have Y extent but behaves like 2D plane. This should be used for "flat" 2D games.
-- **bUse6DOFVolume** enables precessing of all 6 volume sides. By default it is set to false for optimization purposes, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored. Set it to true if you want Front and Back sides be processed also.
+- **bUse6DOFVolume** enables processing of all 6 volume sides. By default it is set to false for optimization purposes, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored. Set it to true if you want Front and Back sides be processed too.
 
 **Note:** Of course you can't have both this parameters enabled at the same time.
 
