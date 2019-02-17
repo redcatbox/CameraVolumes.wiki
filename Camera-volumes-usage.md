@@ -4,6 +4,8 @@
 
 [![P2](http://img.youtube.com/vi/U8v3uzirxHg/0.jpg)](https://www.youtube.com/watch?v=U8v3uzirxHg)
 
+[![P3](http://img.youtube.com/vi/L3U945-Nswk/0.jpg)](https://www.youtube.com/watch?v=L3U945-Nswk)
+
 # Coordinate system
 
 In side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
