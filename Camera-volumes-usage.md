@@ -70,7 +70,7 @@ For better player experience, it is desired to use the same side types and trans
 
 ![cvw6](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw6.jpg)
 
-Try always have unambiguous situations with transitions between volumes. Character must pass one volume side at the moment, so sometimes it is necessary to block volume corners with level geometry, to prevent character pass, for example, top and right side at the same time.
+Try always have unambiguous situations with transitions between volumes. Character must pass one volume side at the moment, so sometimes it is necessary to block volume corners with level geometry, to prevent character pass, for example, Top and Right side at the same time.
 
 # Priority
 
@@ -92,7 +92,9 @@ You can place camera volume in map like any other actor - simply search "Camera 
 
 You can move volume in any direction, but you shouldn't change it's rotation and scale, because in current implementation it is not processed. Use only VolumeExtent parameter to change volume size.
 
-Do not make volumes very thin, because it may cause errors collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units.
+Volumes should stand side to side, so I recommend to move and modify it's extent with some grid snapping, for example, 50 units.
+
+Do not make volumes very thin, because it may cause errors with collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units. If you need to block camera at some specific depth, that requires to make volume very thin, you can try to move volume itself deeper into this depth and adjust camera location in this volume to match required offset.
 
 Volume parameters will be updated in editor every time you move/rotate/scale volume or change it's properties. But there is one case for volume attached to other actor - volume parameters will not be updated if you move parent actor. So use **UpdateVolume** button to update volume extents before save your map.
 
