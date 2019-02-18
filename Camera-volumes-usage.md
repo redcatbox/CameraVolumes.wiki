@@ -58,6 +58,8 @@ For example, you want to block camera inside some room. So, you set it's Right, 
 
 In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides for processing. And there is one thing you need to know - Front and Back sides are also opened by default, and now, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
 
+**Note:** Camera blocking done by clamping camera position according to calculated volume extent and screen extent in world coordinates, with only forward direction processed. If you rotate camera, you will notice that it is passing through blocked sides on distance proportional to rotation angle.
+
 ## SideTransitionType
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
