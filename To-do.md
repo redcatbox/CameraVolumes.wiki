@@ -21,4 +21,7 @@ Unnecessary
 Done
 > 5. Paper2D integration?
 
-6. Investigate orthographic camera
+Done
+> 6. Investigate orthographic camera
+
+7. Add ability to modify camera volumes during runtime
