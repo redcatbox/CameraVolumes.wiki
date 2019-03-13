@@ -48,6 +48,17 @@ Also, you can modify camera behavior with additional camera parameters:
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
+# Player camera manager
+
+This system uses it's own player camera manager class - **CameraVolumesCameraManager**, that performs camera calculations.
+
+It have few useful functions that can be called with blueprints:
+- **SetUpdateCamera(bool bNewUpdateCamera)**. Should perform camera calculations? Use this to enable/disable camera updates if it's necessary.
+- **SetCheckCameraVolumes(bool bNewCheck)**. Should check for camera volumes. Used by player character according to overlapping camera volumes.
+- **SetPerformBlockingCalculations(bool bNewPerformBlockingCalculations)**. Should perform camera blocking calculations?
+
+You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
+
 # Camera volume components
 
 - Root billboard component.
