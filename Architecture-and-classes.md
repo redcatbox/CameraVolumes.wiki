@@ -100,10 +100,6 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 ## Camera
 
-**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
-
-**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
-
 **CameraProjectionMode.** Camera projection mode (for camera frustrum preview only).
 
 ![cvw14](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw14.jpg)
@@ -164,6 +160,10 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 **Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 
 **VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
+
+**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
+
+**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
 ## Sides Info
 
