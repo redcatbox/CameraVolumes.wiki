@@ -188,7 +188,7 @@ Every struct contains:
 Camera volumes can be modified during runtime. You can change ANY volume parameter directly or using special setter function.
 With it you can change volume size, priority, open or close volume sides, etc...
 
-## Parameters that are writable during runtime:
+## Parameters that are writable during runtime
 
 Camera:
 - bCameraLocationRelativeToVolume;
@@ -206,7 +206,7 @@ Example:
 
 ![cvw17](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw17.jpg)
 
-## Parameters that have runtime setter:
+## Parameters that have runtime setter
 
 Camera:
 - CameraMobility (SetCameraMobility);
