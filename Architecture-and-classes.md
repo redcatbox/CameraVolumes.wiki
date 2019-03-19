@@ -182,3 +182,53 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 Every struct contains:
 - SideType - Open or Closed.
 - SideTransitionType - Normal, Smooth or Cut.
+
+# Camera volume runtime modification
+
+Camera volumes can be modified during runtime. You can change ANY volume parameter directly or using special setter function.
+With it you can change volume size, priority, open or close volume sides, etc...
+
+## Parameters that are writable during runtime:
+
+Camera:
+- bCameraLocationRelativeToVolume;
+- bFocalPointIsPlayer;
+- bOverrideCameraFieldOfView;
+- CameraFieldOfView;
+- bOverrideCameraOrthoWidth;
+- CameraOrthoWidth;
+- CameraSmoothTransitionSpeed;
+
+Volume:
+- Priority;
+
+Example:
+
+![cvw17](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw17.jpg)
+
+## Parameters that have runtime setter:
+
+Camera:
+- CameraMobility (SetCameraMobility);
+- bOverrideCameraLocation (SetOverrideCameraLocation);
+- CameraLocation (SetCameraLocation);
+- bOverrideCameraRotation (SetOverrideCameraRotation);
+- CameraFocalPoint (SetCameraFocalPoint);
+- CameraRoll (SetCameraRoll);
+
+Volume:
+- VolumeExtent (SetVolumeExtent);
+- bUseZeroDepthExtent (SetUseZeroDepthExtent);
+- bUse6DOFVolume (SetUse6DOFVolume);
+
+Sides Info:
+- RightSide (SetRightSide);
+- LefttSide (SetLeftSide);
+- TopSide (SetTopSide);
+- BottomSide (SetBottomSide);
+- FrontSide (SetFrontSide);
+- BackSide (SetBackSide);
+
+Example:
+
+![cvw18](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw18.jpg)
