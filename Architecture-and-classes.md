@@ -48,6 +48,10 @@ Also, you can modify camera behavior with additional camera parameters:
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
+If you want to change default camera parameters during runtime, you should call **UpdateCameraComponent()** from CameraVolumesCameraComponent after setting this parameters:
+
+![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
+
 # Player camera manager
 
 This system uses it's own player camera manager class - **CameraVolumesCameraManager**, that performs camera calculations.
