@@ -88,6 +88,12 @@ Because we are talking about volumes in volumes, it is true that inner volumes a
 
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
+# Volume
+
+In current implementation camera volume always have zero rotation and default scale. It is also true in case when volume attached to another actor.
+
+Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
+
 # Placement
 
 You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
