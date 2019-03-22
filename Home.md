@@ -35,6 +35,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 - Camera location / rotation lag.
 - Camera field of view and ortho width interpolation during transitions.
 - Ability to modify camera behavior with blueprints.
+- Ability to modify volume parameters in runtime.
 
 # Games types and camera
 
@@ -46,9 +47,7 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 
 1. [Coordinate system](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#coordinate-system)
 
-2. Camera volume always have zero rotation and default scale in current implementation. It is also true in case when volume attached to another actor.
-
-3. Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
+2. System supports only Characters and it's child classes by default. But it is possible to add custom Pawn class support using C++.
 
 # Related links
 
