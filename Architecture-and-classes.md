@@ -100,7 +100,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 ## Transform
 
 - Location.
-- Rotation and Scale. Shouldn't be changed - [Limitations](https://github.com/redcatbox/CameraVolumes/wiki#limitations) section for more info.
+- Rotation and Scale. Can't be changed, read [Volume](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#volume) section for more info.
 
 ## Camera
 
