@@ -18,13 +18,13 @@ This system supports from 2 to 3 dimensions, and calculations can be performed f
 
 By default system uses 2.5D settings, so camera volumes are volumetric, but only 4 sides processed - Right, Left, Top and Bottom, and on closed sides, camera will blocked on +Y volume extent depth. See extended explanation in [Sides info](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#sides-info) section.
 
-There are 2 parameters that used to switch 2D, 2.5D and 3D behavior - **bUseZeroDepthExtent** and **bUse6DOFVolume**.
+There are 2 parameters that used to switch 2D, 2.5D and 3D behavior:
 - **bUseZeroDepthExtent** makes camera volume min and max coordinates on Y axis equal to 0, so volume still have Y extent but behaves like 2D plane. This should be used for "flat" 2D games.
 - **bUse6DOFVolume** enables processing of all 6 volume sides. By default it is set to false for optimization purposes, so, Right, Left, Top and Bottom sides will be processed, Front and Back sides will be ignored. Set it to true if you want Front and Back sides be processed too.
 
 **Note:** Of course you can't have both this parameters enabled at the same time.
 
-You can set **bUseZeroDepthExtent** and **bUse6DOFVolume** per camera volume instance, or you can set it in config for all camera volumes if it's necessary. In **CameraVolumes/Config** directory you can find **DefaultCameraVolumes.ini** config:
+You can set both this parameters per camera volume instance, or you can set it in config file for all camera volumes in your game. In **CameraVolumes/Config** directory you can find **DefaultCameraVolumes.ini** config:
 
 	[/Script/CameraVolumes.CameraVolumeActor]
 	;bUseZeroDepthExtent=true
