@@ -1,4 +1,4 @@
-**Video tutorials**
+# Video tutorials
 
 [![P1](http://img.youtube.com/vi/Ly2uegzbR2M/0.jpg)](https://www.youtube.com/watch?v=Ly2uegzbR2M)
 
@@ -102,7 +102,7 @@ You can place camera volume in map like any other actor - simply search "Camera 
 
 You can move volume in any direction, but you shouldn't change it's rotation and scale, because in current implementation it is not processed. Use only VolumeExtent parameter to change volume size.
 
-Volumes should stand side to side, so I recommend to move and modify it's extent with some grid snapping, for example, 50 units.
+Volumes should stand side to side, so I recommend to move volume and modify it's extent with some grid snapping, for example 50 units.
 
 Do not make volumes very thin, because it may cause errors with collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units. If you need to block camera at some specific depth, that requires to make volume very thin, you can try to move volume itself deeper into this depth and adjust camera location in this volume to match required offset.
 
