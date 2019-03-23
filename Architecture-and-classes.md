@@ -171,6 +171,8 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
+**bPerformCameraBlocking.** Should perform camera blocking calculations in this volume?
+
 ## Sides Info
 
 6 SideInfo structs for every side of volume:
