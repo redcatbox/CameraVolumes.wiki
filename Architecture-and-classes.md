@@ -63,7 +63,9 @@ It have few useful functions that can be called with blueprints:
 
 You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
 
-# Camera volume components
+# Camera volume
+
+## Components
 
 - Root billboard component.
 - Box collision primitive component. Detects collision with player character, reflects volume size, uses Overlap Pawn collision.
@@ -93,7 +95,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 - Smooth transition means - camera parameters will be smoothly interpolated with specified speed.
 - Cut transition means - camera parameters will be instantly replaced.
 
-# Camera volume parameters
+## Parameters
 
 ![cvw11](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw11.jpg)
 
