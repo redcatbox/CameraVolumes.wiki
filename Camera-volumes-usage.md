@@ -46,9 +46,7 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 - bUseZeroDepthExtent = false;
 - bUse6DOFVolume = true;
 
-# Sides info
-
-## SideType
+# Camera blocking
 
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open.
 
@@ -60,7 +58,7 @@ In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides fo
 
 **Note:** Camera blocking done by clamping camera position according to calculated volume extent and screen extent in world coordinates, with only forward direction processed. If you rotate camera, you will notice that it is passing through blocked sides on distance proportional to rotation angle.
 
-## SideTransitionType
+# Camera transitions
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
 - Normal transition uses camera lag settings from character's camera component. Usually should be used with Open sides, but sometimes can be applied to Closed.
