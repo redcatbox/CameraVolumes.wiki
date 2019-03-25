@@ -205,6 +205,7 @@ Camera:
 
 Volume:
 - Priority;
+- bPerformCameraBlocking;
 
 Example:
 
