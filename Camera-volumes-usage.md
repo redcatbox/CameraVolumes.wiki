@@ -48,7 +48,7 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 
 # Camera blocking
 
-Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open.
+Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open, and every volume have PerformCameraBlocking enabled.
 
 For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. And if you start the game, you will notice that camera is blocked on volume +Y extent. As mentioned above - this can be changed by **bUseZeroDepthExtent** option.
 
@@ -56,7 +56,11 @@ For example, you want to block camera inside some room. So, you set it's Right, 
 
 In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides for processing. And there is one thing you need to know - Front and Back sides are also opened by default, and now, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
 
-**Note:** Camera blocking done by clamping camera position according to calculated volume extent and screen extent in world coordinates, with only forward direction processed. If you rotate camera, you will notice that it is passing through blocked sides on distance proportional to rotation angle.
+Camera blocking done by clamping camera position according to calculated volume extent and screen extent in world coordinates, with **only forward direction (-Y) processed**. If you rotate camera, you will notice that it is passes through blocked sides on distance proportional to rotation angle. The same for volumes with static cameras that looks at player character. So, in general, camera blocking is unnecessary for volumes with rotated and static cameras, and you can disable it in such volumes.
+
+Additionally, you should know that camera blocking processed in both - camera volume and camera manager, and camera manager blocking have higher priority that camera volume blocking.
+- If camera manager have bPerformBlockingCalculations = true, then camera blocking calculations is processed according to camera volume bPerformCameraBlocking parameter.
+- If camera manager have bPerformBlockingCalculations = false, then camera blocking calculations is not processed at all.
 
 # Camera transitions
 
