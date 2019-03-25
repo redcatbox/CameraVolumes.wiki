@@ -59,7 +59,7 @@ This system uses it's own player camera manager class - **CameraVolumesCameraMan
 It have few useful functions that can be called with blueprints:
 - **SetUpdateCamera(bool bNewUpdateCamera)**. Should perform camera calculations? Use this to enable/disable camera updates if it's necessary.
 - **SetCheckCameraVolumes(bool bNewCheck)**. Should check for camera volumes. Used by player character according to overlapping camera volumes.
-- **SetPerformBlockingCalculations(bool bNewPerformBlockingCalculations)**. Should perform camera blocking calculations?
+- **SetPerformBlockingCalculations(bool bNewPerformBlockingCalculations)**. Should perform camera blocking calculations?  Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
 
 You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
 
@@ -171,7 +171,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
-**bPerformCameraBlocking.** Should perform camera blocking calculations in this volume?
+**bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
 
 ## Sides Info
 
