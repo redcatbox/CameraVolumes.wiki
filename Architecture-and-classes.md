@@ -3,8 +3,8 @@
 Camera volumes system consists of:
 - **CameraVolumeActor.** Static camera volume, that should be used for static environments.
 - **CameraVolumeDynamicActor.** Dynamic camera volume that can be moved during runtime, and can be used for elevators, moving platforms, etc.
-- **CameraVolumesCameraManager.** Camera manager that makes all calculations and updates camera component. Contains simple boolean switch for camera updating logic, so you can toggle it by necessity.
-- **CameraVolumesCameraComponent.** Camera component that contains all default camera settings and array of camera volumes overlapping character. Updated by camera manager every tick.
+- **CameraVolumesCameraManager.** Camera manager that makes all calculations and updates camera component.
+- **CameraVolumesCameraComponent.** Camera component that contains all default camera settings and array of camera volumes that overlapping character. Updated by camera manager every tick.
 - **CameraVolumesCharacterInterface.** Basic interface, implemented by characters. Contains 2 delegates for character capsule component BeginOverlap and EndOverlap events, and simple getter to return camera component.
 - **CameraVolumesCharacter.** Inherits **Character** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
 - **CameraVolumesPaperCharacter.** Inherits **PaperCharacter** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
@@ -33,7 +33,7 @@ Player character contains **CameraVolumesCameraComponent**, that contains camera
 - **bEnableCameraOrthoWidthInterp.** Should camera use OrthoWidth interpolation? For orthographic cameras.
 - **CameraOrthoWidthInterpSpeed.** Camera OrthoWidth interpolation speed. For orthographic cameras.
 
-Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (+X direction for side-scroller), of course if character can move into depth.
+Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (-Y direction for side-scroller), of course if character can move into depth.
 
 But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. There is an parameter **bCameraLocationRelativeToVolume** that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-volume-components).
 
@@ -48,7 +48,7 @@ Also, you can modify camera behavior with additional camera parameters:
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
-If you want to change default camera parameters during runtime, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting this parameters:
+If you want to change default camera parameters in runtime, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting this parameters:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
 
