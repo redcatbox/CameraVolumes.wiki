@@ -59,3 +59,5 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 3. [How to integrate this system into your Blueprints project](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
 
 4. [How to integrate this system into your C++ project](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
+
+5.  [Updates](https://github.com/redcatbox/CameraVolumes/wiki/Updates)
