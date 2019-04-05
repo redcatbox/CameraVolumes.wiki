@@ -24,4 +24,7 @@ Done
 Done
 > 6. Investigate orthographic camera
 
-7. Add ability to modify camera volumes during runtime
+Done
+> 7. Add ability to modify camera volumes during runtime
+
+8. Improve system to use in not only side-scroller games.
