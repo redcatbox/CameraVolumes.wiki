@@ -14,7 +14,8 @@ This system created to achieve camera behavior similar to games like Child of Li
 ## Supported platforms
 - Win32
 - Win64
-- but someone should try it on Linux or Mac...
+- Android
+- HTML5
 
 ## Dependencies
 - Core
