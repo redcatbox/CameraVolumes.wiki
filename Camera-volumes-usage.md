@@ -94,6 +94,10 @@ Volumes with equal priorities must stand side to side. Volumes with different pr
 
 In current implementation camera volume always have zero rotation and default scale. It is also true in case when volume attached to another actor.
 
+You can use scale tool in editor to change volume extent. Better use with regular scale, not percentage-based.
+
+![cvw19](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw19_scale.gif)
+
 Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
 
 # Placement
