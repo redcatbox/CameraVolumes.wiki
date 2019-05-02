@@ -28,3 +28,33 @@ Here is a small video demonstration:
 [![Video](http://img.youtube.com/vi/g19TE2GWmAs/0.jpg)](https://www.youtube.com/watch?v=g19TE2GWmAs)
 
 Also, added new maps with tests for all functionality aspects - TestMap and TestsRuntimeMap.
+
+# Update Apr 10, 2019
+
+- Updated to UE 4.22. Last update for UE 4.21.
+- Added ability to use editor's scale tool to change volume extent. Better to use with regular scale settings, not percentage based.
+![cvw19](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw19_scale.gif)
+
+# Update May 01, 2019
+
+**Important!** This update requires all camera volumes in your maps to be updated.
+So, select all camera volumes in your map by "Ctrl + Shift + A" hotkey or with World Outliner, press "Update Volume" button in it's properties, and save your map.
+
+- Added ability to rotate camera volumes. This means that orientation limitation is no longer exits, and now you can create not only plane-constrained side-scrollers, but not side scrollers at all.
+Of course rotated volumes supports all provided features - static and movable cameras, camera blocking, camera transitions, etc...
+
+Here is a video of new side-scroller example:
+
+[video=youtube;EwlmB75D5YE]https://www.youtube.com/watch?v=EwlmB75D5YE[/video]
+
+And a video of new "not side-scroller" example:
+
+[video=youtube;DFCOFXUjMxo]https://www.youtube.com/watch?v=DFCOFXUjMxo[/video]
+
+So, camera will be rotated even in runtime with dynamic volume.
+Old and new math takes the same camera update time (~0.1ms) in packaged build, so there is no changes in performance.
+
+- Added OnCameraVolumeChanged event, that fires when camera volume changed. It returns camera volume actor reference and passed side info.
+This event can be useful, for example, if you want to play some sound when passing through closed side of volume with cut transition:
+
+![cvw20](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw20.jpg)
