@@ -10,9 +10,9 @@ Camera volumes system consists of:
 - **CameraVolumesPaperCharacter.** Inherits **PaperCharacter** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
 - **CameraVolumesFunctionLibrary.** Simple function library with few shared static functions.
 
-# Player character
+# Camera component
 
-Player character contains **CameraVolumesCameraComponent**, that contains camera parameters in **CameraSettings** category.
+Player characters classes contain **CameraVolumesCameraComponent**, that have all camera parameters in **CameraSettings**, **CameraSettings | DefaultParameters** and **CameraSettings | AdditionalParameters** categories.
 
 ![cvw10](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw10.jpg)
 
@@ -51,6 +51,8 @@ Read more about it in [Camera behavior modification](https://github.com/redcatbo
 If you want to change default camera parameters in runtime, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting this parameters:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
+
+Camera component also have **bUpdateCamera** boolean variable, that can be changed with blueprints. This is "last" switch for camera updating. If you disable it, camera manager will perform all calculations and checks, but camera will not be updated.
 
 # Player camera manager
 
@@ -102,7 +104,8 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 ## Transform
 
 - Location.
-- Rotation and Scale. Can't be changed, read [Volume](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#volume) section for more info.
+- Rotation.
+- Scale. Can't be changed, but you can use scale tool to change volume extent. Read [Placement](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#placement) section for more information.
 
 ## Camera
 
