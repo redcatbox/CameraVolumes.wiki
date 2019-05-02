@@ -65,6 +65,11 @@ It have few useful functions that can be called with blueprints:
 
 You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
 
+Camera manager also have **OnCameraVolumeChanged** event, that fires when camera volume changed. It returns camera volume actor reference and passed side info.
+This event can be useful, for example, if you want to play some sound when passing through closed side of volume with cut transition:
+
+![cvw20](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw20.jpg)
+
 # Camera volume
 
 ## Components
