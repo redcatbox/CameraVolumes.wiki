@@ -58,7 +58,7 @@ For example, you want to block camera inside some room. So, you set it's Right, 
 
 In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides for processing. And there is one thing you need to know - Front and Back sides are also opened by default, and now, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
 
-Camera blocking done by clamping camera position according to calculated volume extent and screen extent, with **only local forward direction (-Y) processed**. If you rotate camera, you will notice that it is passes through blocked sides on distance proportional to rotation angle. The same for volumes with static cameras that looks at player character. So, in general, camera blocking is unnecessary for volumes with rotated and static cameras, and you can disable it there.
+Camera blocking done by clamping camera position according to calculated volume extent and screen extent, with **only local forward direction (-Y) processed**. If you rotate camera, you will notice that it is passes through blocked sides on distance proportional to rotation angle. The same for volumes with static cameras that looks at player character, so camera blocking automatically disabled there.
 
 Additionally, you should know that camera blocking processed in next way:
 - If camera manager have bPerformBlockingCalculations = true, then camera blocking calculations is processed according to every camera volume bPerformCameraBlocking parameter.
