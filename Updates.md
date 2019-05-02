@@ -54,7 +54,7 @@ And a video of new "not side-scroller" example:
 So, camera will be rotated even in runtime with dynamic volume.
 Old and new math takes the same camera update time (~0.1ms) in packaged build, so there is no changes in performance.
 
-- Added OnCameraVolumeChanged event, that fires when camera volume changed. It returns camera volume actor reference and passed side info.
+- Added **OnCameraVolumeChanged** event, that fires when camera volume changed. It returns camera volume actor reference and passed side info.
 This event can be useful, for example, if you want to play some sound when passing through closed side of volume with cut transition:
 
 ![cvw20](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw20.jpg)
