@@ -46,9 +46,7 @@ It is possible to use this system in top-down camera games, similar to GTA1&2, H
 
 # Limitations
 
-1. [Coordinate system](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#coordinate-system)
-
-2. System supports only Characters and it's child classes by default. But it is possible to add custom Pawn class support using C++.
+- System supports only Characters and it's child classes by default. But it is possible to add custom Pawn class support using C++.
 
 # Related links
 
