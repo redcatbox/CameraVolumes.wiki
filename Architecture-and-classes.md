@@ -158,9 +158,30 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **CameraFieldOfView.** New camera OrthoWidth. For orthographic cameras.
 
-**CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.1, 10.0).
+## Sides Info
+
+Quick change buttons:
+- Set All Closed
+- Set All Cut
+- Set All Normal
+- Set All Open
+- Set All Smooth
+
+**CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.01, 10.0).
 
 **TextSize.** Text size of sides indicators. Can be changed per volume or globally in config file.
+
+6 SideInfo structs for every side of volume:
+- RightSide
+- LeftSide
+- TopSide
+- BottomSide
+- FrontSide
+- BackSide
+
+Every struct contains:
+- SideType - Open or Closed.
+- SideTransitionType - Normal, Smooth or Cut.
 
 ## Volume
 
@@ -175,20 +196,6 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
 **bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
-
-## Sides Info
-
-6 SideInfo structs for every side of volume:
-- RightSide
-- LeftSide
-- TopSide
-- BottomSide
-- FrontSide
-- BackSide
-
-Every struct contains:
-- SideType - Open or Closed.
-- SideTransitionType - Normal, Smooth or Cut.
 
 # Camera volume runtime modification
 
