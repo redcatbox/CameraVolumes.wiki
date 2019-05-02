@@ -45,11 +45,11 @@ Of course rotated volumes supports all provided features - static and movable ca
 
 Here is a video of new side-scroller example:
 
-[video=youtube;EwlmB75D5YE]https://www.youtube.com/watch?v=EwlmB75D5YE[/video]
+[![Video](http://img.youtube.com/vi/EwlmB75D5YE/0.jpg)](https://www.youtube.com/watch?v=EwlmB75D5YE)
 
 And a video of new "not side-scroller" example:
 
-[video=youtube;DFCOFXUjMxo]https://www.youtube.com/watch?v=DFCOFXUjMxo[/video]
+[![Video](http://img.youtube.com/vi/DFCOFXUjMxo/0.jpg)](https://www.youtube.com/watch?v=DFCOFXUjMxo)
 
 So, camera will be rotated even in runtime with dynamic volume.
 Old and new math takes the same camera update time (~0.1ms) in packaged build, so there is no changes in performance.
