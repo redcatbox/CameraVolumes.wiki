@@ -8,7 +8,9 @@
 
 # Coordinate system
 
-In side-scroller game, movable camera oriented to -Y direction, and moves in XZ plane.
+Camera location and rotation calculated according to camera volume location and rotation, and there are no world coordinates limitations.
+
+But camera blocking performed according to volume sides, so in side-scroller game, camera blocking will work properly only if movable camera will be oriented to volume Front side.
 
 ![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
 
@@ -48,7 +50,7 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 
 # Camera blocking
 
-Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open, and every volume have PerformCameraBlocking enabled.
+Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open, and every volume have bPerformCameraBlocking enabled.
 
 For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. And if you start the game, you will notice that camera is blocked on volume +Y extent. As mentioned above - this can be changed by **bUseZeroDepthExtent** option.
 
@@ -56,7 +58,7 @@ For example, you want to block camera inside some room. So, you set it's Right, 
 
 In case you use **bUse6DOFVolume** option, you will enable all 6 volume sides for processing. And there is one thing you need to know - Front and Back sides are also opened by default, and now, to block camera properly in this room, you must set Closed for Front, Right, Left, Top and Bottom sides.
 
-Camera blocking done by clamping camera position according to calculated volume extent and screen extent in world coordinates, with **only forward direction (-Y) processed**. If you rotate camera, you will notice that it is passes through blocked sides on distance proportional to rotation angle. The same for volumes with static cameras that looks at player character. So, in general, camera blocking is unnecessary for volumes with rotated and static cameras, and you can disable it there.
+Camera blocking done by clamping camera position according to calculated volume extent and screen extent, with **only local forward direction (-Y) processed**. If you rotate camera, you will notice that it is passes through blocked sides on distance proportional to rotation angle. The same for volumes with static cameras that looks at player character. So, in general, camera blocking is unnecessary for volumes with rotated and static cameras, and you can disable it there.
 
 Additionally, you should know that camera blocking processed in next way:
 - If camera manager have bPerformBlockingCalculations = true, then camera blocking calculations is processed according to every camera volume bPerformCameraBlocking parameter.
@@ -69,8 +71,13 @@ There are Normal, Smooth and Cut transitions possible when character passed thro
 - Smooth transition works like simple linear interpolation and it's speed controlled by **CameraSmoothTransitionSpeed** parameter. Should be used with Closed and Open side if your character camera not uses lag settings.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
-- In case character passes from void into volume, or between nearby volumes - transition from side he passed in will be used.
-- In case character passes from volume that is inside another volume, or from volume into void - transition from side he passed from will be used.
+There are 3 sides pairs that processed during transition:
+- Front/Back
+- Right/Left
+- Top/Bottom
+
+- In case character passes from void into volume, or between nearby volumes that stand to each other by sides that are in pair - transition from side he passed in will be used.
+- In case character passes from volume that is inside another volume, or between nearby volumes that stand to each other not by sides that are in pair, or from volume into void - transition from side he passed from will be used.
 
 For better player experience, it is desired to use the same side types and transitions types for adjoining sides of nearby volumes.
 
@@ -86,17 +93,11 @@ For example, you can place one big volume with big camera offset, to cover some 
 
 ![cvw7](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw7.jpg)
 
-Because we are talking about volumes in volumes, it is true that inner volumes always have bigger priority.
+Because we are talking about volumes in volumes, it is true that inner volumes always should have higher priority.
 
 Volumes with equal priorities must stand side to side. Volumes with different priorities can overlap.
 
 # Volume
-
-In current implementation camera volume always have zero rotation and default scale. It is also true in case when volume attached to another actor.
-
-You can use scale tool in editor to change volume extent. Better use with regular scale, not percentage-based.
-
-![cvw19](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw19_scale.gif)
 
 Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
 
@@ -106,9 +107,12 @@ You can place camera volume in map like any other actor - simply search "Camera 
 
 ![cvw8](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw8.jpg)
 
-You can move volume in any direction, but you shouldn't change it's rotation and scale, because in current implementation it is not processed. Use only VolumeExtent parameter to change volume size.
+You can move/rotate volumes, and camera location and rotation will be processed accordingly.
+You can use scale tool in editor to change volume extent. Better use with regular scale, not percentage-based.
 
-Volumes should stand side to side, so I recommend to move volume and modify it's extent with some grid snapping, for example 50 units.
+![cvw19](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw19_scale.gif)
+
+In simple side-scroller volumes should stand side to side, so I recommend to move volume and modify it's extent with some grid snapping, for example 50 units.
 
 Do not make volumes very thin, because it may cause errors with collision detection and camera transitions. Try to keep volume extent on every axis at least 50 units. If you need to block camera at some specific depth, that requires to make volume very thin, you can try to move volume itself deeper into this depth and adjust camera location in this volume to match required offset.
 
