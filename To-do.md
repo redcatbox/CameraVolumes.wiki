@@ -27,4 +27,7 @@ Done
 Done
 > 7. Add ability to modify camera volumes during runtime
 
-8. Improve system to use in not only side-scroller games.
+Done
+> 8. Improve system to use in not only side-scroller games.
+
+9. Need to add some spring arm like tracing for camera component
