@@ -30,4 +30,5 @@ Done
 Done
 > 8. Improve system to use in not only side-scroller games.
 
-9. Need to add some spring arm like tracing for camera component
+Done
+> 9. Need to add some spring arm like tracing for camera component
