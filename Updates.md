@@ -58,3 +58,11 @@ Old and new math takes the same camera update time (~0.1ms) in packaged build, s
 This event can be useful, for example, if you want to play some sound when passing through closed side of volume with cut transition:
 
 ![cvw20](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw20.jpg)
+
+# Update May 09, 2019
+
+- Added camera collision settings. Well, camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Camera collision will work only when there is no camera volume and in camera volumes with movable camera settings. Collision settings is the same as used in SpringArmComponent.
+
+- Added new Top Down example. For now its supported by default and not requires any additional coding.
+
+[![Video](http://img.youtube.com/vi/14zgeh36lL0/0.jpg)](https://www.youtube.com/watch?v=14zgeh36lL0)
