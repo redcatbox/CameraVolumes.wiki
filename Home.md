@@ -40,9 +40,9 @@ This system created to achieve camera behavior similar to games like Child of Li
 
 # Games types and camera
 
-By definition, this system applies to third-person camera games, and, by default, to side-scroller games.
-
-It is possible to use this system in top-down camera games, similar to GTA1&2, Hotline Miami, Battle City or so. Please read [Side-scroller / Top-down switch](https://github.com/redcatbox/CameraVolumes/wiki/Development#side-scroller--top-down-switch) for more info.
+This system applies to side-scroller camera games.
+It is possible to use this system in top-down camera games, in third-person camera games with fixed cameras or "predefined" camera movement.
+See provided examples.
 
 # Limitations
 
