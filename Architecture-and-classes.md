@@ -12,7 +12,10 @@ Camera volumes system consists of:
 
 # Camera component
 
-Player characters classes contain **CameraVolumesCameraComponent**, that have all camera parameters in **CameraSettings**, **CameraSettings | DefaultParameters** and **CameraSettings | AdditionalParameters** categories.
+Player characters classes contain **CameraVolumesCameraComponent**, that have all camera parameters in **CameraSettings** category:
+- DefaultParameters
+- AdditionalParameters
+- CameraCollision
 
 ![cvw10](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw10.jpg)
 
@@ -33,13 +36,13 @@ Player characters classes contain **CameraVolumesCameraComponent**, that have al
 - **bEnableCameraOrthoWidthInterp.** Should camera use OrthoWidth interpolation? For orthographic cameras.
 - **CameraOrthoWidthInterpSpeed.** Camera OrthoWidth interpolation speed. For orthographic cameras.
 
-Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (-Y direction for side-scroller), of course if character can move into depth.
+Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (local -Y direction), of course if character can move into depth.
 
 But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. There is an parameter **bCameraLocationRelativeToVolume** that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-volume-components).
 
 As mentioned above, player character uses BeginOverlap and EndOverlap events of it's capsule collision component, to update array of overlapped camera volumes in camera component, to process camera calculations. So, to make this system work properly, character capsule collision component must, at least, return overlap events for WorldStatic and WorldDynamic objects.
 
-Also, you can modify camera behavior with additional camera parameters:
+You can modify camera behavior with additional camera parameters:
 - **bUseAdditionalCameraParams.** Should use additional camera parameters?
 - **AdditionalCameraLocation.** Additional location.
 - **AdditionalCameraRotation.** Additional rotation.
@@ -47,6 +50,11 @@ Also, you can modify camera behavior with additional camera parameters:
 - **AdditionalCameraOrthoWidth.** Additional OrthoWidth. For orthographic cameras.
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
+
+Camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Collision settings is the same as used in SpringArmComponent:
+- **bDoCollisionTest.**  If true, do a collision test using ProbeChannel and ProbeSize to prevent camera clipping into level.
+- **ProbeSize.** How big should the query probe sphere be (in unreal units).
+- **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
 
 If you want to change default camera parameters in runtime, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting this parameters:
 
