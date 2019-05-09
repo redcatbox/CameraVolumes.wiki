@@ -51,7 +51,8 @@ You can modify camera behavior with additional camera parameters:
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
-Camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Collision settings is the same as used in SpringArmComponent:
+Camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Camera collision will work only when there is no camera volume and in camera volumes with movable camera settings.
+Collision settings is the same as used in SpringArmComponent:
 - **bDoCollisionTest.**  If true, do a collision test using ProbeChannel and ProbeSize to prevent camera clipping into level.
 - **ProbeSize.** How big should the query probe sphere be (in unreal units).
 - **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
