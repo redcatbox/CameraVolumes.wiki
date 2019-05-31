@@ -57,10 +57,11 @@ Camera collision is not really required in side-scroller camera games, but maybe
 - **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
 
 If you want to change default camera parameters in runtime, you can use special setters:
-- **SetDefaultCameraLocation**
-- **SetDefaultCameraFocalPoint**
-- **SetDefaultCameraRoll**
-To change any other parameter you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
+- **SetDefaultCameraLocation**. Set default camera location.
+- **SetDefaultCameraFocalPoint**. Set default camera focal point.
+- **SetDefaultCameraRoll**. Set default camera roll.
+
+To change CameraProjectionMode you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
 
