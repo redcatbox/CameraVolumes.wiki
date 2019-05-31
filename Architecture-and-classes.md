@@ -16,6 +16,7 @@ Player characters classes contain **CameraVolumesCameraComponent**, that have al
 - DefaultParameters
 - AdditionalParameters
 - CameraCollision
+- CameraRotation
 
 ![cvw10](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw10.jpg)
 
@@ -61,7 +62,7 @@ If you want to change default camera parameters in runtime, you can use special 
 - **SetDefaultCameraFocalPoint**. Set default camera focal point.
 - **SetDefaultCameraRoll**. Set default camera roll.
 
-To change CameraProjectionMode you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
+To change camera **ProjectionMode**, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
 
