@@ -65,3 +65,12 @@ This event can be useful, for example, if you want to play some sound when passi
 - Added new Top Down example. For now its supported by default and not requires any additional coding.
 
 [![Video](http://img.youtube.com/vi/14zgeh36lL0/0.jpg)](https://www.youtube.com/watch?v=14zgeh36lL0)
+
+# Update May 31, 2019
+
+- Fixed OnVolumeChanged event, so for now it fires only after all parameters updated.
+- Added runtime setters to character camera component for default camera location, focal point and roll.
+- Added pawn control rotaion support. So, now you can make 3rd person camera games with pawn control rotation.
+Docs - https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camerarotation.
+
+![cvw19](https://github.com/redcatbox/CameraVolumes/blob/pictures/ControlRotation.gif)
