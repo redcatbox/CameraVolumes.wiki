@@ -33,4 +33,5 @@ Done
 Done
 > 9. Need to add some spring arm like tracing for camera component
 
+Done
 > 10. Improve third-person orbit camera integration
