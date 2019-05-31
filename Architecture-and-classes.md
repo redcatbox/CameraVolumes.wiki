@@ -22,6 +22,8 @@ Player characters classes contain **CameraVolumesCameraComponent**, that have al
 
 - **ProjectionMode.** Camera projection mode. Perspective or Orthographic. This used by camera manager to select which camera options should be used - perspective or orthographic.
 
+## DefaultParameters
+
 - **DefaultCameraLocation.** Camera location that relative to player character location.
 - **DefaultCameraFocalPoint.** Camera focal point that relative to player character location.
 - **DefaultCameraRoll.** Default camera roll.
@@ -43,6 +45,8 @@ But usually camera should stay on the same depth, so camera offset must be relat
 
 As mentioned above, player character uses BeginOverlap and EndOverlap events of it's capsule collision component, to update array of overlapped camera volumes in camera component, to process camera calculations. So, to make this system work properly, character capsule collision component must, at least, return overlap events for WorldStatic and WorldDynamic objects.
 
+## AdditionalParameters
+
 You can modify camera behavior with additional camera parameters:
 - **bUseAdditionalCameraParams.** Should use additional camera parameters?
 - **AdditionalCameraLocation.** Additional location.
@@ -52,10 +56,14 @@ You can modify camera behavior with additional camera parameters:
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
+## CameraCollision
+
 Camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Camera collision will work only when there is no camera volume and in camera volumes with movable camera settings. Collision settings is the same as used in SpringArmComponent:
 - **bDoCollisionTest.**  If true, do a collision test using ProbeChannel and ProbeSize to prevent camera clipping into level.
 - **ProbeSize.** How big should the query probe sphere be (in unreal units).
 - **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
+
+## CameraRotation
 
 Camera rotation used to get pawn control rotation and apply it to camera, when there is no active camera volume present.
 - **bUsePawnControlRotationCV**. Should it use the view/control rotation of the pawn where possible?
