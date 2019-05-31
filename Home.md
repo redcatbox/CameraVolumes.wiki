@@ -37,6 +37,7 @@ This system created to achieve camera behavior similar to games like Child of Li
 - Camera field of view and ortho width interpolation during transitions.
 - Ability to modify camera behavior with blueprints.
 - Ability to modify volume parameters in runtime.
+- PawnControlRotation support.
 
 # Games types and camera
 
