@@ -57,6 +57,12 @@ Camera collision is not really required in side-scroller camera games, but maybe
 - **ProbeSize.** How big should the query probe sphere be (in unreal units).
 - **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
 
+Camera rotation used to get pawn control rotation and apply it to camera, when there is no active camera volume present.
+- **bUsePawnControlRotationCV**. Should it use the view/control rotation of the pawn where possible?
+- **bInheritPitchCV**. Should we inherit pitch from parent component.
+- **bInheritYawCV**. Should we inherit yaw from parent component.
+- **bInheritRollCV**. Should we inherit roll from parent component.
+
 If you want to change default camera parameters in runtime, you can use special setters:
 - **SetDefaultCameraLocation**. Set default camera location.
 - **SetDefaultCameraFocalPoint**. Set default camera focal point.
