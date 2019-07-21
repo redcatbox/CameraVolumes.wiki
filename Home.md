@@ -1,8 +1,7 @@
 # Description
 
-Camera volume is an actor, which defines camera parameters and movement behavior for side-scroller camera in specified location.
-
-This system created to achieve camera behavior similar to games like Child of Light, Shadow Complex, Rayman Origins and more with Unreal Engine 4.
+Camera Volumes System allows you to create side-scroller games with advanced camera behavior.
+Easy to use and integrate into your C++ or Blueprints project.
 
 **Video of example project:**
 
