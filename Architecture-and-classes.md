@@ -66,10 +66,10 @@ Camera collision is not really required in side-scroller camera games, but maybe
 ## CameraRotation
 
 Camera rotation used to get pawn control rotation and apply it to camera, when there is no active camera volume present.
-- **bUsePawnControlRotationCV**. Should it use the view/control rotation of the pawn where possible?
-- **bInheritPitchCV**. Should we inherit pitch from parent component.
-- **bInheritYawCV**. Should we inherit yaw from parent component.
-- **bInheritRollCV**. Should we inherit roll from parent component.
+- **bUsePawnControlRotationCV**. Should use pawn control rotation when it's possible?
+- **bInheritPitchCV**. Should use pitch?
+- **bInheritYawCV**. Should use yaw?
+- **bInheritRollCV**. Should use roll?
 
 If you want to change default camera parameters in runtime, you can use special setters:
 - **SetDefaultCameraLocation**. Set default camera location.
@@ -189,7 +189,9 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bOverrideCameraOrthoWidth.** Should override camera OrthoWidth? For orthographic cameras.
 
-**CameraFieldOfView.** New camera OrthoWidth. For orthographic cameras.
+**CameraOrthoWidth.** New camera OrthoWidth. For orthographic cameras.
+
+**bUseCameraRotationAxis.** Should rotate camera around volume's central axis?
 
 ## Sides Info
 
@@ -229,6 +231,8 @@ Every struct contains:
 **bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
 
 **bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
+
+**bDisableMainBoxCollision.** Should disable collision for main box primitive?
 
 # Camera volume runtime modification
 
