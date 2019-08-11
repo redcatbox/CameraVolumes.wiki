@@ -46,16 +46,4 @@ See provided examples.
 
 # Limitations
 
-- System supports only Characters and it's child classes by default. But it is possible to add custom Pawn class support using C++.
-
-# Related links
-
-1. [Plugin architecture and classes](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes)
-
-2. [How to use camera volumes](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage)
-
-3. [How to integrate this system into your Blueprints project](https://github.com/redcatbox/CameraVolumes/wiki/Blueprints-project-setup)
-
-4. [How to integrate this system into your C++ project](https://github.com/redcatbox/CameraVolumes/wiki/CPP-project-setup)
-
-5.  [Updates](https://github.com/redcatbox/CameraVolumes/wiki/Updates)
+- System supports only CameraVolumesCharacter class and it's child classes by default. But it is possible to add custom Pawn class support using C++.
