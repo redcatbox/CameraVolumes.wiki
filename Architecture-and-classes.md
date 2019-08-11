@@ -249,6 +249,7 @@ Camera:
 - bOverrideCameraOrthoWidth;
 - CameraOrthoWidth;
 - CameraSmoothTransitionSpeed;
+- bUseCameraRotationAxis;
 
 Volume:
 - Priority;
@@ -272,6 +273,7 @@ Volume:
 - VolumeExtent (SetVolumeExtent);
 - bUseZeroDepthExtent (SetUseZeroDepthExtent);
 - bUse6DOFVolume (SetUse6DOFVolume);
+- bDisableMainBoxCollision;
 
 Sides Info:
 - RightSide (SetRightSide);
