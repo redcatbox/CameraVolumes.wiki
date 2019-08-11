@@ -18,7 +18,7 @@ But camera blocking performed according to volume sides, so in side-scroller gam
 
 This system supports from 2 to 3 dimensions, and calculations can be performed for 4 or 6 sides of volume accordingly.
 
-By default system uses 2.5D settings, so camera volumes are volumetric, but only 4 sides processed - Right, Left, Top and Bottom, and on closed sides, camera will blocked on +Y volume extent depth. See extended explanation in [Sides info](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#sides-info) section.
+By default system uses 2.5D settings, so camera volumes are volumetric, but only 4 sides processed - Right, Left, Top and Bottom, and on closed sides, camera will blocked on +Y volume extent depth. See extended explanation in [Camera blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking) section.
 
 There are 2 parameters that used to switch 2D, 2.5D and 3D behavior:
 - **bUseZeroDepthExtent** makes camera volume min and max coordinates on Y axis equal to 0, so volume still have Y extent but behaves like 2D plane. This should be used for "flat" 2D games.
