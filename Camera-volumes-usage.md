@@ -48,6 +48,8 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 - bUseZeroDepthExtent = false;
 - bUse6DOFVolume = true;
 
+Read more detailed description in [Example projects setup](https://github.com/redcatbox/CameraVolumes/wiki/Example-projects-setup)
+
 # Camera blocking
 
 Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open, and every volume have bPerformCameraBlocking property enabled.
