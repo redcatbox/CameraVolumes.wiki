@@ -2,6 +2,6 @@
 
 # 2.5D and 3D side-scroller
 
-# Top=down scroller
+# Top-down game
 
-# 3rd person/fixed camera
+# 3rd person/fixed cameras game
