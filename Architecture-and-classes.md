@@ -2,7 +2,7 @@
 
 Camera volumes system consists of:
 - **CameraVolumeActor.** Static camera volume, that should be used for static environments.
-- **CameraVolumeDynamicActor.** Dynamic camera volume that can be moved during runtime, and can be used for elevators, moving platforms, etc.
+- **CameraVolumeDynamicActor.** Dynamic camera volume that can be moved and rotated during runtime, and should be used for dynamic environment.
 - **CameraVolumesCameraManager.** Camera manager that makes all calculations and updates camera component.
 - **CameraVolumesCameraComponent.** Camera component that contains all default camera settings and array of camera volumes that overlapping character. Updated by camera manager every tick.
 - **CameraVolumesCharacterInterface.** Basic interface, implemented by characters. Contains 2 delegates for character capsule component BeginOverlap and EndOverlap events, and simple getter to return camera component.
@@ -12,7 +12,7 @@ Camera volumes system consists of:
 
 # Camera component
 
-Player characters classes contain **CameraVolumesCameraComponent**, that have all camera parameters in **CameraSettings** category:
+Player characters classes contains **CameraVolumesCameraComponent**, that have all camera parameters in **CameraSettings** category:
 - DefaultParameters
 - AdditionalParameters
 - CameraCollision
