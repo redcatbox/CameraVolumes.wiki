@@ -39,9 +39,9 @@ Player characters classes contains **CameraVolumesCameraComponent**, that have a
 - **bEnableCameraOrthoWidthInterp.** Should camera use OrthoWidth interpolation? For orthographic cameras.
 - **CameraOrthoWidthInterpSpeed.** Camera OrthoWidth interpolation speed. For orthographic cameras.
 
-Because default camera location is relative to player character location, camera will move with him in any direction, especially into screen depth (local -Y direction), of course if character can move into depth.
+Default camera location is relative to player character location, and camera will move with him in any direction, even into screen depth (local -Y direction), of course if character can move into depth.
 
-But usually camera should stay on the same depth, so camera offset must be relative to camera volume depth. There is an parameter **bCameraLocationRelativeToVolume** that controls this. Read more in section [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-volume-components).
+Usually in side-scroller games, camera should stay on the same depth, so camera offset must be relative to camera volume, not player character. In camera volume actor you will find a parameter **bCameraLocationRelativeToVolume** that switches is camera relative to player character or to current camera volume. Read more in [Camera volume parameters](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#parameters).
 
 As mentioned above, player character uses BeginOverlap and EndOverlap events of it's capsule collision component, to update array of overlapped camera volumes in camera component, to process camera calculations. So, to make this system work properly, character capsule collision component must, at least, return overlap events for WorldStatic and WorldDynamic objects.
 
@@ -71,16 +71,25 @@ Camera rotation used to get pawn control rotation and apply it to camera, when t
 - **bInheritYawCV**. Should use yaw?
 - **bInheritRollCV**. Should use roll?
 
+## Runtime setters
+
 If you want to change default camera parameters in runtime, you can use special setters:
+
 - **SetDefaultCameraLocation**. Set default camera location.
+![cvw21](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw21.jpg)
+
 - **SetDefaultCameraFocalPoint**. Set default camera focal point.
+![cvw22](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw22.jpg)
+
 - **SetDefaultCameraRoll**. Set default camera roll.
+![cvw23](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw23.jpg)
 
 To change camera **ProjectionMode**, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
 
-Camera component also have **bUpdateCamera** boolean variable, that can be changed with blueprints. This is "last" switch for camera updating. If you disable it, camera manager will perform all calculations and checks, but camera will not be updated.
+To disable camera component updating use **bUpdateCamera** boolean variable. This is "last" switch for camera updating. If you disable it, camera manager will perform all calculations and checks, but camera will not be updated.
+![cvw24](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw24.jpg)
 
 # Player camera manager
 
