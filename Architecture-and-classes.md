@@ -93,7 +93,7 @@ To disable camera component updating use **bUpdateCamera** boolean variable. Thi
 
 # Player camera manager
 
-This system uses it's own player camera manager class - **CameraVolumesCameraManager**, that performs camera calculations.
+This system uses it's own player camera manager class - **CameraVolumesCameraManager**, that performs camera calculations and must be set in PlayerController class.
 
 It have few useful functions that can be called with blueprints:
 - **SetUpdateCamera(bool bNewUpdateCamera)**. Should perform camera calculations? Use this to enable/disable camera updates if it's necessary.
