@@ -74,7 +74,6 @@ Camera rotation used to get pawn control rotation and apply it to camera, when t
 ## Runtime setters
 
 If you want to change default camera parameters in runtime, you can use special setters:
-
 - **SetDefaultCameraLocation**. Set default camera location.
 ![cvw22](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw22.jpg)
 
@@ -95,10 +94,15 @@ To disable camera component updating use **bUpdateCamera** boolean variable. Thi
 
 This system uses it's own player camera manager class - **CameraVolumesCameraManager**, that performs camera calculations and must be set in PlayerController class.
 
-It have few useful functions that can be called with blueprints:
-- **SetUpdateCamera(bool bNewUpdateCamera)**. Should perform camera calculations? Use this to enable/disable camera updates if it's necessary.
-- **SetCheckCameraVolumes(bool bNewCheck)**. Should check for camera volumes. Used by player character according to overlapping camera volumes.
-- **SetPerformBlockingCalculations(bool bNewPerformBlockingCalculations)**. Should perform camera blocking calculations?  Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
+Functions that can be called with blueprints:
+- **SetUpdateCamera**. Should perform camera calculations? Use this to enable/disable camera updates if it's necessary.
+![cvw25](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw25.jpg)
+
+- **SetCheckCameraVolumes**. Should check for camera volumes. Used by player character according to overlapping camera volumes.
+![cvw27](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw27.jpg)
+
+- **SetPerformBlockingCalculations**. Should perform camera blocking calculations?  Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
+![cvw26](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw26.jpg)
 
 You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
 
