@@ -76,20 +76,20 @@ Camera rotation used to get pawn control rotation and apply it to camera, when t
 If you want to change default camera parameters in runtime, you can use special setters:
 
 - **SetDefaultCameraLocation**. Set default camera location.
-![cvw21](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw21.jpg)
-
-- **SetDefaultCameraFocalPoint**. Set default camera focal point.
 ![cvw22](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw22.jpg)
 
-- **SetDefaultCameraRoll**. Set default camera roll.
+- **SetDefaultCameraFocalPoint**. Set default camera focal point.
 ![cvw23](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw23.jpg)
+
+- **SetDefaultCameraRoll**. Set default camera roll.
+![cvw24](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw24.jpg)
 
 To change camera **ProjectionMode**, you should call **UpdateCameraComponent()** from **CameraVolumesCameraComponent** after setting it:
 
 ![cvw16](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw16.jpg)
 
 To disable camera component updating use **bUpdateCamera** boolean variable. This is "last" switch for camera updating. If you disable it, camera manager will perform all calculations and checks, but camera will not be updated.
-![cvw24](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw24.jpg)
+![cvw21](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw21.jpg)
 
 # Player camera manager
 
