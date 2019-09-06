@@ -80,10 +80,13 @@ This event can be useful, for example, if you want to play some sound when passi
 - Plugin updated to Unreal Engine 4.23.
 
 - Added ability to disable main box primitive component collision. So, you can add other primitive collision components to customize volume activation area. You can find bDisableMainBoxCollision control in Volume category:
+
 ![cvw28](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw28.jpg)
 
 - Added functionality to make camera rotate around volume's central axis. It can be activated by bUseCameraRotationAxis checker in Camera category.
+
 ![cvw29](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw29.jpg)
 
 You can use this feature, with disable main box collision feature, in case you want camera to rotate around some cylindrical objects or rounded corners. Also, it supports camera blocking on top and bottom sides. Here is how it looks like:
+
 ![RotationAxis](https://github.com/redcatbox/CameraVolumes/blob/pictures/RotationAxis.gif)
