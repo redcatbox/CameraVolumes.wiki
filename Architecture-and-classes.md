@@ -167,7 +167,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 > In this case:
 > - CameraLocation used as relative to player character location.
 > - CameraFocalPoint used as relative to player character location.
-> - bFocalPointIsPlayer will** be true.
+> - bFocalPointIsPlayer will be true.
 
 > Static camera stays on the same position, and looks at specified focal point or at player character.
 > ![Static camera](https://github.com/redcatbox/CameraVolumes/blob/pictures/ss4.png)
