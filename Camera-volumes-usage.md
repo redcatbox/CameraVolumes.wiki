@@ -9,7 +9,6 @@
 # Coordinate system
 
 Camera location and rotation calculated according to camera volume location and rotation, and there are no world coordinates limitations.
-
 But camera blocking performed according to volume sides, so in side-scroller game, camera blocking will work properly only if movable camera will be oriented to volume Front side.
 
 ![cvw2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw2.jpg)
@@ -18,7 +17,8 @@ But camera blocking performed according to volume sides, so in side-scroller gam
 
 This system supports from 2 to 3 dimensions, and calculations can be performed for 4 or 6 sides of volume accordingly.
 
-By default system uses 2.5D settings, so camera volumes are volumetric, but only 4 sides processed - Right, Left, Top and Bottom, and on closed sides, camera will blocked on +Y volume extent depth. See extended explanation in [Camera blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking) section.
+By default system uses 2.5D settings - camera volumes are volumetric, but only Right, Left, Top and Bottom sides are processed.
+On closed sides, camera will be blocked on +Y volume extent depth. See extended explanation in [Camera blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking) section.
 
 There are 2 parameters that used to switch 2D, 2.5D and 3D behavior:
 - **bUseZeroDepthExtent** makes camera volume min and max coordinates on Y axis equal to 0, so volume still have Y extent but behaves like 2D plane. This should be used for "flat" 2D games.
@@ -50,9 +50,30 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 
 Read more detailed description in [Example projects setup](https://github.com/redcatbox/CameraVolumes/wiki/Example-projects-setup)
 
+# Movable camera
+
+- Camera Mobility = Movable
+This type of camera will follow player character.
+It can be blocked on Right, Left, Top and Bottom volume's sides.
+
+# Static camera
+
+- Camera Mobility = Static
+This type of camera will be fixed in space, and can look at specified point in space or look at player character if bFocalPointIsPlayer = true.
+It will not be blocked at any side during looking at player.
+
+# Rotating camera
+
+- Camera Mobility = Movable
+- Use Camera Rotation Axis = true
+This type of camera will follow player character, but will rotate around camera volume central axis.
+It can be blocked on Top and Bottom volume's sides.
+
 # Camera blocking
 
-Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to Open, and every volume have bPerformCameraBlocking property enabled.
+Camera blocking designed for movable camera that oriented to camera volume Front side.
+
+Volume sides can be Open or Closed. Camera can pass through Open sides and will be blocked on screen edges on Closed sides. By default, all sides set to **Open**, and every volume have **bPerformCameraBlocking** property enabled.
 
 For example, you want to block camera inside some room. So, you set it's Right, Left, Top and Bottom sides Closed. And if you start the game, you will notice that camera is blocked on volume +Y extent. As mentioned above - this can be changed by **bUseZeroDepthExtent** option.
 
