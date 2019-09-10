@@ -52,22 +52,37 @@ Read more detailed description in [Example projects setup](https://github.com/re
 
 # Movable camera
 
-- Camera Mobility = Movable
+![CamMovable](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamMovable.gif)
+
 This type of camera will follow player character.
 It can be blocked on Right, Left, Top and Bottom volume's sides.
 
+Settings:
+- Camera Mobility = Movable
+
 # Static camera
 
-- Camera Mobility = Static
-This type of camera will be fixed in space, and can look at specified point in space or look at player character if bFocalPointIsPlayer = true.
+![CamStatic](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamStatic.gif)
+
+This type of camera will be fixed in space, and can look at specified point in space or look at player character.
 It will not be blocked at any side during looking at player.
+
+Settings:
+- Camera Mobility = Static
+- (optionally) bFocalPointIsPlayer = true
 
 # Rotating camera
 
+![CamRot](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamRot.gif)
+
+This type of camera will follow player character, but also will rotate around camera volume's central axis.
+It can be blocked on Top and Bottom volume's sides.
+Additionally, you can disable volume's main box collision, and add your own collision primitive, to make custom camera volume activation. This can be useful in case you want to offset camera volume central axis.
+
+Settings:
 - Camera Mobility = Movable
 - Use Camera Rotation Axis = true
-This type of camera will follow player character, but will rotate around camera volume central axis.
-It can be blocked on Top and Bottom volume's sides.
+- (optionally) bDisableMainBoxCollision = true
 
 # Camera blocking
 
