@@ -2,13 +2,13 @@ You will find few example setups in provided project. Here is detailed descripti
 
 # Basic configuration for any project type
 
-1. Your player character class/blueprint must inherit from **CameraVolumesCharacter** or **CameraVolumesPaperCharacter** class.
+Your player character class/blueprint must inherit from **CameraVolumesCharacter** or **CameraVolumesPaperCharacter** class.
 ![cvw30](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw30.jpg)
 
 In this case character will contain **CameraComponent** that processed by camera volumes system.
 ![cvw31](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw31.jpg)
 
-2. You must create your own **PlayerController** class. In it, you should set Player Camera Manager Class as **CameraVolumesCameraManager**, or any other camera manager class that inherit from **CameraVolumesCameraManager** class.
+You must create your own **PlayerController** class. In it, you should set Player Camera Manager Class as **CameraVolumesCameraManager**, or any other camera manager class that inherit from **CameraVolumesCameraManager** class.
 ![cvw32](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw32.jpg)
 
 Then set your character and player controller classes in your **GameModeBase** class.
@@ -16,6 +16,9 @@ Then set your character and player controller classes in your **GameModeBase** c
 
 # 2D side-scroller
 
+In 2D project type your player character class should inherit from **CameraVolumesPaperCharacter**.
+
+If you familiar with Unreal Engine Paper 2D system, you should know that it uses XZ coordinate plane for sprites creation, so it is assumed that you will use the same coordinate system in your game levels, and this orientation matches default camera volumes orientation.
 
 
 
