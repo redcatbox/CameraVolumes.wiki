@@ -1,5 +1,7 @@
 # Video tutorials
 
+This video tutorials may be outdated for specific cases, because there was few major updates after it was recorded.
+
 [![P1](http://img.youtube.com/vi/Ly2uegzbR2M/0.jpg)](https://www.youtube.com/watch?v=Ly2uegzbR2M)
 
 [![P2](http://img.youtube.com/vi/U8v3uzirxHg/0.jpg)](https://www.youtube.com/watch?v=U8v3uzirxHg)
