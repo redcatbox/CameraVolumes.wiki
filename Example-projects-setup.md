@@ -20,16 +20,13 @@ In 2D project type your player character class should inherit from **CameraVolum
 
 If you familiar with Unreal Engine Paper 2D system, you should know that it uses XZ coordinate plane for sprites creation, so it is assumed that you will use the same coordinate system in your game levels, and this orientation matches default camera volumes orientation.
 
-
-
 # 2.5D and 3D side-scroller
 
-
-
+For games where your character should use skeletal mesh, it must inherit from **CameraVolumesCharacter**.
 
 # Top-down game
 
-
+This setup is a little bit tricky, because it requires specific camera volumes orientation - every volume must be rotated by it's Front side to top, and use both **bOverrideCameraLocation** and **bOverrideCameraRotation**.
 
 
 # 3rd person/fixed cameras game
