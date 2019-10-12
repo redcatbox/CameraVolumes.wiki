@@ -2,6 +2,8 @@ You will find few example setups in provided project. Here is detailed descripti
 
 # Basic configuration for any project type
 
+Please read [Configuration](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#configuration) section for additional information.
+
 Your player character class/blueprint must inherit from **CameraVolumesCharacter** or **CameraVolumesPaperCharacter** class.
 ![cvw30](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw30.jpg)
 
