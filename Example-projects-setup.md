@@ -30,6 +30,8 @@ For games where your character should use skeletal mesh, it must inherit from **
 
 This setup is a little bit tricky, because it requires specific camera volumes orientation - every volume must be rotated by it's Front side to top, and use both **bOverrideCameraLocation** and **bOverrideCameraRotation**.
 
-
 # 3rd person/fixed cameras game
 
+[CameraVolumesCameraComponent](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-component) supports camera rotation by pawn control rotation and camera collision in the same way it is supported by SpringArmComponent, so you can setup regular 3rd person game.
+
+Fixed cameras example level is a combination of static cameras, and movable cameras that is relative to camera volumes, so camera always moves along volume's central plane.
