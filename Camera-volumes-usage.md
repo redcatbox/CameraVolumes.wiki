@@ -143,6 +143,12 @@ Volumes with equal priorities must stand side to side. Volumes with different pr
 
 Volumes have reasonable limitations in size. They must be equal or greater than character collision capsule. Also, it is not desired to make volumes very thin, because it may cause issues with camera transitions.
 
+# Level streaming and teleporting
+
+In case you spawn character outside of any camera volume, and then you stream some level with camera volume so it appears around character, or you teleport him into some another camera volume, it is necessary to manually call **SetCheckCameraVolumes** with parameter **true** in CameraVolumesCameraManager using level blueprint, to force update camera volumes processing.
+
+![cvw15](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw15.jpg)
+
 # Placement
 
 You can place camera volume in map like any other actor - simply search "Camera Volume Actor" in "Search Classes" field.
@@ -178,9 +184,3 @@ Camera calculations takes some processor time, so it is necessary to disable it 
 To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw9.jpg)
-
-# Level streaming and teleporting
-
-In case you spawn character outside of any camera volume, and then you stream some level with camera volume so it appears around character, or you teleport him into some another camera volume, it is necessary to manually call **SetCheckCameraVolumes** with parameter **true** in CameraVolumesCameraManager using level blueprint, to force update camera volumes processing.
-
-![cvw15](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw15.jpg)
