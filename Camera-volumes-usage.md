@@ -179,8 +179,8 @@ To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw9.jpg)
 
-# Level streaming
+# Level streaming and teleporting
 
-In case you spawn character outside of camera volume, and then you stream some level with camera volume, so it appears around character, you will notice that camera volume is not processed. This is because of optimization, and camera volumes check becomes disabled if character is not in volume. But you can enable it using level blueprint. Get Player Camera Manager, cast it to CameraVolumesCameraManager, and call **SetCheckCameraVolumes** with parameter **true**.
+In case you spawn character outside of any camera volume, and then you stream some level with camera volume so it appears around character, or you teleport him into some another camera volume, it is necessary to manually call **SetCheckCameraVolumes** with parameter **true** in CameraVolumesCameraManager using level blueprint, to force update camera volumes processing.
 
 ![cvw15](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw15.jpg)
