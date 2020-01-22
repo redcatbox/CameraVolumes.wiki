@@ -14,15 +14,18 @@ Easy to use and integrate into your C++ or Blueprints project.
 [![EV4](http://img.youtube.com/vi/14zgeh36lL0/0.jpg)](https://www.youtube.com/watch?v=14zgeh36lL0)
 
 ## Type
+
 - Runtime
 
 ## Supported platforms
+
 - Win32
 - Win64
 - Android
-- HTML5
+- HTML5 (UE 4.21 - 4.23)
 
 ## Dependencies
+
 - Core
 - CoreUObject
 - Engine
