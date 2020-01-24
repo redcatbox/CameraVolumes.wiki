@@ -206,7 +206,23 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bUseCameraRotationAxis.** Should rotate camera around volume's central axis?
 
-## Sides Info
+## Volume
+
+**Update Volume** button. Should be used for manual volume update in case it not updated automatically in editor.
+
+**Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
+
+**VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
+
+**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
+
+**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
+
+**bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
+
+**bDisableMainBoxCollision.** Should disable collision for main box primitive?
+
+## Volume Sides
 
 Quick change buttons:
 - Set All Closed
@@ -230,22 +246,6 @@ Quick change buttons:
 Every struct contains:
 - SideType - Open or Closed.
 - SideTransitionType - Normal, Smooth or Cut.
-
-## Volume
-
-**Update Volume** button. Should be used for manual volume update in case it not updated automatically in editor.
-
-**Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
-
-**VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
-
-**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
-
-**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
-
-**bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
-
-**bDisableMainBoxCollision.** Should disable collision for main box primitive?
 
 # Camera volume runtime modification
 
