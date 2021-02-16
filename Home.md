@@ -5,9 +5,13 @@ Easy to use and integrate into your C++ or Blueprints project.
 
 **Video of example projects:**
 
-[![EV1](http://img.youtube.com/vi/EwlmB75D5YE/0.jpg)](https://www.youtube.com/watch?v=EwlmB75D5YE) [![EV2](http://img.youtube.com/vi/fwVVZUqu9ws/0.jpg)](https://www.youtube.com/watch?v=fwVVZUqu9ws)
+[![EV1](http://img.youtube.com/vi/EwlmB75D5YE/0.jpg)](https://www.youtube.com/watch?v=EwlmB75D5YE)
 
-[![EV3](http://img.youtube.com/vi/DFCOFXUjMxo/0.jpg)](https://www.youtube.com/watch?v=DFCOFXUjMxo) [![EV4](http://img.youtube.com/vi/14zgeh36lL0/0.jpg)](https://www.youtube.com/watch?v=14zgeh36lL0)
+[![EV2](http://img.youtube.com/vi/fwVVZUqu9ws/0.jpg)](https://www.youtube.com/watch?v=fwVVZUqu9ws)
+
+[![EV3](http://img.youtube.com/vi/DFCOFXUjMxo/0.jpg)](https://www.youtube.com/watch?v=DFCOFXUjMxo)
+
+[![EV4](http://img.youtube.com/vi/14zgeh36lL0/0.jpg)](https://www.youtube.com/watch?v=14zgeh36lL0)
 
 ## Type
 
