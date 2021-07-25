@@ -116,7 +116,7 @@ This event can be useful, for example, if you want to play some sound when passi
 ## Components
 
 - Root billboard component.
-- Box collision primitive component. Detects collision with player character, reflects volume size, uses Overlap Pawn collision.
+- Box collision primitive component. Detects collision with player character, reflects volume size, uses Overlap Pawn collision and WorldDynamic object type.
 - Camera component for preview.
 - Few text render components, used as indicators of volume priority and sides settings. Actual positions of side indicators designed for side-scroller level design process.
 
