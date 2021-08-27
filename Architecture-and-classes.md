@@ -234,7 +234,11 @@ Quick change buttons:
 - Set All Open
 - Set All Smooth
 
-**CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.01, 10.0).
+Smooth transition settings:
+- **CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.01, 10.0).
+- **SmoothTransitionEasingFunc**. Smooth camera transition easing function.
+- **EasingFuncBlendExp**. Easing function exponent (if supported by function).
+- **EasingFuncSteps**. Easing function steps (if supported by function).
 
 **TextSize.** Text size of sides indicators. Can be changed per volume or globally in config file.
 
