@@ -236,7 +236,7 @@ Quick change buttons:
 
 Smooth transition settings:
 - **CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.01, 10.0).
-- **SmoothTransitionEasingFunc**. Smooth camera transition easing function.
+- **SmoothTransitionEasingFunc**. Smooth camera transition easing function (**SinusoidalInOut** by default).
 - **EasingFuncBlendExp**. Easing function exponent (if supported by function).
 - **EasingFuncSteps**. Easing function steps (if supported by function).
 
