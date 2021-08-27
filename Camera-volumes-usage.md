@@ -77,14 +77,17 @@ Settings:
 
 ![CamRot](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamRot.gif)
 
-This type of camera will follow player character, but also will rotate around camera volume's central axis.
-It can be blocked on Top and Bottom volume's sides.
-Additionally, you can disable volume's main box collision, and add your own collision primitive, to make custom camera volume activation. This can be useful in case you want to offset camera volume central axis.
+This type of **movable** camera will follow player character, but also will rotate around volume's central axis.
+It can be blocked on the Top and Bottom volume's sides.
+You can disable volume's main box collision, and add your own collision primitive, to make custom volume activation (or simply adjust volume priority). This can be useful in case you want to offset volume’s central axis.
+Additionally, **bUseCameraRotationAxis** flag unblocks **bFocalPointIsPlayer** flag, so it can be used to change camera behavior.
+
 
 Settings:
 - Camera Mobility = Movable
 - Use Camera Rotation Axis = true
-- (optionally) bDisableMainBoxCollision = true
+- (optional) bDisableMainBoxCollision
+- (optional) bFocalPointIsPlayer
 
 # Camera blocking
 
