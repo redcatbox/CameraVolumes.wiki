@@ -104,6 +104,9 @@ Functions that can be called with blueprints:
 - **SetPerformBlockingCalculations**. Should perform camera blocking calculations?  Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
 ![cvw26](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw26.jpg)
 
+- **ResetFirstPass**. Reset first pass calculations. This function is useful in case of level start and teleportation, to make camera manager to ignore all blends and special conditions and just calculate and set correct camera parameters in first pass.
+Handled automatically when traveling to a new map.
+
 You can check for example usage in [Optimization](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#optimization)
 
 Camera manager also have **OnCameraVolumeChanged** event, that fires when camera volume changed. It returns camera volume actor reference and passed side info.
