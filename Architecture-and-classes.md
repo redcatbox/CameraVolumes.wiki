@@ -268,7 +268,7 @@ Camera:
 - CameraFieldOfView;
 - bOverrideCameraOrthoWidth;
 - CameraOrthoWidth;
-- CameraSmoothTransitionSpeed;
+- CameraSmoothTransitionSpeed; (in case this parameter changed during active smooth transition - it will be changed, but not applied to current transition)
 - bUseCameraRotationAxis;
 
 Volume:
