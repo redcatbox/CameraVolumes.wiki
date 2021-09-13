@@ -52,7 +52,7 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 
 Read more detailed description in [Example projects setup](https://github.com/redcatbox/CameraVolumes/wiki/Example-projects-setup)
 
-# Movable camera
+# Movable side-scroller camera
 
 ![CamMovable](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamMovable.gif)
 
