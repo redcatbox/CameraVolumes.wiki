@@ -36,7 +36,7 @@ Anyway, usually, in both project types, your character will use skeletal mesh, s
 
 Top-down project does not imply some specific movement type, so it can be 2D or 3D, but this setup is a little bit tricky, because it requires specific camera volumes orientation - every volume must be rotated by it's Front side to top, and have both **bOverrideCameraLocation** and **bOverrideCameraRotation** settings enabled.
 
-# 3rd person/fixed cameras game
+# Third person/fixed cameras game
 
 [CameraVolumesCameraComponent](https://github.com/redcatbox/CameraVolumes/wiki/Architecture-and-classes#camera-component) supports camera rotation by pawn control rotation and camera collision in the same way it is supported by SpringArmComponent, so you can setup regular 3rd person game.
 
