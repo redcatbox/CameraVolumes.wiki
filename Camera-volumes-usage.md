@@ -52,6 +52,15 @@ For 3D game with camera blocked on volume "+depth" coordinate and character that
 
 Read more detailed description in [Example projects setup](https://github.com/redcatbox/CameraVolumes/wiki/Example-projects-setup)
 
+# Third person camera
+
+![CamThirdPerson](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamThirdPerson.gif)
+
+This is regular third person camera that follows player and rotates around it.
+There is no SpringArmComponent used, but CameraVolumesCameraComponent contains all functionality to create similar camera behavior.
+This mode can be enabled/disabled in camera component by **bUsePawnControlRotationCV** parameter.
+Using it you can create hybrid camera game.
+
 # Movable side-scroller camera
 
 ![CamMovable](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamMovable.gif)
