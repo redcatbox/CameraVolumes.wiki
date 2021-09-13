@@ -113,7 +113,7 @@ Additionally, you should know that camera blocking processed in next way:
 
 There are Normal, Smooth and Cut transitions possible when character passed through volume side.
 - Normal transition uses camera lag settings from character's camera component. Usually should be used with Open sides, but sometimes can be applied to Closed.
-- Smooth transition works like simple linear interpolation and it's speed controlled by **CameraSmoothTransitionSpeed** parameter. Should be used with Closed and Open side if your character camera not uses lag settings.
+- Smooth transition uses easing functions to calculate interpolation. It's speed controlled by **CameraSmoothTransitionSpeed** parameter. Should be used with Closed and Open side if your character camera not uses lag settings.
 - Cut transition simply replaces previous volume parameters with parameters from current volume. Usually should be used with Closed sides.
 
 There are 3 sides pairs that processed during transition:
