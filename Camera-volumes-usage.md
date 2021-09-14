@@ -146,14 +146,22 @@ In side-scroller games it is not used and not updated.
 But, for an instance, in ExampleProject for this plugin, you can find characters blueprints that are uses "hybrid" settings, and can change type of camera in runtime - from side-scroller to third-person (orbit) camera and back.
 
 Their control rotation updated all the time even when camera is side-scroller:
+
 ![controlrot_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_01.gif)
 
 And of course when camera is third-person:
+
 ![controlrot_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_02.gif)
+
+During transition from side-scroller to third-person camera tries to match control rotation:
 
 ![controlrot_03](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_03.gif)
 
+To avoid this and to use last camera rotation during transition, there is a special flag in camera component called **bUpdateControlRotationFromCameraRotation**. When this flag is set to true, control rotation is set from camera rotation when it's not ised to control third-person camera. And transition works better:
+
 ![controlrot_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_04.gif)
+
+Flag **bUpdateControlRotationFromCameraRotation** is true by default, and if you have any issues with character control rotation in your specific game setup, you can disable it when necessary.
 
 # Priority
 
