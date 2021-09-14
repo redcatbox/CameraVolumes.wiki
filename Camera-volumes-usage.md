@@ -146,10 +146,14 @@ In side-scroller games it is not used and not updated.
 But, for an instance, in ExampleProject for this plugin, you can find characters blueprints that are uses "hybrid" settings, and can change type of camera in runtime - from side-scroller to third-person (orbit) camera and back.
 
 Their control rotation updated all the time even when camera is side-scroller:
-![controt_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/controt_01.gif)
+![controlrot_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_01.gif)
 
 And of course when camera is third-person:
-![controt_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/controt_02.gif)
+![controlrot_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_02.gif)
+
+![controlrot_03](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_03.gif)
+
+![controlrot_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_04.gif)
 
 # Priority
 
