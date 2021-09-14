@@ -91,7 +91,6 @@ It can be blocked on the Top and Bottom volume's sides.
 You can disable volume's main box collision, and add your own collision primitive, to make custom volume activation (or simply adjust volume priority). This can be useful in case you want to offset volume’s central axis.
 Additionally, **bUseCameraRotationAxis** flag unblocks **bFocalPointIsPlayer** flag, so it can be used to change camera behavior.
 
-
 Settings:
 - Camera Mobility = Movable
 - Use Camera Rotation Axis = true
@@ -138,6 +137,19 @@ For better player experience, it is desired to use the same side types and trans
 ![cvw6](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw6.jpg)
 
 Try always have unambiguous situations with transitions between volumes. Character must pass one volume side at the moment, so sometimes it is necessary to block volume corners with level geometry, to prevent character pass, for example, Top and Right side at the same time.
+
+# Camera rotation and control rotation
+
+Usually, in third-person games, character control rotation is used to rotate a camera around character by mouse or gamepad.
+In side-scroller games it is not used and not updated.
+
+But, for an instance, in ExampleProject for this plugin, you can find characters blueprints that are uses "hybrid" settings, and can change type of camera in runtime - from side-scroller to third-person (orbit) camera and back.
+
+Their control rotation updated all the time even when camera is side-scroller:
+![controt_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/controt_01.gif)
+
+And of course when camera is third-person:
+![controt_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/controt_02.gif)
 
 # Priority
 
