@@ -54,7 +54,7 @@ Read more detailed description in [Example projects setup](https://github.com/re
 
 # Third person camera
 
-![ControlRotation](https://github.com/redcatbox/CameraVolumes/blob/pictures/ControlRotation.gif)
+![CamThirdPerson](https://github.com/redcatbox/CameraVolumes/blob/pictures/CamThirdPerson.gif)
 
 This is regular third person camera that follows player and rotates around it.
 There is no SpringArmComponent used, but CameraVolumesCameraComponent contains all functionality to create similar camera behavior.
