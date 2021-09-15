@@ -66,7 +66,7 @@ Camera collision is not really required in side-scroller camera games, but maybe
 ## CameraRotation
 
 Camera rotation used to get pawn control rotation and apply it to camera, when there is no active camera volume present.
-- **bUpdateControlRotationFromCameraRotation**. Should update control rotation from camera rotation when not in UsePawnControlRotation mode?
+- **bUpdateControlRotationFromCameraRotation**. Should update control rotation from camera rotation when not in bUsePawnControlRotation mode? [Documentation](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-rotation-and-control-rotation).
 - **bUsePawnControlRotationCV**. Should use pawn control rotation when it's possible?
 - **bInheritPitchCV**. Should use pitch?
 - **bInheritYawCV**. Should use yaw?
