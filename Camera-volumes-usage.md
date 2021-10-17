@@ -140,7 +140,7 @@ Try always have unambiguous situations with transitions between volumes. Charact
 
 # Camera rotation and control rotation
 
-Usually, in third-person games, character control rotation is used to rotate a camera around character by mouse or gamepad.
+Usually, in third-person games, character control rotation is used to rotate a camera around a character by mouse or gamepad.
 In side-scroller games it is not used and not updated.
 
 But, for an instance, in ExampleProject for this plugin, you can find characters blueprints that are uses "hybrid" settings, and can change type of camera in runtime - from side-scroller to third-person (orbit) camera and back.
@@ -161,7 +161,7 @@ To avoid this and to use last camera rotation during transition, there is a spec
 
 ![controlrot_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_04.gif)
 
-Flag **bUpdateControlRotationFromCameraRotation** is true by default, and if you have any issues with character control rotation in your specific game setup, you can disable it when necessary.
+Flag **bUpdateControlRotationFromCameraRotation** is true by default, and if you have any issues with character control rotation in your specific game setup, you can disable it when necessary (in example project it is disabled for 2D side-scroller character).
 
 # Priority
 
