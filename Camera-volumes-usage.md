@@ -161,7 +161,7 @@ To avoid this and to use last camera rotation during transition, there is a spec
 
 ![controlrot_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/controlrot_04.gif)
 
-Flag **bUpdateControlRotationFromCameraRotation** is true by default, and if you have any issues with character control rotation in your specific game setup, you can disable it when necessary (in example project it is disabled for 2D side-scroller character).
+Flag **bUpdateControlRotationFromCameraRotation** is true by default, and if you have any issues with character control rotation in your specific game setup, you can disable it when necessary (in example project it is disabled for 2D side-scroller and top-down characters).
 
 # Priority
 
