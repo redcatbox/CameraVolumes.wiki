@@ -42,6 +42,8 @@ You must use **ACameraVolumesCameraManager** as your player camera manager class
 
 You can use **ACameraVolumesCharacter** or **ACameraVolumesPaperCharacter** as your player character class, or inherit your character class from it:
 
+// MyCharacter.h
+
 	#include "CameraVolumesCharacter.h"
 	#include "MyCharacter.generated.h"
 
@@ -80,6 +82,7 @@ Or you can implement **ICameraVolumesCharacterInterface** in your pawn / charact
 		virtual void OnCollisionPrimitiveComponentEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) override;
 	};
 
+// MyCharacter.cpp
 
 	void AMyCharacter::PostInitializeComponents()
 	{
@@ -89,3 +92,42 @@ Or you can implement **ICameraVolumesCharacterInterface** in your pawn / charact
 		GetCollisionPrimitiveComponent()->OnComponentEndOverlap.AddDynamic(this, &AMyCharacter::OnCollisionPrimitiveComponentEndOverlap);
 	}
 
+	void AMyCharacter::OnCollisionPrimitiveComponentBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+	{
+		if (ACameraVolumeActor* CameraVolume = Cast<ACameraVolumeActor>(OtherActor))
+		{
+			if (GetCameraComponent()->OverlappingCameraVolumes.Num() == 0)
+			{
+				// Update camera volumes check condition in PlayerCameraManager
+				APlayerController* PC = Cast<APlayerController>(GetController());
+				if (PC)
+				{
+					ACameraVolumesCameraManager* CameraVolumePCM = Cast<ACameraVolumesCameraManager>(PC->PlayerCameraManager);
+					if (CameraVolumePCM)
+					{
+						CameraVolumePCM->SetCheckCameraVolumes(true);
+					}
+				}
+			}
+	
+			GetCameraComponent()->OverlappingCameraVolumes.AddUnique(CameraVolume);
+		}
+	}
+
+	void AMyCharacter::OnCollisionPrimitiveComponentEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+	{
+		if (ACameraVolumeActor* CameraVolume = Cast<ACameraVolumeActor>(OtherActor))
+		{
+			GetCameraComponent()->OverlappingCameraVolumes.Remove(CameraVolume);
+		}
+	}
+
+	UCameraVolumesCameraComponent* AMyCharacter::GetCameraComponent() const
+	{
+		return CameraComponent;
+	}
+	
+	UPrimitiveComponent* AMyCharacter::GetCollisionPrimitiveComponent() const
+	{
+		return GetCapsuleComponent();
+	}
