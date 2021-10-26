@@ -1,6 +1,8 @@
-To use this plugin in your C++ project, follow the next steps:
+To use this plugin in your C++ project you can follow few simple steps.
 
-In your project *.Build.cs file, in PublicDependencyModuleNames add: "CameraVolumes". For example:
+### Plugin module
+
+Add "CameraVolumes" module to your project *.Build.cs file to PublicDependencyModuleNames:
 
 	using UnrealBuildTool;
 
@@ -24,7 +26,9 @@ In your project *.Build.cs file, in PublicDependencyModuleNames add: "CameraVolu
 
 Now you can include / inherit plugin classes.
 
-Basically, you must use **ACameraVolumesCameraManager** as your player camera manager class, or inherit from it, and set it in your player controller class. For example:
+### Camera manager
+
+You must use **ACameraVolumesCameraManager** as your player camera manager class (or inherit your camera manager from it) and set it in your player controller class:
 
 	#include "MyPlayerController.h"
 	#include "CameraVolumesCameraManager.h"
@@ -34,29 +38,54 @@ Basically, you must use **ACameraVolumesCameraManager** as your player camera ma
 		PlayerCameraManagerClass = ACameraVolumesCameraManager::StaticClass();
 	}
 
-And use **ACameraVolumesCharacter** as your player character class, or inherit from it. For example:
+### Player character
 
-	#pragma once
+You can use **ACameraVolumesCharacter** or **ACameraVolumesPaperCharacter** as your player character class, or inherit your character class from it:
 
 	#include "CameraVolumesCharacter.h"
 	#include "MyCharacter.generated.h"
 
-	UCLASS(config = Game)
+	UCLASS()
 	class AMyCharacter : public ACameraVolumesCharacter
 	{
 		GENERATED_BODY()
 
 	public:
 		AMyCharacter();
+	};
+
+Or you can implement **ICameraVolumesCharacterInterface** in your pawn / character class:
+
+	#include "GameFramework/Character.h"
+	#include "CameraVolumesCharacterInterface.h"
+	#include "MyCharacter.generated.h"
+
+	UCLASS()
+	class AMyCharacter : public ACharacter, public ICameraVolumesCharacterInterface
+	{
+		GENERATED_BODY()
+
+	public:
+		AMyCharacter();
+		virtual void PostInitializeComponents() override;
+		virtual class UCameraVolumesCameraComponent* GetCameraComponent() const override;
+		virtual class UPrimitiveComponent* GetCollisionPrimitiveComponent() const override;
 
 	protected:
-		/** Called for side to side input */
-		void MoveRight(float Val);
- 
-		/** Called for front to back input */
-		void MoveForward(float Val);
- 
-		// APawn interface
-		virtual void SetupPlayerInputComponent(class UInputComponent* InputComponent) override;
-		// End of APawn interface
+		UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = CameraVolumes)
+		class UCameraVolumesCameraComponent* CameraComponent;
+
+		virtual void OnCollisionPrimitiveComponentBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) override;
+
+		virtual void OnCollisionPrimitiveComponentEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) override;
 	};
+
+
+	void AMyCharacter::PostInitializeComponents()
+	{
+		Super::PostInitializeComponents();
+
+		GetCollisionPrimitiveComponent()->OnComponentBeginOverlap.AddDynamic(this, &AMyCharacter::OnCollisionPrimitiveComponentBeginOverlap);
+		GetCollisionPrimitiveComponent()->OnComponentEndOverlap.AddDynamic(this, &AMyCharacter::OnCollisionPrimitiveComponentEndOverlap);
+	}
+
