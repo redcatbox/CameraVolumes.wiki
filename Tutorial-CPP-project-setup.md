@@ -84,6 +84,12 @@ Or you can implement **ICameraVolumesCharacterInterface** in your pawn / charact
 
 // MyCharacter.cpp
 
+	AMyCharacter::AMyCharacter()
+	{
+		CameraComponent = CreateDefaultSubobject<UCameraVolumesCameraComponent>(TEXT("Camera"));
+		CameraComponent->bUsePawnControlRotation = false;
+	}
+
 	void AMyCharacter::PostInitializeComponents()
 	{
 		Super::PostInitializeComponents();
