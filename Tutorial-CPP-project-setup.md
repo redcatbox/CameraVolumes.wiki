@@ -98,12 +98,9 @@ Or you can implement **ICameraVolumesCharacterInterface** in your pawn / charact
 		{
 			if (GetCameraComponent()->OverlappingCameraVolumes.Num() == 0)
 			{
-				// Update camera volumes check condition in PlayerCameraManager
-				APlayerController* PC = Cast<APlayerController>(GetController());
-				if (PC)
+				if (APlayerController* PC = Cast<APlayerController>(GetController()))
 				{
-					ACameraVolumesCameraManager* CameraVolumePCM = Cast<ACameraVolumesCameraManager>(PC->PlayerCameraManager);
-					if (CameraVolumePCM)
+					if (ACameraVolumesCameraManager* CameraVolumePCM = Cast<ACameraVolumesCameraManager>(PC->PlayerCameraManager))
 					{
 						CameraVolumePCM->SetCheckCameraVolumes(true);
 					}
