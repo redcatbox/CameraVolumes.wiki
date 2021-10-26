@@ -42,8 +42,6 @@ You must use **ACameraVolumesCameraManager** as your player camera manager class
 
 You can use **ACameraVolumesCharacter** or **ACameraVolumesPaperCharacter** as your player character class, or inherit your character class from it:
 
-// MyCharacter.h
-
 	#include "CameraVolumesCharacter.h"
 	#include "MyCharacter.generated.h"
 
@@ -57,6 +55,8 @@ You can use **ACameraVolumesCharacter** or **ACameraVolumesPaperCharacter** as y
 	};
 
 Or you can implement **ICameraVolumesCharacterInterface** in your pawn / character class:
+
+// MyCharacter.h
 
 	#include "GameFramework/Character.h"
 	#include "CameraVolumesCharacterInterface.h"
