@@ -1,14 +1,14 @@
 # Classes overview
 
 Camera volumes system consists of:
-- **CameraVolumeActor.** Static camera volume, that should be used for static environments.
-- **CameraVolumeDynamicActor.** Dynamic camera volume that can be moved and rotated during runtime, and should be used for dynamic environment.
-- **CameraVolumesCameraManager.** Camera manager that makes all calculations and updates camera component.
-- **CameraVolumesCameraComponent.** Camera component that contains all default camera settings and array of camera volumes that overlapping character. Updated by camera manager every tick.
-- **CameraVolumesCharacterInterface.** Interface that characters must implement to work with camera volumes. Contains 2 delegates for character capsule component BeginOverlap and EndOverlap events, getter to return camera component and one more getter to return main collision primitive (capsule component for regular characters).
-- **CameraVolumesCharacter.** Inherits **Character** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
-- **CameraVolumesPaperCharacter.** Inherits **PaperCharacter** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
-- **CameraVolumesFunctionLibrary.** Simple function library with few shared static functions.
+- **CameraVolumeActor** - Static camera volume, that should be used for static environments.
+- **CameraVolumeDynamicActor** - Dynamic camera volume that can be moved and rotated during runtime, and should be used for dynamic environment.
+- **CameraVolumesCameraManager** - Camera manager that makes all calculations and updates camera component.
+- **CameraVolumesCameraComponent** - Camera component that contains all default camera settings and array of camera volumes that overlapping character. Updated by camera manager every tick.
+- **CameraVolumesCharacterInterface** - Interface that characters must implement to work with camera volumes. Contains 2 delegates for character capsule component BeginOverlap and EndOverlap events, getter to return camera component and one more getter to return main collision primitive (capsule component for regular characters).
+- **CameraVolumesCharacter** - Inherits **Character** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
+- **CameraVolumesPaperCharacter** - Inherits **PaperCharacter** class. Implements **CameraVolumesCharacterInterface** and contains **CameraVolumesCameraComponent**.
+- **CameraVolumesFunctionLibrary** - Simple function library with few shared static functions.
 
 # Camera component
 
