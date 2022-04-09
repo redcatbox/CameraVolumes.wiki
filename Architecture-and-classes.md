@@ -190,7 +190,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bUseCameraRotationAxis** - Should rotate camera around volume's central axis?
 
-###Location
+### Location
 
 **bOverrideCameraLocation** - Should override camera location?
 
@@ -198,7 +198,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bCameraLocationRelativeToVolume** - Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
-###Rotation
+### Rotation
 
 **bOverrideCameraRotation** - Should override camera rotation by focal point and camera roll?
 
@@ -208,7 +208,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **bFocalPointIsPlayer.** Should camera look at player character?
 
-###FOV/OW
+### FOV/OW
 
 **bOverrideCameraFieldOfView.** Should override camera FOV? For perspective cameras.
 
@@ -218,7 +218,7 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **CameraOrthoWidth.** New camera OrthoWidth. For orthographic cameras.
 
-###Utils
+### Utils
 
 **bDisableCameraLocationLag** - Should disable camera location lag in this particular volume?
 
@@ -258,7 +258,7 @@ Every struct contains:
 
 **TextSize.** Text size of sides indicators. Can be changed per volume or globally in config file.
 
-###Smooth transition settings
+### Smooth transition settings
 
 - **CameraSmoothTransitionSpeed** - Speed of smooth camera transition. Clamped (0.01, 10.0).
 - **SmoothTransitionEasingFunc** - Smooth camera transition easing function (**SinusoidalInOut** by default).
