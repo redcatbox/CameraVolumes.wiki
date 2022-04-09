@@ -24,20 +24,20 @@ Player characters classes contains **CameraVolumesCameraComponent**, that have a
 
 ## DefaultParameters
 
-- **DefaultCameraLocation.** Camera location that relative to player character location.
-- **DefaultCameraFocalPoint.** Camera focal point that relative to player character location.
-- **DefaultCameraRoll.** Default camera roll.
-- **DefaultCameraFieldOfView.** Default camera FOV. For perspective cameras.
-- **DefaultCameraOrthoWidth.** Default camera OrthoWidth. For orthographic cameras.
+- **DefaultCameraLocation** - Camera location that relative to player character location.
+- **DefaultCameraFocalPoint** - Camera focal point that relative to player character location.
+- **DefaultCameraRoll** - Default camera roll.
+- **DefaultCameraFieldOfView** - Default camera FOV. For perspective cameras.
+- **DefaultCameraOrthoWidth** - Default camera OrthoWidth. For orthographic cameras.
 
-- **bEnableCameraLocationLag.** Should camera use location lag?
-- **CameraLocationLagSpeed.** Camera location lag speed.
-- **bEnableCameraRotationLag.** Should camera use rotation lag?
-- **CameraRotationLagSpeed.** Camera rotation lag speed.
-- **bEnableCameraFOVInterp.** Should camera use FOV interpolation? For perspective cameras.
-- **CameraFOVInterpSpeed.** Camera FOV interpolation speed. For perspective cameras.
-- **bEnableCameraOrthoWidthInterp.** Should camera use OrthoWidth interpolation? For orthographic cameras.
-- **CameraOrthoWidthInterpSpeed.** Camera OrthoWidth interpolation speed. For orthographic cameras.
+- **bEnableCameraLocationLag** - Should camera use location lag?
+- **CameraLocationLagSpeed** - Camera location lag speed.
+- **bEnableCameraRotationLag** - Should camera use rotation lag?
+- **CameraRotationLagSpeed** - Camera rotation lag speed.
+- **bEnableCameraFOVInterp** - Should camera use FOV interpolation? For perspective cameras.
+- **CameraFOVInterpSpeed** - Camera FOV interpolation speed. For perspective cameras.
+- **bEnableCameraOrthoWidthInterp** - Should camera use OrthoWidth interpolation? For orthographic cameras.
+- **CameraOrthoWidthInterpSpeed** - Camera OrthoWidth interpolation speed. For orthographic cameras.
 
 Default camera location is relative to player character location, and camera will move with him in any direction, even into screen depth (local -Y direction), of course if character can move into depth.
 
@@ -48,31 +48,31 @@ As mentioned above, player character uses BeginOverlap and EndOverlap events of 
 ## AdditionalParameters
 
 You can modify camera behavior with additional camera parameters:
-- **bUseAdditionalCameraParams.** Should use additional camera parameters?
-- **AdditionalCameraLocation.** Additional location.
-- **AdditionalCameraRotation.** Additional rotation.
-- **AdditionalCameraFOV.** Additional FOV. For perspective cameras.
-- **AdditionalCameraOrthoWidth.** Additional OrthoWidth. For orthographic cameras.
+- **bUseAdditionalCameraParams** - Should use additional camera parameters?
+- **AdditionalCameraLocation** - Additional location.
+- **AdditionalCameraRotation** - Additional rotation.
+- **AdditionalCameraFOV** - Additional FOV. For perspective cameras.
+- **AdditionalCameraOrthoWidth** - Additional OrthoWidth. For orthographic cameras.
 
 Read more about it in [Camera behavior modification](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-behavior-modification)
 
 ## CameraCollision
 
 Camera collision is not really required in side-scroller camera games, but maybe you will find it useful for some other game types. Camera collision will work only when there is no camera volume and in camera volumes with movable camera settings. Collision settings is the same as used in SpringArmComponent:
-- **bDoCollisionTest.**  If true, do a collision test using ProbeChannel and ProbeSize to prevent camera clipping into level.
-- **ProbeSize.** How big should the query probe sphere be (in unreal units).
-- **ProbeChannel.** Collision channel of the query probe (defaults to ECC_Camera).
+- **bDoCollisionTest** - If true, do a collision test using ProbeChannel and ProbeSize to prevent camera clipping into level.
+- **ProbeSize** - How big should the query probe sphere be (in unreal units).
+- **ProbeChannel** - Collision channel of the query probe (defaults to ECC_Camera).
 
-## CameraRotation
+## CameraControlRotation
 
 Camera rotation used to get pawn control rotation and apply it to camera, when there is no active camera volume present.
 Some more information in [Camera rotation and control rotation](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-rotation-and-control-rotation).
 
-- **bUpdateControlRotationFromCameraRotation**. Should update control rotation from camera rotation when not in bUsePawnControlRotation mode?
-- **bUsePawnControlRotationCV**. Should use pawn control rotation when it's possible?
-- **bInheritPitchCV**. Should use pitch?
-- **bInheritYawCV**. Should use yaw?
-- **bInheritRollCV**. Should use roll?
+- **bUpdateControlRotationFromCameraRotation** - Should update control rotation from camera rotation when not in bUsePawnControlRotation mode?
+- **bUsePawnControlRotationCV** - Should use pawn control rotation when it's possible?
+- **bInheritPitchCV** - Should use pitch?
+- **bInheritYawCV** - Should use yaw?
+- **bInheritRollCV** - Should use roll?
 
 ## Runtime setters
 
@@ -161,11 +161,11 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 ## Camera
 
-**CameraProjectionMode.** Camera projection mode (for camera frustrum preview only).
+**CameraProjectionMode** - Camera projection mode (for camera frustrum preview only).
 
 ![cvw14](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw14.jpg)
 
-**CameraMobility.**
+**CameraMobility**
 
 > Movable camera updates it's position according to player character position and camera volumes sides info.
 > ![Movable](https://github.com/redcatbox/CameraVolumes/blob/pictures/ss2.png)
@@ -188,19 +188,27 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 > If bFocalPointIsPlayer = true:
 > - CameraFocalPoint used as relative to player character location.
 
-**bOverrideCameraLocation.** Should override camera location?
+**bUseCameraRotationAxis** - Should rotate camera around volume's central axis?
 
-**CameraLocation.** New camera location.
+###Location
 
-**bCameraLocationRelativeToVolume.** Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
+**bOverrideCameraLocation** - Should override camera location?
 
-**bOverrideCameraRotation.** Should override camera rotation by focal point and camera roll?
+**CameraLocation** - New camera location.
 
-**CameraFocalPoint.** New camera focal point.
+**bCameraLocationRelativeToVolume** - Should camera location be relative to volume? This parameter controls is camera offset is relative to player character depth or to camera volume depth.
 
-**CameraRoll.** New camera roll.
+###Rotation
+
+**bOverrideCameraRotation** - Should override camera rotation by focal point and camera roll?
+
+**CameraFocalPoint** - New camera focal point.
+
+**CameraRoll** - New camera roll.
 
 **bFocalPointIsPlayer.** Should camera look at player character?
+
+###FOV/OW
 
 **bOverrideCameraFieldOfView.** Should override camera FOV? For perspective cameras.
 
@@ -210,52 +218,59 @@ There are 3 options for camera transition between camera volumes - Normal, Smoot
 
 **CameraOrthoWidth.** New camera OrthoWidth. For orthographic cameras.
 
-**bUseCameraRotationAxis.** Should rotate camera around volume's central axis?
+###Utils
+
+**bDisableCameraLocationLag** - Should disable camera location lag in this particular volume?
+
+**bDisableCameraRotationLag** - Should disable camera rotation lag in this particular volume?
+
+**bDoCollisionTest** - Should do a camera collision test in this particular volume?
 
 ## Volume
 
-**Update Volume** button. Should be used for manual volume update in case it not updated automatically in editor.
+**Priority** - Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
 
-**Priority.** Priority of camera volume in case of few overlapped volumes. Clamped (-100, 100).
+**VolumeExtent** - Extent of camera volume box collision. Must be used to change volume size.
 
-**VolumeExtent.** Extent of camera volume box collision. Must be used to change volume size.
+**bUseZeroDepthExtent** - Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
 
-**bUseZeroDepthExtent.** Use zero volume extent by depth for camera blocking (for 2D games). This option makes camera volume extent on Y coordinate equal to 0, so it behaves like 2D camera volume. By default, it is set to false.
-
-**bUse6DOFVolume.** Enable all volume sides. Enables all 6 volume sides for processing.
+**bUse6DOFVolume** - Enable all volume sides. Enables all 6 volume sides for processing.
 
 **bPerformCameraBlocking.** Should perform camera blocking calculations in this volume? Read more about in [Camera Blocking](https://github.com/redcatbox/CameraVolumes/wiki/Camera-volumes-usage#camera-blocking)
 
 **bDisableMainBoxCollision.** Should disable collision for main box primitive?
 
+**[Update Volume]** button. Should be used for manual volume update in case it not updated automatically in editor.
+
 ## Volume Sides
 
-Quick change buttons:
-- Set All Closed
-- Set All Cut
-- Set All Normal
-- Set All Open
-- Set All Smooth
+6 SideInfo structs for every side of volume:
+- **RightSide**
+- **LeftSide**
+- **TopSide**
+- **BottomSide**
+- **FrontSide**
+- **BackSide**
 
-Smooth transition settings:
-- **CameraSmoothTransitionSpeed.** Speed of smooth camera transition. Clamped (0.01, 10.0).
-- **SmoothTransitionEasingFunc**. Smooth camera transition easing function (**SinusoidalInOut** by default).
-- **EasingFuncBlendExp**. Easing function exponent (if supported by function).
-- **EasingFuncSteps**. Easing function steps (if supported by function).
+Every struct contains:
+- **SideType** - Open or Closed.
+- **SideTransitionType** - Normal, Smooth or Cut.
 
 **TextSize.** Text size of sides indicators. Can be changed per volume or globally in config file.
 
-6 SideInfo structs for every side of volume:
-- RightSide
-- LeftSide
-- TopSide
-- BottomSide
-- FrontSide
-- BackSide
+###Smooth transition settings
 
-Every struct contains:
-- SideType - Open or Closed.
-- SideTransitionType - Normal, Smooth or Cut.
+- **CameraSmoothTransitionSpeed** - Speed of smooth camera transition. Clamped (0.01, 10.0).
+- **SmoothTransitionEasingFunc** - Smooth camera transition easing function (**SinusoidalInOut** by default).
+- **EasingFuncBlendExp** - Easing function exponent (if supported by function).
+- **EasingFuncSteps** - Easing function steps (if supported by function).
+
+Quick change buttons:
+- **[Set All Closed]**
+- **[Set All Cut]**
+- **[Set All Normal]**
+- **[Set All Open]**
+- **[Set All Smooth]**
 
 # Camera volume runtime modification
 
