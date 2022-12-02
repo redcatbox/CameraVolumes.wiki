@@ -10,6 +10,9 @@ Your player character class/blueprint must inherit from **CameraVolumesCharacter
 In this case character will contain **CameraComponent** that processed by camera volumes system.
 ![cvw31](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw31.jpg)
 
+Your player character capsule collision component must generate overlap events to make things work.
+![cv_ch_overlap](https://github.com/redcatbox/CameraVolumes/blob/pictures/cv_ch_overlap.jpg)
+
 You must create your own **PlayerController** class. In it, you should set Player Camera Manager Class as **CameraVolumesCameraManager**, or any other camera manager class that inherit from **CameraVolumesCameraManager** class.
 ![cvw32](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw32.jpg)
 
