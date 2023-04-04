@@ -97,6 +97,11 @@ Settings:
 - (optional) bDisableMainBoxCollision
 - (optional) bFocalPointIsPlayer
 
+
+When main box collision is disabled, additional primitives added to camera volume should use Custom collision preset with Pawn channel set to Overlap, and all other channels set to Ignore:
+
+![cvw34](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw34.jpg)
+
 # Camera blocking
 
 Camera blocking designed for movable camera that oriented to camera volume Front side.
