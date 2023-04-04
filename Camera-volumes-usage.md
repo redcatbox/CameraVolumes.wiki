@@ -98,9 +98,9 @@ Settings:
 - (optional) bFocalPointIsPlayer
 
 
-When main box collision is disabled, additional primitives added to camera volume should use Custom collision preset with Pawn channel set to Overlap, and all other channels set to Ignore:
+When main box collision is disabled, additional primitives added to camera volume should use Custom collision preset, with CollisionEnabled set to QueryOnly, Pawn channel set to Overlap, and all other channels set to Ignore:
 
-![cvw34](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw34.jpg)
+![cvw35](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw35.jpg)
 
 # Camera blocking
 
