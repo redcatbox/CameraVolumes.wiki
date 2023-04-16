@@ -188,7 +188,7 @@ Volumes have reasonable limitations in size. They must be equal or greater than 
 
 In case you spawn character outside of any camera volume, and then you stream some level with camera volume so it appears around character, or you teleport him into some another camera volume, it is necessary to manually call **SetProcessCameraVolumes** with parameter **true** in CameraVolumesCameraManager using level blueprint, to force update camera volumes processing.
 
-![cvw15_2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw15_2.jpg)
+![cvw_15_2](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw_15_2.jpg)
 
 # Placement
 
