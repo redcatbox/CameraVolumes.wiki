@@ -59,12 +59,19 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 3. Press RMB on *.uproject file and select "Generate Visual Studio project files".
 
-4. Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in **Plugins** section after Paper2D plugin add CameraVolumes:
+4. Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in **Plugins** section after Paper2D plugin add CameraVolumes plugin:
 
-`,
+`
+	"Plugins": [
+		{
+			"Name": "Paper2D",
+			"Enabled": true
+		},
 		{
 			"Name": "CameraVolumes",
 			"Enabled": true
 		}
+	]
 `
 
+5. 
