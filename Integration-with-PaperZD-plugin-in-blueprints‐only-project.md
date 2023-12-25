@@ -53,6 +53,10 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 # How to integrate plugins with each other
 
+CameraVolumes plugin has it's own Character and PaperCharacter classes to inherit from - CameraVolumesCharacter and CameraVolumesPaperCharacter.
+
+So to integrate CameraVolumes plugin into another plugin that hasit's own Character or PaperCharacter classes, , you need 
+
 1. In project root create **Plugins** folder.
 
 2. Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
