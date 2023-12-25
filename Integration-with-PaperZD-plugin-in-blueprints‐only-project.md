@@ -20,7 +20,11 @@ In **Add C++ Class** window select: *None -> Next> -> Create Class -> Ok -> No*.
 
 Wait until process to be completed and close **UnrealEditor**.
 
-![ppz_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_01.jpg) ![ppz_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_02.jpg)
+![ppz_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_01.jpg)
+
+![ppz_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_02.jpg)
+
+![ppz_03](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_03.jpg)
 
 For now in project root you can find **Source** folder. It contains C++/C# code files with project name.
 
@@ -48,4 +52,10 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 `
 
 # How to integrate plugins with each other
+
+1. In project root create **Plugins** folder.
+
+2. Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
+
+3. Press RMB on *.uproject file and select "Generate Visual Studio project files".
 
