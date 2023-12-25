@@ -1,0 +1,50 @@
+# Overview
+
+This is an example of how to integrate **CameraVolumes** plugin with other code-based plugin, as an example - **PaperZD** plugin.
+
+Code plugins can only be integrated with each other by adding C++ code to your project.
+
+# Example setup
+
+I will use **CameraVolumesExample** project - [CameraVolumesExample](https://drive.google.com/drive/folders/1c9SqjOUnzyk-iM0K5juC5xVolcQ0obx4).
+
+This project is blueprints-only and has **CameraVolumes** plugin enabled.
+
+And I will download **CameraVolumes** and **PaperZD** plugins from Marketplace.
+
+# How to add code to your blueprints-only project
+
+To add some basic code to blueprints-only project, you need to open it in **UnrealEditor**, and in **Tools** menu select **New C++ Class...**.
+
+In **Add C++ Class** window select: *None -> Next> -> Create Class -> Ok -> No*. This will create simple MyClass.
+
+Wait until compilation process to be completed and close **UnrealEditor**.
+
+![ppz_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_01.jpg) ![ppz_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_02.jpg)
+
+For now in project root you can find **Source** folder. It contains C++/C# code files with project name.
+
+In my case it's:
+- CamVol.Target.cs
+- CamVolEditor.Target.cs
+- CamVol/CamVol.Build.cs
+- CamVol/CamVol.cpp
+- CamVol/CamVol.h
+- CamVol/MyClass.cpp
+- CamVol/MyClass.h
+
+MyClass.cpp and MyClass.h no longer needed, you can delete them.
+
+Also, *.uproject file now contains **Modules** section:
+
+`	"Modules": [
+		{
+			"Name": "CamVol",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+`
+
+# How to integrate plugins with each other
+
