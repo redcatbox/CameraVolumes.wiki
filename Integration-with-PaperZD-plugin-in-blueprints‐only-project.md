@@ -37,14 +37,13 @@ MyClass.cpp and MyClass.h no longer needed, you can delete them.
 
 Also, *.uproject file now contains **Modules** section:
 
-`	"Modules": [
-		{
-			"Name": "CamVol",
-			"Type": "Runtime",
-			"LoadingPhase": "Default"
-		}
-	],
-`
+`	"Modules": [`
+`		{`
+`			"Name": "CamVol",`
+`			"Type": "Runtime",`
+`			"LoadingPhase": "Default"`
+`		}`
+`	],`
 
 # How to integrate plugins with each other
 
