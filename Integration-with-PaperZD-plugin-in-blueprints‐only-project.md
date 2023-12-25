@@ -1,16 +1,16 @@
 # Overview
 
-This is an example of how to integrate **CameraVolumes** plugin with other code-based plugin, as an example - **PaperZD** plugin.
+This tutorial describes how to integrate **CameraVolumes** plugin with other code-based plugin, for example - **PaperZD** plugin.
 
-Code plugins can only be integrated with each other by adding C++ code to your project.
+Code plugins can only be integrated with each other by adding C++ code to your blueprints‐only project.
+
+Also, both plugins must be locally integrated to your project, and, in future, their new versions must be integrated manually.
 
 # Example setup
 
-I will use **CameraVolumesExample** project - [CameraVolumesExample](https://drive.google.com/drive/folders/1c9SqjOUnzyk-iM0K5juC5xVolcQ0obx4).
+As an example, **CameraVolumesExample** project will be used - [CameraVolumesExample](https://drive.google.com/drive/folders/1c9SqjOUnzyk-iM0K5juC5xVolcQ0obx4).
 
-This project is blueprints-only and has **CameraVolumes** plugin enabled.
-
-And I will download **CameraVolumes** and **PaperZD** plugins from Marketplace.
+**CameraVolumes** and **PaperZD** plugins must be downloaded from Marketplace and installed to engine, and enabled in project.
 
 # How to add code to your blueprints-only project
 
@@ -18,7 +18,7 @@ To add some basic code to blueprints-only project, you need to open it in **Unre
 
 In **Add C++ Class** window select: *None -> Next> -> Create Class -> Ok -> No*. This will create simple MyClass.
 
-Wait until compilation process to be completed and close **UnrealEditor**.
+Wait until process to be completed and close **UnrealEditor**.
 
 ![ppz_01](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_01.jpg) ![ppz_02](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_02.jpg)
 
@@ -33,9 +33,9 @@ In my case it's:
 - CamVol/MyClass.cpp
 - CamVol/MyClass.h
 
-MyClass.cpp and MyClass.h no longer needed, you can delete them.
+Files **MyClass.cpp** and **MyClass.h** no longer needed, delete them.
 
-Also, *.uproject file now contains **Modules** section:
+Also, *.uproject file now contains **Modules** section that is required to make code work:
 
 `
 	"Modules": [
