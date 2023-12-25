@@ -93,7 +93,7 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 - `class PAPERZD_API APaperZDCharacter : public APaperCharacter, public IPaperZDSequencerSource` with `class PAPERZD_API APaperZDCharacter : public ACameraVolumesPaperCharacter, public IPaperZDSequencerSource`
 
-6. Press RMB on *.uproject file and select "Generate Visual Studio project files". 
+6. Press RMB on *.uproject file and select "Generate Visual Studio project files". Open generated *.sln file in Visual Studio and build project in configuration Development Editor | Win64.
 
-7. Open *.sln file in Visual Studio.
+![ppz_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_04.jpg)
 
