@@ -4,7 +4,7 @@ This tutorial describes how to integrate **CameraVolumes** plugin with other cod
 
 Code plugins can only be integrated with each other through C++ and by adding code to your blueprints‐only project.
 
-Also, both plugins must be locally integrated to your project, and, in future, their new versions must be integrated manually.
+Also, both plugins must be locally integrated to your project, and, in future, their new versions must be updated manually.
 
 # Example setup
 
