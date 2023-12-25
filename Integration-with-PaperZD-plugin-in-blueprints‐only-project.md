@@ -57,9 +57,7 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 2. Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
 
-3. Press RMB on *.uproject file and select "Generate Visual Studio project files".
-
-4. Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in **Plugins** section after Paper2D plugin add CameraVolumes plugin:
+3. Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in **Plugins** section after Paper2D plugin add CameraVolumes plugin:
 
 `
 	"Plugins": [
@@ -74,4 +72,28 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 	]
 `
 
-5. 
+4. Open <project>/Plugins/PaperZD/Source/PaperZD/PaperZD.Build.cs in notepad and in **PublicDependencyModuleNames** after Paper2D add CameraVolumes:
+
+`
+		PublicDependencyModuleNames.AddRange(
+			new string[]
+			{
+				"Core",
+				"CoreUObject",
+				"Paper2D",
+				"CameraVolumes"
+				// ... add other public dependencies that you statically link with here ...
+			}
+			);
+`
+
+5. Open <project>/Plugins/PaperZD/Source/PaperZD/Public/PaperZDCharacter.h and replace:
+
+- `#include "PaperCharacter.h"` with `#include "CameraVolumesPaperCharacter.h"`
+
+- `class PAPERZD_API APaperZDCharacter : public APaperCharacter, public IPaperZDSequencerSource` with `class PAPERZD_API APaperZDCharacter : public ACameraVolumesPaperCharacter, public IPaperZDSequencerSource`
+
+6. Press RMB on *.uproject file and select "Generate Visual Studio project files". 
+
+7. Open *.sln file in Visual Studio.
+
