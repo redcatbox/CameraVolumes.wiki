@@ -2,7 +2,7 @@
 
 This tutorial describes how to integrate **CameraVolumes** plugin with other code-based plugin, for example - **PaperZD** plugin.
 
-Code plugins can only be integrated with each other by adding C++ code to your blueprints‐only project.
+Code plugins can only be integrated with each other through C++ and by adding code to your blueprints‐only project.
 
 Also, both plugins must be locally integrated to your project, and, in future, their new versions must be integrated manually.
 
@@ -10,7 +10,7 @@ Also, both plugins must be locally integrated to your project, and, in future, t
 
 As an example, **CameraVolumesExample** project will be used - [CameraVolumesExample](https://drive.google.com/drive/folders/1c9SqjOUnzyk-iM0K5juC5xVolcQ0obx4).
 
-**CameraVolumes** and **PaperZD** plugins must be downloaded from Marketplace and installed to engine, and enabled in project.
+**CameraVolumes** and **PaperZD** plugins must be downloaded from Marketplace, installed to engine, and enabled in project.
 
 # How to add code to your blueprints-only project
 
@@ -53,15 +53,17 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 # How to integrate plugins with each other
 
-CameraVolumes plugin has it's own Character and PaperCharacter classes to inherit from - CameraVolumesCharacter and CameraVolumesPaperCharacter.
+**CameraVolumes** plugin has it's own Character and PaperCharacter classes to inherit from - CameraVolumesCharacter and CameraVolumesPaperCharacter.
 
-So to integrate CameraVolumes plugin into another plugin that hasit's own Character or PaperCharacter classes, , you need 
+So to integrate **CameraVolumes** plugin into another plugin that has it's own Character or PaperCharacter classes, it is required to inherit another plugin's classes from **CameraVolumes** classes. This should be done with few steps.
 
-1. In project root create **Plugins** folder.
+1. Store plugins locally - in project root create **Plugins** folder. 
 
-2. Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
+Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
 
-3. Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in **Plugins** section after Paper2D plugin add CameraVolumes plugin:
+2. 
+
+Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in "Plugins", section after Paper2D plugin, add CameraVolumes plugin:
 
 `
 	"Plugins": [
@@ -76,7 +78,9 @@ So to integrate CameraVolumes plugin into another plugin that hasit's own Charac
 	]
 `
 
-4. Open <project>/Plugins/PaperZD/Source/PaperZD/PaperZD.Build.cs in notepad and in **PublicDependencyModuleNames** after Paper2D add CameraVolumes:
+3. 
+
+Open <project>/Plugins/PaperZD/Source/PaperZD/PaperZD.Build.cs in notepad and in **PublicDependencyModuleNames** after Paper2D add CameraVolumes:
 
 `
 		PublicDependencyModuleNames.AddRange(
