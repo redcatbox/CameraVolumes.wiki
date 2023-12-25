@@ -55,13 +55,13 @@ Also, *.uproject file now contains **Modules** section that is required to make 
 
 **CameraVolumes** plugin has it's own Character and PaperCharacter classes to inherit from - CameraVolumesCharacter and CameraVolumesPaperCharacter.
 
-So to integrate **CameraVolumes** plugin into another plugin that has it's own Character or PaperCharacter classes, it is required to inherit another plugin's classes from **CameraVolumes** classes. This should be done with few steps.
+So, to integrate **CameraVolumes** plugin into another plugin that has it's own Character or PaperCharacter classes, it is required to inherit another plugin's classes from **CameraVolumes** classes. This should be done with few steps.
 
-1. Store plugins locally - in project root create **Plugins** folder. 
+1. Store plugins files locally - in project root create **Plugins** folder.
 
 Open <engine installation folder>/Engine/Plugins/Marketplace, find both **CameraVolumes** and **PaperZD** plugins and copy them into your project **Plugins** folder.
 
-2. 
+2. Connect plugins code and inherit classes.
 
 Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in "Plugins", section after Paper2D plugin, add CameraVolumes plugin:
 
@@ -78,8 +78,6 @@ Open <project>/Plugins/PaperZD/PaperZD.uplugin in notepad, and in "Plugins", sec
 	]
 `
 
-3. 
-
 Open <project>/Plugins/PaperZD/Source/PaperZD/PaperZD.Build.cs in notepad and in **PublicDependencyModuleNames** after Paper2D add CameraVolumes:
 
 `
@@ -95,13 +93,18 @@ Open <project>/Plugins/PaperZD/Source/PaperZD/PaperZD.Build.cs in notepad and in
 			);
 `
 
-5. Open <project>/Plugins/PaperZD/Source/PaperZD/Public/PaperZDCharacter.h and replace:
+Open <project>/Plugins/PaperZD/Source/PaperZD/Public/PaperZDCharacter.h and replace:
 
 - `#include "PaperCharacter.h"` with `#include "CameraVolumesPaperCharacter.h"`
 
 - `class PAPERZD_API APaperZDCharacter : public APaperCharacter, public IPaperZDSequencerSource` with `class PAPERZD_API APaperZDCharacter : public ACameraVolumesPaperCharacter, public IPaperZDSequencerSource`
 
-6. Press RMB on *.uproject file and select "Generate Visual Studio project files". Open generated *.sln file in Visual Studio and build project in configuration Development Editor | Win64.
+3. Build project and plugins.
+
+Press RMB on *.uproject file and select "Generate Visual Studio project files". Open generated *.sln file in Visual Studio and build project in configuration Development Editor | Win64.
 
 ![ppz_04](https://github.com/redcatbox/CameraVolumes/blob/pictures/ppz_04.jpg)
 
+# Conclusion
+
+Now, class APaperZDCharacter inherits from ACameraVolumesPaperCharacter, and has all it's camera functionality.
