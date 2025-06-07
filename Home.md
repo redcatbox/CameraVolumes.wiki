@@ -19,10 +19,8 @@ Easy to use and integrate into your C++ or Blueprints project.
 
 ## Supported platforms
 
-- Win32
 - Win64
 - Android
-- HTML5 (UE 4.21 - 4.23)
 
 ## Dependencies
 
@@ -42,7 +40,7 @@ Easy to use and integrate into your C++ or Blueprints project.
 - Ability to block camera movement on volumes sides on specified depth.
 - Adjustable camera transitions between volumes.
 - Camera location / rotation lag.
-- Camera field of view and ortho width interpolation during transitions.
+- Camera field of view and ortho-width interpolation during transitions.
 - Ability to modify camera behavior with blueprints.
 - Ability to modify volume parameters in runtime.
 - Pawn control rotation support.
