@@ -225,3 +225,9 @@ Camera calculations takes some processor time, so it is necessary to disable it 
 To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw9.jpg)
+
+# Limitations
+
+1. In blueprints project, you can use camera volumes only with specific character class - CameraVolumesCharacter.
+
+2. From UE 5.5, there is a new feature - [Orthographic Camera](https://dev.epicgames.com/documentation/en-us/unreal-engine/orthographic-camera-in-unreal-engine?application_version=5.5), which is uses automatic ortho planes adjustment. This feature is problematic to use with Camera Volumes in 2D games. To fix it, camera should not use AutoCalculateOrthoPlanes.
