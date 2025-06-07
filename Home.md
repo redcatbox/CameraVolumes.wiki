@@ -1,6 +1,6 @@
 # Description
 
-Camera Volumes System is an Unreal Engine 4 plugin, that allows you to create side-scroller games with advanced camera behavior.
+Camera Volumes System is an Unreal Engine 5 plugin, that allows you to create side-scroller games with advanced camera behavior.
 Easy to use and integrate into your C++ or Blueprints project.
 
 **Video of example projects:**
