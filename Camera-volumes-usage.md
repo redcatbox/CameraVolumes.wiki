@@ -42,6 +42,8 @@ For "flat" 2D game with camera blocked on XZ plane:
 - bUseZeroDepthExtent = true;
 - bUse6DOFVolume = false;
 
+Note: Starting from UE 5.5, there is a new feature - [Orthographic Camera](https://dev.epicgames.com/documentation/en-us/unreal-engine/orthographic-camera-in-unreal-engine?application_version=5.5), which is uses automatic ortho planes adjustment. This feature is problematic to use with Camera Volumes in 2D games. So, too fix it, make sure your camera component's bAutoCalculateOrthoPlanes set to False.
+
 For 3D game with camera blocked on volume "+depth" coordinate:
 - bUseZeroDepthExtent = false;
 - bUse6DOFVolume = false;
@@ -70,10 +72,6 @@ It can be blocked on Right, Left, Top and Bottom volume's sides.
 
 Settings:
 - Camera Mobility = Movable
-
-# 2D Side-scrolling / top-down camera
-
-Note: Starting from UE 5.5, there is a new feature - [Orthographic Camera](https://dev.epicgames.com/documentation/en-us/unreal-engine/orthographic-camera-in-unreal-engine?application_version=5.5), which is uses automatic ortho planes adjustment. This feature is problematic to use with Camera Volumes in 2D games. So, too fix it, make sure your camera component bAutoCalculateOrthoPlanes and bUseCameraHeightAsViewTarget set to False.
 
 # Static camera
 
