@@ -228,3 +228,10 @@ To do this - use **SetUpdateCamera** function in CameraVolumesCameraManager:
 
 ![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvw9.jpg)
 
+# Debug
+
+Execute console command to see debug info:
+
+`ShowDebug CameraVolumes`
+
+![cvw9](https://github.com/redcatbox/CameraVolumes/blob/pictures/cvd_01.jpg)
